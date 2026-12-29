@@ -1,5 +1,6 @@
-/* Màu của Khắc. Bảng mặc định: Đêm. Đổi bảng bằng <html data-mau="son">. */
-:root {
+/* Màu của Khắc. Bảng mặc định: Đêm. Đổi bảng cho cả trang hoặc một phần trang bằng data-mau="son". */
+:root,
+[data-mau="dem"] {
   --then: #17100d;
   --son: #a4231a;
   --son-dam: #7c1d16;
@@ -18,7 +19,7 @@
   --man: rgba(8,4,3,.72);
 }
 
-:root[data-mau="son"] {
+[data-mau="son"] {
   --nen: #5e130d;
   --o: #6d1a13;
   --chu: #fbeedb;
@@ -31,7 +32,7 @@
   --vien-focus: #ffd98f;
 }
 
-:root[data-mau="nga"] {
+[data-mau="nga"] {
   --nen: #efe3cf;
   --o: #f8f0e1;
   --chu: #221612;

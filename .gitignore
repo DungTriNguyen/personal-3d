@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .next/
+.open-next/
 .wrangler/
 .env*
 !.env.example
@@ -10,3 +11,16 @@ __pycache__/
 Thumbs.db
 # Các bộ nhận diện lưu riêng trên máy, không đưa lên repo công khai
 /nhan-dien/
+
+# Ảnh gốc giữ ở máy và Drive, repo chỉ có ảnh đã thu nhỏ
+/assets-src/
+
+next-env.d.ts
+*.tsbuildinfo
+.dev.vars*
+/test-results/
+/playwright-report/
+/coverage/
+
+# Ảnh chia sẻ tự tạo trước mỗi lần build
+/public/og/

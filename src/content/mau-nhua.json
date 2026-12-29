@@ -1,0 +1,6 @@
+[
+  { "id": "nau-go", "ten": "Nâu gỗ", "hex": "#6b4632", "chat": "go" },
+  { "id": "den-vang", "ten": "Đen, chữ vàng đồng", "hex": "#17100d", "chat": "then" },
+  { "id": "do-vang", "ten": "Đỏ son, chữ vàng đồng", "hex": "#8e1d14", "chat": "son" },
+  { "id": "trang-nga", "ten": "Trắng ngà", "hex": "#e8dcc4", "chat": "nga" }
+]
