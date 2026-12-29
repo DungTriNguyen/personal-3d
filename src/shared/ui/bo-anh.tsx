@@ -1,0 +1,28 @@
+import type { AnhDayDu } from "@/domain/mon";
+import { chu } from "@/shared/config/chu-giao-dien";
+import { Anh } from "./anh";
+import { NhanAnh } from "./nhan-anh";
+
+/** Ảnh món: điện thoại vuốt ngang, máy tính thì ảnh đầu lớn, các ảnh sau xếp dưới. Không cần JavaScript. */
+export function BoAnh({ ds }: { ds: AnhDayDu[] }) {
+  const nhieu = ds.length > 1;
+  return (
+    <div
+      className="bo-anh"
+      data-so={ds.length}
+      {...(nhieu && { role: "group", "aria-label": chu.mon.boAnh(ds.length), tabIndex: 0 })}
+    >
+      {ds.map((a, i) => (
+        <div key={a.tep} className="relative">
+          <Anh
+            anh={a}
+            sizes={i === 0 ? "(min-width: 1024px) 56vw, 92vw" : "(min-width: 1024px) 28vw, 92vw"}
+            uuTien={i === 0}
+            className="size-full object-cover"
+          />
+          <NhanAnh loai={a.loai} />
+        </div>
+      ))}
+    </div>
+  );
+}

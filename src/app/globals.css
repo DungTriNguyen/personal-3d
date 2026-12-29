@@ -823,6 +823,28 @@
   .khung-mon-anh {
     order: 1;
   }
+  .bo-anh {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(var(--le) * -1);
+    padding-inline: var(--le);
+    overflow-x: auto;
+    scroll-padding-inline: var(--le);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .bo-anh[data-so="1"] {
+    padding-inline: 0;
+  }
+  .bo-anh > * {
+    flex: none;
+    width: 88%;
+    aspect-ratio: 5 / 4;
+    scroll-snap-align: start;
+  }
+  .bo-anh[data-so="1"] > * {
+    width: 100%;
+  }
   .khung-mon-dau {
     order: 2;
   }
@@ -857,8 +879,32 @@
     .khung-mon-hinh:has(.khung-mon-anh) .phien {
       aspect-ratio: 16 / 7.6;
     }
-    .khung-mon-anh img {
-      max-height: 46vh;
+    /* Ảnh đầu, khung thử, rồi mới tới các ảnh sau, để lúc gõ tên vẫn thấy khung thử */
+    .khung-mon-hinh:has(.bo-anh > :nth-child(2)) {
+      position: static;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .khung-mon-anh:has(.bo-anh),
+    .bo-anh {
+      display: contents;
+    }
+    .bo-anh > *,
+    .bo-anh[data-so="1"] > * {
+      width: auto;
+      order: 3;
+    }
+    .bo-anh > :first-child,
+    .bo-anh[data-so="2"] > :nth-child(2),
+    .khung-mon-thu {
+      grid-column: 1 / -1;
+    }
+    .bo-anh > :first-child {
+      aspect-ratio: auto;
+      height: min(46vh, 520px);
+      order: 1;
+    }
+    .khung-mon-thu {
+      order: 2;
     }
     .khung-mon .khung-den {
       max-height: calc(100svh - 170px);

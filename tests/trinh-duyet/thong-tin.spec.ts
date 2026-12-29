@@ -12,16 +12,16 @@ test("lưu hai món, sửa số lượng, gửi shop một lời nhắn", async 
   await page.getByRole("link", { name: "Xem danh sách" }).click();
 
   await expect(page).toHaveURL(/\/danh-sach$/);
-  const dong = page.locator("main li").filter({ hasText: "Hộp khắc tên trên nắp" });
+  const dong = page.locator("main li").filter({ hasText: "Hộp trang sức nắp Kumiko" });
   await dong.getByRole("button", { name: "Thêm một" }).click();
-  await expect(page.locator("main")).toContainText("645.000đ");
+  await expect(page.locator("main")).toContainText("1.205.000đ");
   await page.getByRole("button", { name: "Gửi shop cả 2 món" }).click();
   const loi = page.getByRole("dialog").getByRole("textbox");
-  await expect(loi).toHaveValue(/1\. Hộp khắc tên trên nắp \(P3-07\)\nChữ: Nhà An\. .*số lượng 2/);
+  await expect(loi).toHaveValue(/1\. Hộp trang sức nắp Kumiko \(P3-07\)\nChữ: Nhà An\. .*số lượng 2/);
   await expect(loi).toHaveValue(/2\. Móc khóa khắc tên \(P3-08\)/);
   await page.keyboard.press("Escape");
 
-  await page.reload({ waitUntil: "networkidle" });
+  await page.reload();
   await expect(dong.getByRole("status").or(dong.locator("output"))).toHaveText("2");
   await dong.getByRole("button", { name: /^Bỏ/ }).click();
   await expect(dong).toHaveCount(0);
@@ -65,7 +65,8 @@ test("món shop không còn nhận thì khách dọn được khỏi danh sách"
       ]),
     );
   });
-  await page.reload({ waitUntil: "networkidle" });
+  // Không đợi mạng rảnh: tải lại lúc trang cũ còn đang tải trước thì Playwright đếm sót, đợi mãi không xong.
+  await page.reload();
   await expect(page.locator("main")).toContainText("1 món đã lưu nay shop không còn nhận");
   await page.getByRole("button", { name: "Dọn món đó" }).click();
   await expect(page.locator("main")).not.toContainText("không còn nhận");
@@ -90,11 +91,11 @@ test("trang làm riêng ghép các ô thành lời nhắn", async ({ page }) => 
 
 test("chọn lời chúc thì mang câu đó sang trang món", async ({ page }) => {
   await page.goto("/goi-y/loi-chuc-tan-gia", { waitUntil: "networkidle" });
-  await page.getByRole("radio", { name: "Hộp khắc tên trên nắp" }).check();
+  await page.getByRole("radio", { name: "Hộp trang sức nắp Kumiko" }).check();
   await page.getByRole("radio", { name: "Nhà là nơi để về" }).check();
   await expect(page.getByLabel("Hoặc gõ câu của bạn")).toHaveValue("Nhà là nơi để về");
   await page.getByRole("link", { name: "Mở món với câu này" }).click();
-  await expect(page.getByLabel("Tên trên nắp hộp")).toHaveValue("Nhà là nơi để về");
+  await expect(page.getByLabel("Tên ở mặt trước hộp")).toHaveValue("Nhà là nơi để về");
 });
 
 test.describe("tắt JavaScript", () => {

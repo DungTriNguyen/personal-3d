@@ -4,12 +4,15 @@ import { NutNhan } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { thuongHieu } from "@/shared/config/brand";
 import { lienHe } from "@/shared/config/lien-he";
-import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
+import { TRANG_MENU, trangThongTin } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-trung hover:underline lg:min-h-9";
 
 const DE = "mb-2 font-b text-base font-semibold tracking-normal text-tren-nhan";
+
+/** Chân trang chỉ dẫn tới vài món đầu, còn lại xem ở trang tất cả món. */
+const SO_MON = 7;
 
 type Muc = { ten: string; href: string };
 type Trang = { slug: string; ten: string };
@@ -42,12 +45,12 @@ export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
         </div>
-        <Cot de={chu.chan.mon} ds={toi("/mon", mon)} />
+        <Cot de={chu.chan.mon} ds={[...toi("/mon", mon.slice(0, SO_MON)), { ten: chu.chung.tatCaMon, href: "/mon" }]} />
         <Cot de={chu.chan.dip} ds={toi("/chu-de", dip)} />
         <Cot
           de={chu.chan.datHang}
           ds={[
-            ...DS_TRANG.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` })),
+            ...TRANG_MENU.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` })),
             ...toi("/chinh-sach", chinhSach),
           ]}
         />
@@ -68,17 +71,12 @@ export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
       <div className="mt-14 overflow-hidden opacity-25" aria-hidden="true">
         <Logo ban="chinh" className="h-auto w-full" />
       </div>
-      {mon.some((m) => m.demo) && (
-        <div className="mt-6 border-t border-ke pt-5 text-[.9rem] text-phu">
-          <p>{chu.chung.banXemThu}</p>
-          <details>
-            <summary className="inline-flex min-h-11 items-center underline underline-offset-4">
-              {chu.chan.nguonAnh}
-            </summary>
-            <p className="max-w-[90ch]">{chu.chan.nguonAnhTa}</p>
-          </details>
-        </div>
-      )}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 border-t border-ke pt-5 text-[.9rem] text-phu">
+        {mon.some((m) => m.demo) && <p>{chu.chung.banXemThu}</p>}
+        <Link href="/nguon-mau" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {trangThongTin["nguon-mau"].ten}
+        </Link>
+      </div>
     </footer>
   );
 }

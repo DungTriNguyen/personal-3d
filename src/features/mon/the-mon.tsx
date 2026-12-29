@@ -16,7 +16,7 @@ type Props = {
 
 const SIZES = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 50vw";
 
-export function TheMon({ mon, sizes = SIZES, className = "", khung = "aspect-[4/4.8]", cap: Cap = "h3" }: Props) {
+export function TheMon({ mon, sizes = SIZES, className = "", khung = "aspect-square", cap: Cap = "h3" }: Props) {
   const sapCo = mon.trangThai === "sap-co";
   return (
     <Link href={`/mon/${mon.slug}`} className={`the-mon group ${className}`}>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { monCungDip } from "@/domain/mon";
 import { getKho } from "@/data";
 import {
   baiLenGoogle,
@@ -52,5 +53,17 @@ describe("thứ tự món ở trang dịp", () => {
       const tt = (await getKho().monCuaDip(d.slug)).map((m) => m.trangThai);
       expect(tt).toEqual([...tt].sort());
     }
+  });
+});
+
+describe("món gợi ý thêm", () => {
+  const m = (slug: string, dip: string[], trangThai: "nhan-dat" | "sap-co" = "nhan-dat") => ({ slug, dip, trangThai });
+  const ds = [m("a", ["tet"]), m("b", ["tet", "8-3"]), m("c", ["tet"]), m("d", ["8-3"]), m("e", ["tet"], "sap-co")];
+  it("món chung nhiều dịp đứng trước, rồi tới món kế tiếp trong tệp", () => {
+    expect(monCungDip(ds[1]!, ds, 4).map((x) => x.slug)).toEqual(["c", "d", "a"]);
+    expect(monCungDip(ds[2]!, ds, 4).map((x) => x.slug)).toEqual(["a", "b"]);
+  });
+  it("không gợi ý chính nó, không quá số cần", () => {
+    expect(monCungDip(ds[0]!, ds, 1).map((x) => x.slug)).toEqual(["b"]);
   });
 });

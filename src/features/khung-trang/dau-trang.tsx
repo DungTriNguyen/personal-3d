@@ -5,7 +5,7 @@ import { LinkDanhSach } from "@/features/danh-sach";
 import { NutNhan } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { thuongHieu } from "@/shared/config/brand";
-import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
+import { TRANG_MENU, trangThongTin } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { ThucDon } from "./thuc-don";
 
@@ -17,7 +17,7 @@ export function DauTrang({ dip }: { dip: DipDayDu[] }) {
     { ten: chu.chung.tatCaMon, href: "/mon" },
     ...dip.map((d) => ({ ten: d.ten, href: `/chu-de/${d.slug}` })),
   ];
-  const trang = DS_TRANG.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` }));
+  const trang = TRANG_MENU.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` }));
   const lk = "border-b-[1.5px] border-transparent py-2.5 whitespace-nowrap hover:border-lua";
   return (
     <>

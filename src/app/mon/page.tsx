@@ -16,7 +16,7 @@ export async function generateMetadata() {
   return pageMetadata({
     duong: "/mon",
     tieuDe: "Đồ in 3D khắc tên theo yêu cầu",
-    moTa: "Tất cả món khắc tên được: bảng tên để bàn, hộp, khối tên, bình hoa, móc khóa, chữ Phúc. Mỗi món có giá, cỡ, số ngày làm và ô gõ tên để xem thử.",
+    moTa: "Tất cả món khắc tên được: bảng tên, hộp trang sức, chân nến, bình hoa, móc khóa, chữ Phúc. Mỗi món có giá, cỡ, số ngày làm và ô gõ tên để xem thử.",
     anhChiaSe: `mon-${ds[0]!.slug}`,
     lenGoogle: trangChungLenGoogle(ds),
   });

@@ -14,6 +14,7 @@ import {
   dipSchema,
   mauNhuaSchema,
   monSchema,
+  nguonAnhSchema,
   thongSoAnhSchema,
   type AnhDayDu,
   type AnhMon,
@@ -21,6 +22,7 @@ import {
   type DipDayDu,
   type Mon,
   type MonDayDu,
+  type NguonAnh,
 } from "@/domain/mon";
 import { xepDip } from "@/domain/lich";
 import chinhSach from "@/content/chinh-sach.json";
@@ -30,6 +32,7 @@ import goiY from "@/content/goi-y.json";
 import hoiDap from "@/content/hoi-dap.json";
 import mauNhua from "@/content/mau-nhua.json";
 import mon from "@/content/mon.json";
+import nguonAnh from "@/content/nguon-anh.json";
 import bangAnh from "@/content/anh.json";
 
 /** Dịp có ít hơn chừng này món nhận đặt thì ẩn, để không có trang trống. */
@@ -48,9 +51,13 @@ export interface Kho {
   dieuKhoan(): Promise<DieuKhoan>;
   dsChinhSach(): Promise<ChinhSachDayDu[]>;
   dsBai(): Promise<BaiDayDu[]>;
+  nguonAnh(): Promise<NguonAnh[]>;
 }
 
-export type DuLieuTho = Record<"mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "goiY", unknown>;
+export type DuLieuTho = Record<
+  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "goiY" | "nguonAnh",
+  unknown
+>;
 
 /** Điền các con số của dieu-khoan.json vào mọi câu chữ trong một khối dữ liệu. */
 function dienHet<T>(x: T, khoan: DieuKhoan): T {
@@ -77,6 +84,7 @@ export function taoKho(tho: DuLieuTho): Kho {
       .map((m) => [m.id, m]),
   );
   const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
+  const dsNguonAnh = z.array(nguonAnhSchema).parse(tho.nguonAnh);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
   const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan);
   const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan);
@@ -194,10 +202,11 @@ export function taoKho(tho: DuLieuTho): Kho {
     dieuKhoan: async () => khoan,
     dsChinhSach: async () => chinhSachDayDu,
     dsBai: async () => baiDayDu,
+    nguonAnh: async () => dsNguonAnh,
   };
 }
 
-const kho = taoKho({ mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY });
+const kho = taoKho({ mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh });
 
 export function getKho(): Kho {
   return kho;
