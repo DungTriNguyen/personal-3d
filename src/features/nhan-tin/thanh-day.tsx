@@ -1,14 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { tachNgonNgu } from "@/domain/ngon-ngu";
+import { useChu } from "@/shared/lib/ngon-ngu";
+import { LienKet } from "@/shared/ui/lien-ket";
 import { NutNhan } from "./nut-nhan";
 
 /** Thanh đáy trên điện thoại, hiện sau khi khách cuộn qua màn đầu. Trang đã có nút chính của mình thì ẩn. */
 export function ThanhDay() {
-  const duong = usePathname();
+  const chu = useChu();
+  const { duong } = tachNgonNgu(usePathname());
   const moc = useRef<HTMLDivElement>(null);
   const [qua, datQua] = useState(false);
   const an = /^\/((mon|xem|goi-y)\/.|(danh-sach|lam-rieng)$)/.test(duong);
@@ -27,9 +29,9 @@ export function ThanhDay() {
     <>
       <div ref={moc} aria-hidden="true" className="absolute top-[90svh] h-px w-px" />
       <div className="thanh-day" data-hien={qua} inert={!qua}>
-        <Link href="/mon" className="nut nut-vien flex-1">
+        <LienKet href="/mon" className="nut nut-vien flex-1">
           {chu.chung.xemMon}
-        </Link>
+        </LienKet>
         <NutNhan className="nut nut-son flex-1">{chu.chung.nhanShop}</NutNhan>
       </div>
     </>

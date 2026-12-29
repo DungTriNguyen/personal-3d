@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { chu } from "@/shared/config/chu-giao-dien";
 import { DS_KENH, lienHe, type Kenh } from "@/shared/config/lien-he";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { chep } from "./chep";
 import { khoNhan } from "./kho";
@@ -38,6 +38,7 @@ export function HopNhanTin() {
 }
 
 function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
+  const chu = useChu();
   const [loi, datLoi] = useState(loiDau);
   const [baoTin, datBaoTin] = useState("");
   const o = useRef<HTMLTextAreaElement>(null);

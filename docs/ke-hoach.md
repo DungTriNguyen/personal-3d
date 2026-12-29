@@ -27,7 +27,7 @@ File này là **bản kế hoạch duy nhất**. Mọi thay đổi sửa vào đ
 | Dự án | Dùng lại | Làm khác |
 |---|---|---|
 | **Dozu** | Nhắn tin thay giỏ hàng, tin nhắn soạn sẵn, link giữ lựa chọn, bộ sưu tập theo mùa, dấu `demo` chặn Google, bài học `SITE_URL` | Nhận diện mới hoàn toàn. Tên khách là việc chính chứ không phải dịch vụ thêm. Chỉ in 3D |
-| **Time Machine** | Techstack, cấu hình OpenNext, kiến trúc tầng, lớp dữ liệu đổi được nguồn, bộ hàm SEO, ảnh chia sẻ tự tạo, ADR | Chỉ tiếng Việt ở bản đầu nên chưa cần `proxy.ts`. Thiếu `SITE_URL` thì build dừng |
+| **Time Machine** | Techstack, cấu hình OpenNext, kiến trúc tầng, lớp dữ liệu đổi được nguồn, bộ hàm SEO, ảnh chia sẻ tự tạo, ADR | Hai ngôn ngữ không cần `proxy.ts` (ADR-004). Thiếu `SITE_URL` thì build dừng |
 | **Lavish Time** | Cấu hình Workers để đối chiếu | Không thanh toán, không ship quốc tế, không dùng vinext |
 | **Pega** | Design token, tài liệu trong repo, danh sách kiểm tra | Không dùng form nhiều bước |
 
@@ -183,7 +183,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /quan-tri                Giai đoạn 4
 ```
 
-Bản đầu chỉ tiếng Việt 💡. Chữ vẫn gom vào một nơi để thêm tiếng Anh sau. Trang tìm quà theo người nhận để lại, làm khi đã có trên 20 món.
+Web có tiếng Việt và tiếng Anh, mặc định là tiếng Việt. Bản tiếng Anh ở `/en`, đủ mọi trang, xem ADR-004. Trang tìm quà theo người nhận để lại, làm khi đã có trên 20 món.
 
 ### 4.1 Trang chủ
 
@@ -255,7 +255,8 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 | Thử | Kết quả |
 |---|---|
 | Trang chủ, trang dịp, trang món, link thiết kế, sitemap, robots | Đều trả 200, lấy từ bản dựng sẵn |
-| Địa chỉ không có | Trả đúng 404, có `noindex` |
+| Địa chỉ không có | Trả đúng 404, có `noindex`, viết cả hai ngôn ngữ |
+| Hai ngôn ngữ | Mỗi trang có địa chỉ chuẩn của chính nó và cặp `hreflang` vi, en, `x-default` là bản tiếng Việt. Không tự chuyển trang theo ngôn ngữ của máy |
 | Địa chỉ cũ của món | Chuyển hướng 308 sang địa chỉ mới |
 | Tiêu đề, mô tả, giá, dữ liệu có cấu trúc | Có sẵn trong HTML, không đợi JavaScript |
 | Thiếu `SITE_URL` | Build dừng và báo lỗi. Riêng bản dựng thử của nhánh trên Cloudflare dùng giá trị tạm và chặn Google |
@@ -267,7 +268,7 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 1. Trang công khai đều dựng sẵn lúc build. Chưa bật Cache Components.
 2. `SITE_URL` kiểm lúc `next.config.ts` chạy, luật ở `scripts/bien-build.ts`, rồi ghi cứng lúc build. Bản của `main` thiếu biến thì build dừng, chỉ nhánh dựng thử trên Cloudflare được dùng giá trị tạm. Nếu kiểm trong code trang thì build vẫn xanh mà web chạy ra lỗi 500, lần thử đầu đã gặp.
 3. Chỉ đưa lên bằng `opennextjs-cloudflare deploy`. Dùng thẳng `wrangler deploy` thì các trang dựng sẵn không được chép vào bộ nhớ đệm.
-4. Bản đầu không có `proxy.ts`. OpenNext chạy được file này nhưng tự ghi là còn thử nghiệm. Khi thêm tiếng Anh thì làm như Time Machine và thử kỹ trước.
+4. Không có `proxy.ts`. OpenNext chạy được file này nhưng tự ghi là còn thử nghiệm. Bản tiếng Anh làm bằng hai nhóm địa chỉ dựng sẵn, khác Time Machine, lý do ở ADR-004.
 5. Trang `/xem` đọc tên khách ở trình duyệt, không ép `force-static`, vì ép thì React báo lỗi khi mở trang.
 6. Ảnh thu nhỏ sẵn bằng `sharp`, không dùng bộ xử lý ảnh của Next.js.
 7. Mỗi tháng xem bản mới của Next.js và OpenNext một lần. Có bản vá bảo mật thì cập nhật ngay.
@@ -290,8 +291,8 @@ personal-3d/
 ├─ scripts/            thu nhỏ ảnh, tạo ảnh chia sẻ 1200 × 630, kiểm SEO
 ├─ public/             ảnh đã thu nhỏ
 ├─ src/
-│  ├─ app/             địa chỉ trang, mỗi file vài dòng
-│  │                   kèm sitemap.ts, robots.ts, llms.txt/, not-found.tsx
+│  ├─ app/             địa chỉ trang, mỗi file vài dòng. (vi) và (en) cùng gọi _trang/
+│  │                   kèm sitemap.ts, robots.ts, llms.txt/, global-not-found.tsx
 │  ├─ features/
 │  │  ├─ trang-chu/    cảnh đèn, bố cục trang chủ              (riêng của Khắc)
 │  │  ├─ thu-chu/      chữ trên chụp đèn, phiến ba kiểu khắc   (riêng của Khắc)
@@ -304,7 +305,7 @@ personal-3d/
 │  ├─ domain/          kiểu, luật: giới hạn chữ, tính giá, hạn đặt, mã đối chiếu, tin nhắn
 │  ├─ data/            nơi duy nhất đọc content
 │  └─ content/         chu-de.json, mon.json, mau-nhua.json, hoi-dap.json, dieu-khoan.json,
-│                      chinh-sach.json, goi-y.json
+│                      chinh-sach.json, goi-y.json, và en/ chứa phần chữ tiếng Anh
 ├─ tests/              don-vi/ (luật, dữ liệu), trinh-duyet/ (thao tác, sáu cỡ màn hình, tiếp cận)
 └─ README.md  AGENTS.md
 ```
@@ -474,7 +475,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | **2. Đủ trang** | 18/1 đến 20/2, nghỉ Tết | Các trang còn lại, trang tân gia và 8/3, bài lời chúc tân gia, danh sách, nhắn tin, kiểm thử | In và chụp 8 món | Không còn món mẫu, không còn ảnh mượn |
 | **3. Mở web** | 21/2 đến 28/2 | Đưa bản đủ lên Cloudflare, đo tốc độ, soát danh sách SEO ở mục 5.6 | Link liên hệ, chính sách | Chạy trên tên miền, kịp đơn 8/3 |
 | **4. Quản trị** | sau 8/3 | D1, R2, trang tự thêm món và dịp | Tự thêm một dịp | Thêm hàng không cần sửa code hay file |
-| **5. Mở rộng** | theo số liệu | Trang 20/10, 20/11 và Tết 2028 làm trước dịp hai đến ba tháng, tiếng Anh, tìm quà, đơn số lượng, thanh toán | Chọn theo nhu cầu thật | Có số trước và sau |
+| **5. Mở rộng** | theo số liệu | Trang 20/10, 20/11 và Tết 2028 làm trước dịp hai đến ba tháng, tìm quà, đơn số lượng, thanh toán | Chọn theo nhu cầu thật | Có số trước và sau |
 
 **Nếu tới 20/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Cảnh đầu trang chuyển sang bảng tên và phiến khắc, đèn mở bán sau.
 
@@ -544,7 +545,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 | 6 | Link Zalo, Facebook, Instagram, Telegram? | Nút chép tin, ghi "đang cập nhật" | Mở web |
 | 7 | Ngân sách cho tên miền, chụp ảnh, bao bì, thử nghiệm đèn? | Dùng gói miễn phí của Cloudflare | Mở web |
 | 8 | Repo để công khai hay riêng tư? | Giữ công khai, không để dữ liệu nhạy cảm. Đề xuất chuyển riêng tư, vì kế hoạch có định hướng giá 💡 | Lần đẩy code đầu |
-| 9 | Có cần tiếng Anh ngay không? | Chưa, chừa sẵn chỗ | Giai đoạn 2 |
+| 9 | Có cần tiếng Anh ngay không? | ✅ Có, chủ shop yêu cầu 29/12/2026, đã làm | Xong |
 | 10 | Khách có tới xem hoặc nhận hàng trực tiếp được không, ở đâu, giờ nào? | Chưa tạo hồ sơ trên Google Maps, vì [Google chỉ nhận nơi có gặp khách trực tiếp](https://support.google.com/business/answer/13763036) | Mở web |
 | 11 | Có đồng ý mở sớm vài trang cho Google không? | Chuẩn bị sẵn, chưa đưa lên | Cuối tháng 1 |
 
@@ -562,6 +563,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Tiếng Anh (29/12/2026):** mọi trang có thêm bản tiếng Anh ở `/en`, mặc định vẫn là tiếng Việt, địa chỉ cũ giữ nguyên. Nút đổi ở đầu trang, trong thực đơn điện thoại và chân trang, mở đúng trang đang xem và giữ tên đã gõ. Lời nhắn gửi shop từ bản tiếng Anh cũng viết bằng tiếng Anh. Giá, số ngày, ảnh chỉ khai một lần ở bản tiếng Việt. Lý do chọn cách làm ở ADR-004.
 - **Giao diện sáng tối (29/12/2026):** thêm nút đổi trên đầu trang, mặc định là tối vì đó là bảng màu gốc của thương hiệu. Bản sáng dùng bảng Giấy ngà. Lựa chọn nhớ trên máy khách, đặt trước khi trang hiện nên không nháy màu. Các trang để đọc trước đây luôn nền ngà, nay theo giao diện khách chọn. Cảnh đèn, trang dịp nền đỏ và chân trang giữ nguyên ở cả hai. Màu viền đậm của bảng Giấy ngà sẫm hơn một chút cho đủ 3:1.
 - **Món thật (29/12/2026):** thay hàng mẫu bằng 20 món in từ mẫu trên Printables, chỉ nhận giấy phép cho bán và cho sửa. Mỗi món ghi tác giả, link gốc, giấy phép, và có trang `/nguon-mau` gom lại. Ảnh là ảnh bản in của tác giả, có nhãn, chưa có phần khắc tên. Trang dịp "Đèn" thành "Đèn và nến" vì đã đủ món. Địa chỉ `/mon/khoi-ten-de-ban` và `/mon/den-dau-giuong` chuyển hướng sang món gần nhất. Giá vẫn là ước lượng nên web vẫn chặn Google.
 - **Bản xem thử trên mạng (29/12/2026):** web chạy ở địa chỉ `workers.dev`, chặn Google. Gộp vào `main` thì Cloudflare tự đưa web lên. Nhánh chưa gộp được dựng thử, và thiếu biến thì tự dùng giá trị tạm. Bản của `main` thiếu biến vẫn dừng.

@@ -25,6 +25,7 @@ import {
   type NguonAnh,
 } from "@/domain/mon";
 import { xepDip } from "@/domain/lich";
+import type { NgonNgu } from "@/domain/ngon-ngu";
 import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
@@ -34,6 +35,14 @@ import mauNhua from "@/content/mau-nhua.json";
 import mon from "@/content/mon.json";
 import nguonAnh from "@/content/nguon-anh.json";
 import bangAnh from "@/content/anh.json";
+import chinhSachEn from "@/content/en/chinh-sach.json";
+import chuDeEn from "@/content/en/chu-de.json";
+import goiYEn from "@/content/en/goi-y.json";
+import hoiDapEn from "@/content/en/hoi-dap.json";
+import mauNhuaEn from "@/content/en/mau-nhua.json";
+import monEn from "@/content/en/mon.json";
+import nguonAnhEn from "@/content/en/nguon-anh.json";
+import { ghepBanDich } from "./ban-dich";
 
 /** Dịp có ít hơn chừng này món nhận đặt thì ẩn, để không có trang trống. */
 export const MON_TOI_THIEU = 3;
@@ -60,11 +69,11 @@ export type DuLieuTho = Record<
 >;
 
 /** Điền các con số của dieu-khoan.json vào mọi câu chữ trong một khối dữ liệu. */
-function dienHet<T>(x: T, khoan: DieuKhoan): T {
-  if (typeof x === "string") return dienSo(x, khoan) as T;
-  if (Array.isArray(x)) return x.map((y: unknown) => dienHet(y, khoan)) as T;
+function dienHet<T>(x: T, khoan: DieuKhoan, nn: NgonNgu): T {
+  if (typeof x === "string") return dienSo(x, khoan, nn) as T;
+  if (Array.isArray(x)) return x.map((y: unknown) => dienHet(y, khoan, nn)) as T;
   if (x && typeof x === "object")
-    return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, dienHet(y as unknown, khoan)])) as T;
+    return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, dienHet(y as unknown, khoan, nn)])) as T;
   return x;
 }
 
@@ -74,7 +83,7 @@ function kiemTrung(ten: string, ds: string[]): void {
 }
 
 /** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
-export function taoKho(tho: DuLieuTho): Kho {
+export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const dsMon: Mon[] = z.array(monSchema).parse(tho.mon);
   const dsDip: Dip[] = z.array(dipSchema).parse(tho.dip);
   const mau = new Map(
@@ -86,9 +95,9 @@ export function taoKho(tho: DuLieuTho): Kho {
   const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
   const dsNguonAnh = z.array(nguonAnhSchema).parse(tho.nguonAnh);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
-  const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan);
-  const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan);
-  const dsBai: Bai[] = dienHet(z.array(baiSchema).parse(tho.goiY), khoan);
+  const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan, nn);
+  const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan, nn);
+  const dsBai: Bai[] = dienHet(z.array(baiSchema).parse(tho.goiY), khoan, nn);
   const coSeo = [...dsMon, ...dsDip, ...dsChinhSach, ...dsBai];
 
   kiemTrung(
@@ -206,8 +215,24 @@ export function taoKho(tho: DuLieuTho): Kho {
   };
 }
 
-const kho = taoKho({ mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh });
+const thoVi = { mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
 
-export function getKho(): Kho {
-  return kho;
+/** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
+const doc: Record<NgonNgu, () => DuLieuTho> = {
+  vi: () => thoVi,
+  en: () => ({
+    ...thoVi,
+    mon: ghepBanDich("món", mon, monEn, "slug"),
+    dip: ghepBanDich("dịp", chuDe, chuDeEn, "slug"),
+    mau: ghepBanDich("màu nhựa", mauNhua, mauNhuaEn, "id"),
+    hoiDap: ghepBanDich("hỏi đáp", hoiDap, hoiDapEn, "hoi"),
+    chinhSach: ghepBanDich("chính sách", chinhSach, chinhSachEn, "slug"),
+    goiY: ghepBanDich("gợi ý", goiY, goiYEn, "slug"),
+    nguonAnh: ghepBanDich("nguồn ảnh", nguonAnh, nguonAnhEn, "link"),
+  }),
+};
+const daTao: Partial<Record<NgonNgu, Kho>> = {};
+
+export function getKho(nn: NgonNgu): Kho {
+  return (daTao[nn] ??= taoKho(doc[nn](), nn));
 }

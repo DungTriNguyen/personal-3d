@@ -1,4 +1,4 @@
-/** Mỗi loại trang một đại diện, thêm các trang có bảng màu riêng. */
+/** Mỗi loại trang một đại diện, thêm các trang có bảng màu riêng và bản tiếng Anh. */
 export const TRANG = [
   "/",
   "/mon",
@@ -19,5 +19,15 @@ export const TRANG = [
   "/danh-sach",
   "/nguon-mau",
   "/trang-khong-co",
+  "/en",
+  "/en/mon",
+  "/en/mon/bang-ten-de-ban",
+  "/en/chu-de/tet",
+  "/en/xem/bang-ten-de-ban?ten=Alexandra%20Montgomery",
+  "/en/cach-dat",
+  "/en/hoi-dap",
+  "/en/lam-rieng",
+  "/en/lien-he",
+  "/en/goi-y/loi-chuc-tan-gia",
 ];
 export const RONG = [360, 390, 430, 768, 1024, 1440];

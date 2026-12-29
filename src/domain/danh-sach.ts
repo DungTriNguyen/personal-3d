@@ -1,8 +1,9 @@
 import { chuanHoa, DAI_TOI_DA } from "./chu-khac";
-import { dinhDangTien, kepSoLuong, tamTinh, type LuaChon } from "./gia";
+import { ghiGia, kepSoLuong, tamTinh, type LuaChon } from "./gia";
 import { linkXem } from "./lien-ket";
 import { maDoiChieu } from "./ma-doi-chieu";
 import type { KieuKhac } from "./mon";
+import { duongTheo, type NgonNgu } from "./ngon-ngu";
 import { TEN_KIEU } from "./tin-nhan";
 
 /** Món khách đã lưu. Nằm trong máy khách, web không gửi lên máy chủ. */
@@ -69,18 +70,42 @@ export function ghepMon<M extends MonGon>(
 export const tongTien = (ds: readonly { mon: MonGon; chon: LuaChon }[]): number =>
   ds.reduce((t, m) => t + tamTinh(m.mon, m.chon), 0);
 
-export function soanTinDanhSach(ds: readonly { mon: MonGon; chon: LuaChon; mau: string }[], goc: string): string {
-  const tu = ds.some((m) => m.mon.giaTu) ? "từ " : "";
+const CAU = {
+  vi: {
+    mo: (n: number) => `Chào shop, mình muốn đặt ${n} món:`,
+    dong: (chu: string, kieu: string, mau: string, so: number) =>
+      `Chữ: ${chu || "mình gửi sau"}. ${kieu}, ${mau.toLowerCase()}, số lượng ${so}`,
+    ma: "Mã",
+    tong: (gia: string) => `Tạm tính: ${gia}, chưa gồm phí giao.`,
+    duyet: "Nhờ shop gửi hình duyệt trước khi in.",
+  },
+  en: {
+    mo: (n: number) => `Hi, I would like to order ${n} item${n === 1 ? "" : "s"}:`,
+    dong: (chu: string, kieu: string, mau: string, so: number) =>
+      `Text: ${chu || "I will send it later"}. ${kieu}, ${mau.toLowerCase()}, quantity ${so}`,
+    ma: "Code",
+    tong: (gia: string) => `Estimate: ${gia}, delivery not included.`,
+    duyet: "Please send me an approval image before printing.",
+  },
+} satisfies Record<NgonNgu, object>;
+
+export function soanTinDanhSach(
+  ds: readonly { mon: MonGon; chon: LuaChon; mau: string }[],
+  goc: string,
+  nn: NgonNgu,
+): string {
+  const c = CAU[nn];
+  const giaTu = ds.some((m) => m.mon.giaTu);
   return [
-    `Chào shop, mình muốn đặt ${ds.length} món:`,
+    c.mo(ds.length),
     ...ds.flatMap(({ mon, chon, mau }, i) => [
       "",
       `${i + 1}. ${mon.ten} (${mon.ma})`,
-      `Chữ: ${chuanHoa(chon.chu) || "mình gửi sau"}. ${TEN_KIEU[chon.kieu]}, ${mau.toLowerCase()}, số lượng ${chon.soLuong}`,
-      `Mã ${maDoiChieu(mon.ma, chon)}: ${goc}${linkXem(mon.slug, chon)}`,
+      c.dong(chuanHoa(chon.chu), TEN_KIEU[nn][chon.kieu], mau, chon.soLuong),
+      `${c.ma} ${maDoiChieu(mon.ma, chon)}: ${goc}${duongTheo(nn, linkXem(mon.slug, chon))}`,
     ]),
     "",
-    `Tạm tính: ${tu}${dinhDangTien(tongTien(ds))}, chưa gồm phí giao.`,
-    "Nhờ shop gửi hình duyệt trước khi in.",
+    c.tong(ghiGia(tongTien(ds), giaTu, nn)),
+    c.duyet,
   ].join("\n");
 }

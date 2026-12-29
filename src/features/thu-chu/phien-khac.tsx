@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { TEN_KIEU } from "@/domain/tin-nhan";
-import { chu as loi } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import type { CachKhac, Phien } from "./phien";
 
 type Props = CachKhac & {
@@ -13,6 +12,7 @@ type Props = CachKhac & {
 
 /** Phiến khắc rọi đèn theo tay. Bộ dựng hình chỉ tải khi khách cuộn gần tới. */
 export function PhienKhac({ chu, kieu, chat, phong, anhCho, className = "" }: Props) {
+  const loi = useChu();
   const khung = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const phien = useRef<Phien | null>(null);
@@ -56,7 +56,7 @@ export function PhienKhac({ chu, kieu, chat, phong, anhCho, className = "" }: Pr
       <canvas
         ref={cv}
         role="img"
-        aria-label={`Chữ “${chu}”, ${TEN_KIEU[kieu].toLowerCase()}, ${loi.chatLieu[chat].toLowerCase()}`}
+        aria-label={loi.mon.phienTa(chu, loi.kieuKhac[kieu].ten, loi.chatLieu[chat])}
         className={san ? "opacity-100" : "opacity-0"}
       />
     </div>

@@ -52,8 +52,8 @@ describe("chữ cần khắc", () => {
 
 describe("giá", () => {
   it("định dạng tiền kiểu Việt Nam", () => {
-    expect(dinhDangTien(49000)).toBe("49.000đ");
-    expect(dinhDangTien(1340000)).toBe("1.340.000đ");
+    expect(dinhDangTien(49000, "vi")).toBe("49.000đ");
+    expect(dinhDangTien(1340000, "vi")).toBe("1.340.000đ");
   });
   it("cộng tiền theo kiểu khắc và số lượng", () => {
     expect(donGia(mon, "chim")).toBe(200000);
@@ -63,8 +63,8 @@ describe("giá", () => {
     expect([0, -3, 2.9, 500, Number.NaN].map(kepSoLuong)).toEqual([1, 1, 2, 99, 1]);
   });
   it("ghi số ngày làm", () => {
-    expect(hienSoNgay([2, 4])).toBe("2 đến 4 ngày");
-    expect(hienSoNgay([3, 3])).toBe("3 ngày");
+    expect(hienSoNgay([2, 4], "vi")).toBe("2 đến 4 ngày");
+    expect(hienSoNgay([3, 3], "vi")).toBe("3 ngày");
   });
 });
 
@@ -98,9 +98,9 @@ describe("lịch theo giờ Việt Nam", () => {
     expect(trangThaiDip({}, 0)).toBe("quanh-nam");
   });
   it("viết câu cho khách", () => {
-    expect(ngayGon("2027-03-08")).toBe("8/3");
-    expect(cauLich(d, luc("2027-02-20T05:00:00Z"))).toBe("Còn 16 ngày, nhắn trước 26/2");
-    expect(cauLich({}, 0)).toBeNull();
+    expect(ngayGon("2027-03-08", "vi")).toBe("8/3");
+    expect(cauLich(d, luc("2027-02-20T05:00:00Z"), "vi")).toBe("Còn 16 ngày, nhắn trước 26/2");
+    expect(cauLich({}, 0, "vi")).toBeNull();
   });
   it("xếp dịp đang nhận và gần ngày lên trước, dịp đã qua xuống cuối", () => {
     const ds = [
@@ -123,7 +123,7 @@ describe("link thiết kế và lời nhắn", () => {
     expect(c.chu).toHaveLength(40);
   });
   it("lời nhắn có đủ món, chữ, giá, mã và link", () => {
-    const tin = soanTinDat(mon, "Nâu gỗ", chon, "https://vi.du/xem/bang-ten-de-ban?ten=A");
+    const tin = soanTinDat(mon, "Nâu gỗ", chon, "https://vi.du/xem/bang-ten-de-ban?ten=A", "vi");
     for (const s of [
       "Bảng tên để bàn (P3-01)",
       "Nguyễn Quỳnh",
@@ -139,16 +139,21 @@ describe("link thiết kế và lời nhắn", () => {
 describe("lời nhắn làm riêng", () => {
   const trong = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: "chua-co" as const };
   it("chỉ ghi ô khách đã điền, ngày viết kiểu Việt Nam", () => {
-    const tin = soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", chu: "  Nhà  An ", ngay: "2027-03-08", coSan: "anh" });
+    const tin = soanTinRieng(
+      { ...trong, mon: "Kệ sách nhỏ", chu: "  Nhà  An ", ngay: "2027-03-08", coSan: "anh" },
+      "vi",
+    );
     expect(tin).toContain("Món: Kệ sách nhỏ\nChữ cần khắc: Nhà An\nCần trước ngày: 8/3/2027");
     expect(tin).not.toContain("Cỡ chừng");
     expect(tin).toContain("gửi ảnh mẫu bên dưới");
   });
   it("để trống hết vẫn ra câu gửi được", () => {
-    expect(soanTinRieng(trong)).toBe("Chào shop, mình muốn làm riêng một món.\n\nMình chưa có hình, nhờ shop gợi ý.");
+    expect(soanTinRieng(trong, "vi")).toBe(
+      "Chào shop, mình muốn làm riêng một món.\n\nMình chưa có hình, nhờ shop gợi ý.",
+    );
   });
   it("chưa chọn có sẵn gì thì không hứa gửi ảnh thay khách", () => {
-    expect(soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", coSan: null })).toBe(
+    expect(soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", coSan: null }, "vi")).toBe(
       "Chào shop, mình muốn làm riêng một món.\nMón: Kệ sách nhỏ",
     );
   });

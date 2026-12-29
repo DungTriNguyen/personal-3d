@@ -1,3 +1,5 @@
+import type { NgonNgu } from "./ngon-ngu";
+
 /** Ngày tính theo giờ Việt Nam. Việt Nam không đổi giờ mùa nên cộng thẳng 7 tiếng. */
 const MOT_NGAY = 86_400_000;
 
@@ -8,14 +10,30 @@ export function conBaoNhieuNgay(iso: string, luc: number): number {
   return soNgay(iso) - homNay(luc);
 }
 
-/** 2027-03-08 thành 8/3 */
-export function ngayGon(iso: string): string {
+const THANG_ANH = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** 2027-03-08 thành 8/3, tiếng Anh là 8 March vì 8/3 dễ đọc nhầm thành tháng 8. */
+export function ngayGon(iso: string, nn: NgonNgu): string {
   const [, thang, ngay] = iso.split("-");
-  return `${Number(ngay)}/${Number(thang)}`;
+  return nn === "en" ? `${Number(ngay)} ${THANG_ANH[Number(thang) - 1]}` : `${Number(ngay)}/${Number(thang)}`;
 }
 
 /** 2027-03-08 thành 8/3/2027 */
-export const ngayDu = (iso: string): string => `${ngayGon(iso)}/${iso.slice(0, 4)}`;
+export const ngayDu = (iso: string, nn: NgonNgu): string =>
+  `${ngayGon(iso, nn)}${nn === "en" ? " " : "/"}${iso.slice(0, 4)}`;
 
 export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string };
 export type TrangThaiDip = "quanh-nam" | "chua-mo" | "dang-nhan" | "het-han" | "da-qua";
@@ -27,20 +45,42 @@ export function trangThaiDip(d: LichDip, luc: number): TrangThaiDip {
   return conBaoNhieuNgay(d.moTu, luc) > 0 ? "chua-mo" : "dang-nhan";
 }
 
+type CauLich = {
+  chuaMo: (tu: string) => string;
+  dangNhan: (con: number, han: string) => string;
+  hetHan: (con: number) => string;
+  daQua: string;
+};
+const CAU: Record<NgonNgu, CauLich> = {
+  vi: {
+    chuaMo: (tu) => `Nhận đặt từ ${tu}`,
+    dangNhan: (con, han) => `Còn ${con} ngày, nhắn trước ${han}`,
+    hetHan: (con) => (con === 0 ? "Hôm nay, đã hết hạn đặt" : `Còn ${con} ngày, đã hết hạn đặt`),
+    daQua: "Đã qua, hẹn năm sau",
+  },
+  en: {
+    chuaMo: (tu) => `Orders open ${tu}`,
+    dangNhan: (con, han) => `${con} day${con === 1 ? "" : "s"} left, message us before ${han}`,
+    hetHan: (con) =>
+      con === 0 ? "Today, orders are closed" : `${con} day${con === 1 ? "" : "s"} left, orders are closed`,
+    daQua: "Over for this year",
+  },
+};
+
 /** Câu ngắn hiện cạnh tên dịp. */
-export function cauLich(d: LichDip, luc: number): string | null {
+export function cauLich(d: LichDip, luc: number, nn: NgonNgu): string | null {
   const tt = trangThaiDip(d, luc);
   if (tt === "quanh-nam") return null;
   const con = conBaoNhieuNgay(d.ngayLe!, luc);
   switch (tt) {
     case "chua-mo":
-      return `Nhận đặt từ ${ngayGon(d.moTu!)}`;
+      return CAU[nn].chuaMo(ngayGon(d.moTu!, nn));
     case "dang-nhan":
-      return `Còn ${con} ngày, nhắn trước ${ngayGon(d.hanDat!)}`;
+      return CAU[nn].dangNhan(con, ngayGon(d.hanDat!, nn));
     case "het-han":
-      return con === 0 ? "Hôm nay, đã hết hạn đặt" : `Còn ${con} ngày, đã hết hạn đặt`;
+      return CAU[nn].hetHan(con);
     case "da-qua":
-      return "Đã qua, hẹn năm sau";
+      return CAU[nn].daQua;
   }
 }
 

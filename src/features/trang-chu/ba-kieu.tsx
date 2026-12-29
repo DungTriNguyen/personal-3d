@@ -3,14 +3,13 @@
 import { useState } from "react";
 import type { ChatLieu, KieuKhac } from "@/domain/mon";
 import { PhienKhac, useTen, useVuaMon } from "@/features/thu-chu";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 
-const KIEU = Object.keys(chu.kieuKhac) as KieuKhac[];
-const CHAT = Object.keys(chu.chatLieu) as ChatLieu[];
 /** Phiến này chỉ để xem ba kiểu, lấy cỡ của bảng tên để chọn phông cho tên dài. */
 const VUNG = { rongMm: 142, caoMm: 26, phong: ["lon" as const, "nho" as const] };
 
 export function BaKieu({ goiY }: { goiY: string }) {
+  const chu = useChu();
   const ten = useTen().trim() || goiY;
   const [kieu, datKieu] = useState<KieuKhac>("chim");
   const [chat, datChat] = useState<ChatLieu>("then");
@@ -25,7 +24,7 @@ export function BaKieu({ goiY }: { goiY: string }) {
           <p className="mt-4 max-w-[44ch] text-phu">{chu.trangChu.baKieuTa}</p>
           <fieldset className="mt-6">
             <legend className="sr-only">{chu.mon.kieu}</legend>
-            {KIEU.map((k) => (
+            {(Object.keys(chu.kieuKhac) as KieuKhac[]).map((k) => (
               <label key={k} className="dong-chon">
                 <input type="radio" name="ba-kieu" checked={kieu === k} onChange={() => datKieu(k)} />
                 <b className="font-semibold">{chu.kieuKhac[k].ten}</b>
@@ -36,7 +35,7 @@ export function BaKieu({ goiY }: { goiY: string }) {
           <fieldset className="mt-6">
             <legend className="sr-only">{chu.mon.mau}</legend>
             <div className="flex flex-wrap gap-2">
-              {CHAT.map((c) => (
+              {(Object.keys(chu.chatLieu) as ChatLieu[]).map((c) => (
                 <label key={c} className="o-chat">
                   <input type="radio" name="ba-chat" checked={chat === c} onChange={() => datChat(c)} />
                   <i data-chat={c} aria-hidden="true" />

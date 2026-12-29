@@ -1,0 +1,172 @@
+{
+  "tan-gia": {
+    "ten": "Housewarming",
+    "tieuDe": "Housewarming gifts with the family's name",
+    "cauTa": "A new home, with the names of the people in it.",
+    "moDau": [
+      "Housewarming gifts tend to repeat: glasses, bowls, pictures for the wall. A gift with a name on it cannot, because only one home has it. Type the family's name, see it on the item, then message us.",
+      "Not sure what they like? Pick something they will use every day: a coaster set, a self-watering planter, a box for small things. Wood brown and ivory suit most homes."
+    ],
+    "goiY": [
+      {
+        "de": "What to engrave on a housewarming gift",
+        "ta": "The couple's names, the family name, or the new house number. Short text gets thicker letters that you can read from across the room."
+      },
+      {
+        "de": "How early to order",
+        "ta": "Every item shows how many days it takes, plus delivery. If you know the moving date, message us a week ahead and nobody has to rush."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised housewarming gifts, 3D printed",
+      "moTa": "Housewarming gifts engraved with a name, house number or family name: Kumiko box, lotus tealight holder, coaster set. Preview the name, then message us."
+    },
+    "anhBia": {
+      "ta": "Square white box with a black Kumiko lattice lid on a dark wooden table"
+    }
+  },
+  "tet": {
+    "ten": "Tet 2027",
+    "tieuDe": "Tet gifts with the family's name",
+    "cauTa": "Tet, the Lunar New Year, falls on 6 February 2027.",
+    "moDau": [
+      "Red lanterns and the character for good fortune go up in homes all over Vietnam for Tet. Add a family name and yours belongs to one home only, ready to hang again next year.",
+      "Couriers close early before Tet, so we only take orders until the date above. Order early and there is still time to adjust the approval image."
+    ],
+    "goiY": [
+      {
+        "de": "For parents and grandparents",
+        "ta": "A good fortune charm with the family name on the back, or a jewellery box with a name on the lid. Neither needs a power socket."
+      },
+      {
+        "de": "For colleagues and clients",
+        "ta": "A desk name plate or a name keychain, one name each. For larger orders, just send us the list of names."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised Tet gifts and good fortune charms",
+      "moTa": "Good fortune charm, red lantern and jewellery box engraved with a family name for Tet, the Lunar New Year. Preview the name and order in time for delivery."
+    },
+    "anhBia": {
+      "ta": "3D printed lantern glowing orange red among leaves in a dark room"
+    }
+  },
+  "valentine": {
+    "ten": "Valentine's Day",
+    "tieuDe": "Valentine's gifts with both your names",
+    "cauTa": "Sunday 14 February.",
+    "moDau": [
+      "Every gift shop sells heart boxes. Engrave two names on the lid and there is only one like it. Type both names into any item to see how they fit.",
+      "This year 14 February comes the week after Tet, when the workshop and the couriers take a few days off. Message us before Tet to be safe."
+    ],
+    "goiY": [
+      {
+        "de": "Long names are hard to pair",
+        "ta": "Use nicknames, or two initials joined with an ampersand. Short text gives thicker, clearer letters."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised Valentine's gifts for two",
+      "moTa": "Valentine's gifts engraved with two names: heart box, heart tealight holder, name keychain. Preview the names live, approve the image, then we print."
+    },
+    "anhBia": {
+      "ta": "Lattice heart tealight holder glowing yellow in a dark room"
+    }
+  },
+  "8-3": {
+    "ten": "Women's Day",
+    "tieuDe": "Women's Day gifts for wives, mums and teachers",
+    "cauTa": "Monday 8 March.",
+    "moDau": [
+      "Fresh flowers last three days. A printed tulip stays as it is, and a heart vase with a message on it takes a new bunch next year.",
+      "For a teacher or a manager, a desk name plate gets used every day. Check how they spell their name, accents included, before you message us."
+    ],
+    "goiY": [
+      {
+        "de": "For your mum",
+        "ta": "A vase with a short message, or a jewellery box with her name for rings and earrings."
+      },
+      {
+        "de": "For a teacher or a colleague",
+        "ta": "A desk name plate, or one tulip from each pupil with their own name on it, tied into a bunch."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised Women's Day gifts, 8 March",
+      "moTa": "Women's Day gifts with her name: tulip, vase with a message, jewellery box, desk name plate for a teacher. Preview the name and order before the cutoff."
+    },
+    "anhBia": {
+      "ta": "A red tulip with green leaves held against a grey wall"
+    }
+  },
+  "sinh-nhat": {
+    "ten": "Birthday",
+    "tieuDe": "Birthday gifts with a name on them",
+    "cauTa": "With the name of the person you give it to.",
+    "moDau": [
+      "A gift with a name on it shows you planned ahead and did not grab it on the way. Keychains, phone stands and bookmarks are the quickest to make if the birthday is close.",
+      "To add the birth date, type it on the same line and see if it fits. The preview tells you straight away when the text is too long."
+    ],
+    "goiY": [
+      {
+        "de": "Less than a week to go",
+        "ta": "Pick a name keychain or a bookmark and tell us the date you need it. We will say yes or no before you pay anything."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised birthday gifts, 3D printed",
+      "moTa": "Birthday gifts with a name: keychain, cat bookmark, crystal bookends, heart box. Preview the name, pick a colour, and ask us when it can arrive."
+    },
+    "anhBia": {
+      "ta": "Eight two-colour name keychains with metal rings on black leather"
+    }
+  },
+  "ban-lam-viec": {
+    "ten": "Desk",
+    "tieuDe": "Desk accessories with your name",
+    "cauTa": "Small, steady, and easy to read as people walk by.",
+    "moDau": [
+      "A desk name plate suits a reception, a teacher's desk, a clinic, or just your own desk at work. Pen holders, phone stands and bookends carry a name and tidy up at the same time.",
+      "In an air-conditioned room without direct sun, PLA lasts well. If the desk is next to a sunny window, ask us to switch to PETG."
+    ],
+    "goiY": [
+      {
+        "de": "Ordering for a whole team",
+        "ta": "Send us the names and job titles in the chat. We put them all in one approval image, so you check everything once."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised desk accessories, 3D printed",
+      "moTa": "Desk name plate, honeycomb pen holder, phone stand and bookends with your name, for offices, receptions and teachers. Preview it, order from one piece."
+    },
+    "anhBia": {
+      "ta": "Black folding name plate with white lettering SIGNALIST on marble tiles"
+    }
+  },
+  "den": {
+    "ten": "Lights and candles",
+    "tieuDe": "Lights and tealight holders with a name",
+    "cauTa": "A small light, with the name of the person you give it to.",
+    "moDau": [
+      "The tealight holders and lanterns here all use battery LED tealights, the round kind sold almost everywhere. Switch one on and the pattern falls on the wall, with the name on the side or on a leaf.",
+      "The ribbed lamp on the home page is still being test printed and cannot be ordered yet. It is the only item here that plugs in."
+    ],
+    "goiY": [
+      {
+        "de": "Why not a real candle",
+        "ta": "PLA starts to soften at around 60°C and a real flame is far hotter. An LED tealight stays cool, so it can sit by the bed or on a bookshelf."
+      },
+      {
+        "de": "Where it looks best",
+        "ta": "The pattern shows most clearly in a dark room with pale walls. Place it about 20 cm from the wall."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Personalised tealight holders and lanterns",
+      "moTa": "Lotus, honeycomb and heart tealight holders and a Tet lantern with your name, for battery LED tealights. Preview the name on the item, then message us."
+    },
+    "anhBia": {
+      "ta": "White 3D printed lotus with an LED tealight glowing between the petals"
+    }
+  }
+}

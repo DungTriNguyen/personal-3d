@@ -1,16 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { DipDayDu } from "@/domain/mon";
 import { LichDip } from "@/features/chu-de";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import { Anh } from "@/shared/ui/anh";
+import { LienKet } from "@/shared/ui/lien-ket";
 
 type Dip = Pick<DipDayDu, "slug" | "ten" | "cauTa" | "ngayLe" | "moTu" | "hanDat" | "anhBia">;
 
 /** Danh sách dịp. Màn rộng có thêm ảnh đổi theo dòng đang trỏ, điện thoại không tải ảnh này. */
 export function ChoDip({ ds }: { ds: Dip[] }) {
+  const chu = useChu();
   const [ro, datRo] = useState(0);
   return (
     <section data-mau="dem" className="bg-son-dam bien doan text-tren-nhan">
@@ -20,12 +21,12 @@ export function ChoDip({ ds }: { ds: Dip[] }) {
           <ul>
             {ds.map((d, i) => (
               <li key={d.slug} onPointerEnter={() => datRo(i)} onFocus={() => datRo(i)}>
-                <Link href={`/chu-de/${d.slug}`} className="dong-dip">
+                <LienKet href={`/chu-de/${d.slug}`} className="dong-dip">
                   <strong className="font-d">{d.ten}</strong>
                   <span className="dong-dip-phu">
                     <LichDip lich={d} cauTa={d.cauTa} />
                   </span>
-                </Link>
+                </LienKet>
               </li>
             ))}
           </ul>

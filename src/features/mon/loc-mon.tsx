@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { chu } from "@/shared/config/chu-giao-dien";
+import type { Chu } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 
 type Muc = { slug: string; dip: string[]; gia: number; ngay: number; the: ReactNode };
-type Cach = keyof typeof chu.mon.xepTheo;
+type Cach = keyof Chu["mon"]["xepTheo"];
 
 /** Lọc và xếp ngay tại chỗ. Mọi món đều nằm sẵn trong HTML, tắt JavaScript vẫn xem được đủ. */
 export function LocMon({ ds, dip }: { ds: Muc[]; dip: { slug: string; ten: string }[] }) {
+  const chu = useChu();
   const [chon, datChon] = useState("");
   const [cach, datCach] = useState<Cach>("goiY");
   const loc = chon ? ds.filter((m) => m.dip.includes(chon)) : ds;

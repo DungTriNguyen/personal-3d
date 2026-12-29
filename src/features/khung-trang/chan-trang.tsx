@@ -1,11 +1,13 @@
-import Link from "next/link";
 import type { DipDayDu, MonDayDu } from "@/domain/mon";
+import type { NgonNgu } from "@/domain/ngon-ngu";
 import { NutNhan } from "@/features/nhan-tin";
-import { chu } from "@/shared/config/chu-giao-dien";
 import { thuongHieu } from "@/shared/config/brand";
+import { chuTheo } from "@/shared/config/chu-theo";
 import { lienHe } from "@/shared/config/lien-he";
-import { TRANG_MENU, trangThongTin } from "@/shared/config/trang-thong-tin";
+import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
+import { LienKet } from "@/shared/ui/lien-ket";
+import { NutNgonNgu } from "./nut-ngon-ngu";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-trung hover:underline lg:min-h-9";
 
@@ -24,9 +26,9 @@ function Cot({ de, ds }: { de: string; ds: Muc[] }) {
       <ul>
         {ds.map((m) => (
           <li key={m.href}>
-            <Link href={m.href} className={LK}>
+            <LienKet href={m.href} className={LK}>
               {m.ten}
-            </Link>
+            </LienKet>
           </li>
         ))}
       </ul>
@@ -34,9 +36,10 @@ function Cot({ de, ds }: { de: string; ds: Muc[] }) {
   );
 }
 
-type Props = { mon: MonDayDu[]; dip: DipDayDu[]; bai: Trang[]; chinhSach: Trang[] };
+type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; bai: Trang[]; chinhSach: Trang[] };
 
-export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
+export function ChanTrang({ nn, mon, dip, bai, chinhSach }: Props) {
+  const chu = chuTheo(nn);
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
     <footer
@@ -53,7 +56,7 @@ export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
         <Cot
           de={chu.chan.datHang}
           ds={[
-            ...TRANG_MENU.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` })),
+            ...TRANG_MENU.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` })),
             ...toi("/chinh-sach", chinhSach),
           ]}
         />
@@ -76,9 +79,10 @@ export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 border-t border-ke pt-5 text-[.9rem] text-phu">
         {mon.some((m) => m.demo) && <p>{chu.chung.banXemThu}</p>}
-        <Link href="/nguon-mau" className="inline-flex min-h-11 items-center underline underline-offset-4">
-          {trangThongTin["nguon-mau"].ten}
-        </Link>
+        <LienKet href="/nguon-mau" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {chuTrangTin("nguon-mau", nn).ten}
+        </LienKet>
+        <NutNgonNgu className="inline-flex min-h-11 items-center underline underline-offset-4" />
       </div>
     </footer>
   );

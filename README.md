@@ -2,7 +2,7 @@
 
 Website đèn và đồ in 3D khắc tên. Khách gõ tên, thấy tên hiện trên món, rồi nhắn tin cho shop để chốt. Thương hiệu: **Khắc**.
 
-**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Món, giá, ảnh đều là mẫu, chính sách là bản nháp, chưa đưa lên mạng.
+**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Có tiếng Việt (mặc định) và tiếng Anh ở `/en`, giao diện tối (mặc định) và sáng. Web đang chạy ở địa chỉ thử `workers.dev`, chặn Google. Món lấy từ mẫu có giấy phép cho bán nhưng shop chưa tự in và chụp, giá là dự kiến, chính sách là bản nháp.
 
 **Techstack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, chạy trên Cloudflare Workers qua OpenNext.
 
@@ -47,8 +47,9 @@ Không phải sửa code, chỉ sửa dữ liệu trong `src/content/`. Ghi thi�
 1. Đặt ảnh vào `assets-src/`, tên không dấu, ví dụ `bang-ten-go.jpg`, rồi chạy `npm run anh`.
 2. Chép một món trong `mon.json`, sửa lại. `dip` ghi món thuộc những dịp nào.
 3. Món thật thì `demo: false`, ghi `ngayInThu`, ảnh ghi `loai: "that"`. Món mẫu để `demo: true`, Google sẽ không thấy.
-4. Thêm dịp mới: thêm một mục trong `chu-de.json` và gắn ít nhất ba món. Ít hơn ba món thì dịp tự ẩn.
-5. Đổi địa chỉ một trang đã lên mạng: ghi địa chỉ cũ vào `slugCu`, web tự chuyển hướng.
+4. Ghi phần chữ tiếng Anh của món vào `src/content/en/mon.json`, cùng `slug`. Giá, ảnh, số ngày không ghi lại. Thiếu câu thì build dừng và chỉ chỗ.
+5. Thêm dịp mới: thêm một mục trong `chu-de.json` và gắn ít nhất ba món. Ít hơn ba món thì dịp tự ẩn.
+6. Đổi địa chỉ một trang đã lên mạng: ghi địa chỉ cũ vào `slugCu`, web tự chuyển hướng.
 
 ## Sửa chính sách, hỏi đáp, bài gợi ý
 
@@ -57,7 +58,8 @@ Cũng nằm trong `src/content/`, không phải sửa code.
 1. Con số chung (cọc, số ngày báo lỗi, số lần sửa hình, số ngày giao) ghi một lần ở `dieu-khoan.json`. Các trang tự lấy theo.
 2. Lời từng trang chính sách ở `chinh-sach.json`, câu hỏi ở `hoi-dap.json`.
 3. **Chốt chính sách xong thì đổi `demo` trong `dieu-khoan.json` thành `false`.** Trước đó các trang có cam kết ghi "Bản nháp" và không lên Google. Đổi xong vẫn cần ít nhất một món thật thì Google mới thấy các trang này.
-4. Thêm bài gợi ý: thêm một mục trong `goi-y.json`. Món nhắc trong bài lấy theo `slug` của `mon.json`, giá tự cập nhật.
+4. Sửa tệp nào thì sửa tệp cùng tên trong `src/content/en/`. Số đoạn, số ý hai bên phải bằng nhau.
+5. Thêm bài gợi ý: thêm một mục trong `goi-y.json`. Món nhắc trong bài lấy theo `slug` của `mon.json`, giá tự cập nhật.
 
 Link Zalo, Messenger, Instagram, Telegram ghi ở `src/shared/config/lien-he.ts`. Câu chữ trên web ghi ở `chu-giao-dien.ts` (nút, nhãn) và `chu-trang.ts` (từng trang) trong cùng thư mục.
 

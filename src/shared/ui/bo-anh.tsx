@@ -1,10 +1,12 @@
 import type { AnhDayDu } from "@/domain/mon";
-import { chu } from "@/shared/config/chu-giao-dien";
+import type { NgonNgu } from "@/domain/ngon-ngu";
+import { chuTheo } from "@/shared/config/chu-theo";
 import { Anh } from "./anh";
 import { NhanAnh } from "./nhan-anh";
 
 /** Ảnh món: điện thoại vuốt ngang, máy tính thì ảnh đầu lớn, các ảnh sau xếp dưới. Không cần JavaScript. */
-export function BoAnh({ ds }: { ds: AnhDayDu[] }) {
+export function BoAnh({ ds, nn }: { ds: AnhDayDu[]; nn: NgonNgu }) {
+  const chu = chuTheo(nn);
   const nhieu = ds.length > 1;
   return (
     <div
@@ -20,7 +22,7 @@ export function BoAnh({ ds }: { ds: AnhDayDu[] }) {
             uuTien={i === 0}
             className="size-full object-cover"
           />
-          <NhanAnh loai={a.loai} />
+          <NhanAnh loai={a.loai} chu={chu} />
         </div>
       ))}
     </div>

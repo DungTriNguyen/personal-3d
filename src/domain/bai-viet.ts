@@ -3,6 +3,7 @@ import { anhSchema, ngaySchema, seoSchema, slugSchema, type AnhDayDu, type MonDa
 import type { DieuKhoan } from "./dieu-khoan";
 import { DAI_TOI_DA, kyTuKhongKhacDuoc } from "./chu-khac";
 import { hienSoNgay } from "./gia";
+import type { NgonNgu } from "./ngon-ngu";
 
 /** Trang chữ: chính sách và bài gợi ý. Cả hai chia thành mục, mỗi mục có tiêu đề, đoạn, ý và món đi kèm. */
 const mucSchema = z.object({
@@ -62,12 +63,12 @@ export type BaiDayDu = Omit<Bai, "muc" | "anhBia" | "khac"> & {
 };
 
 /** Con số chính sách chỉ nằm ở dieu-khoan.json. Trong bài viết {baoLoiNgay}, web tự điền. */
-export function dienSo(chu: string, k: DieuKhoan): string {
+export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
   const so: Record<string, string> = {
     baoLoiNgay: String(k.baoLoiNgay),
     datCocPhanTram: String(k.datCocPhanTram),
     suaHinhLan: String(k.suaHinhLan),
-    giaoHangNgay: hienSoNgay(k.giaoHangNgay),
+    giaoHangNgay: hienSoNgay(k.giaoHangNgay, nn),
   };
   return chu.replace(/\{(\w+)\}/g, (_, ten: string) => {
     const x = so[ten];

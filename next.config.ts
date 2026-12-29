@@ -40,11 +40,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Ảnh thu nhỏ sẵn bằng scripts/anh.ts, không dùng bộ xử lý ảnh lúc chạy.
   images: { unoptimized: true },
+  // Hai ngôn ngữ có hai khung <html>, nên trang 404 phải tự có khung riêng (ADR-004).
+  experimental: { globalNotFound: true },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
   async headers() {
     return [
       { source: "/:path*", headers: baoMat },
       { source: "/xem/:path*", headers: khongLenGoogle },
+      { source: "/en/xem/:path*", headers: khongLenGoogle },
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },
