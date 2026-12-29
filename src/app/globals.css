@@ -2,6 +2,9 @@
 @import "../../brand/mau.css";
 
 /* Màu, phông lấy từ brand/. Lớp dưới đây chỉ gom những gì dùng lại nhiều nơi, còn lại viết bằng lớp Tailwind. */
+/* sang:… chỉ áp dụng khi khách chọn giao diện sáng */
+@custom-variant sang (&:where([data-giao-dien="sang"], [data-giao-dien="sang"] *));
+
 @theme inline {
   --color-nen: var(--nen);
   --color-o: var(--o);
@@ -17,6 +20,7 @@
   --color-son-dam: var(--son-dam);
   --color-trung: var(--trung);
   --color-lua: var(--lua);
+  --color-diem: var(--diem);
   --font-d: var(--f-d);
   --font-b: var(--f-b);
 }
@@ -28,11 +32,16 @@
     color-scheme: dark;
     scroll-padding-top: calc(var(--cao-dau) + 16px);
   }
+  [data-giao-dien="sang"],
   [data-mau="nga"] {
     color-scheme: light;
   }
+  [data-mau="dem"],
+  [data-mau="son"] {
+    color-scheme: dark;
+  }
   html {
-    background: var(--then);
+    background: var(--nen);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -190,7 +199,7 @@
     white-space: nowrap;
   }
   .nut-loc[aria-pressed="true"] {
-    border-color: var(--lua);
+    border-color: var(--diem);
     color: var(--chu);
   }
   .o-nhap {
@@ -202,14 +211,14 @@
     background: var(--o);
     font-size: 1rem;
     font-weight: 400;
-    caret-color: var(--lua);
+    caret-color: var(--diem);
   }
   .o-nhap::placeholder {
     color: var(--phu);
     opacity: 1;
   }
   .o-nhap[aria-invalid="true"] {
-    border-color: var(--lua);
+    border-color: var(--diem);
   }
   .o-chon {
     position: relative;
@@ -285,8 +294,8 @@
     border-radius: 50%;
   }
   .dong-chon input:checked {
-    border: 6px solid var(--lua);
-    background: var(--then);
+    border: 6px solid var(--diem);
+    background: var(--nen);
   }
   .o-chat {
     position: relative;
@@ -304,6 +313,7 @@
     height: 30px;
     border-bottom: 9px solid var(--duoi);
     background: var(--tren);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--chu) 18%, transparent);
   }
   .o-chat i[data-chat="then"] {
     --tren: color-mix(in srgb, var(--then) 80%, black);
@@ -432,7 +442,7 @@
   .y-doc li::before {
     display: inline-block;
     width: 22px;
-    color: var(--nhan);
+    color: var(--diem);
     content: "–";
     text-indent: 0;
   }
@@ -693,7 +703,7 @@
     outline: none;
   }
   .o-ten input:focus {
-    border-color: var(--lua);
+    border-color: var(--diem);
   }
   .o-ten input::placeholder {
     color: color-mix(in srgb, var(--phu) 78%, var(--then));

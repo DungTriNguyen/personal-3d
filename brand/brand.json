@@ -51,6 +51,7 @@
         "ke-dam": "#6e5a4d",
         "nhan": "#a4231a",
         "tren-nhan": "#fff4e4",
+        "diem": "#ffc65c",
         "vien-focus": "#ffc65c",
         "hop": "#211713",
         "man": "rgba(8,4,3,.72)",
@@ -74,6 +75,7 @@
         "ke-dam": "#b4685c",
         "nhan": "#efe3cf",
         "tren-nhan": "#43100b",
+        "diem": "#ffc65c",
         "hop": "#4d0f0a",
         "vien-focus": "#ffd98f"
       }
@@ -87,9 +89,10 @@
         "chu": "#221612",
         "phu": "#6a5447",
         "ke": "#d9c8ad",
-        "ke-dam": "#a08c78",
+        "ke-dam": "#8a7562",
         "nhan": "#a4231a",
         "tren-nhan": "#fff4e4",
+        "diem": "#8f5410",
         "hop": "#f8f0e1",
         "vien-focus": "#7c1d16"
       }

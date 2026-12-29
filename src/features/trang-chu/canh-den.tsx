@@ -26,7 +26,7 @@ export function CanhDen({ canh, den, bangTen }: Props) {
   const t = chu.trangChu;
 
   return (
-    <section className="canh">
+    <section data-mau="dem" className="canh">
       <ChupDen
         doc={canh.doc}
         ngang={canh.ngang}

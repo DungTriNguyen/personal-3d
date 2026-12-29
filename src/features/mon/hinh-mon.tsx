@@ -19,7 +19,7 @@ export function HinhMon({ mon, chon, phong, anhCho, uuTien }: Props) {
   if (mon.canhDen) {
     return (
       <figure className="grid gap-3">
-        <div className="khung-den tran-le">
+        <div data-mau="dem" className="khung-den tran-le">
           <ChupDen
             doc={mon.canhDen}
             chu={chuHien}

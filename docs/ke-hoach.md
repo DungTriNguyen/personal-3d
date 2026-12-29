@@ -115,7 +115,7 @@ Ba điểm yếu cần xử lý:
 |---|---|---|---|---|---|
 | **Đêm** | Mặc định | `#17100d` | `#efe3cf` (14,8:1) | `#bda994` (8,3:1) | `#a4231a`, chữ `#fff4e4` (6,8:1) |
 | **Sơn son** | Tết và các dịp lễ | `#5e130d` | `#fbeedb` (11,7:1) | `#e6bfa9` (7,9:1) | `#efe3cf`, chữ `#43100b` (12,6:1) |
-| **Giấy ngà** | Trang đọc dài, chế độ nền sáng | `#efe3cf` | `#221612` (13,9:1) | `#6a5447` (5,6:1) | `#a4231a`, chữ `#fff4e4` (6,8:1) |
+| **Giấy ngà** | Giao diện sáng của cả trang | `#efe3cf` | `#221612` (13,9:1) | `#6a5447` (5,6:1) | `#a4231a`, chữ `#fff4e4` (6,8:1) |
 
 Số trong ngoặc là độ tương phản, mức cần đạt là 4,5:1. Cảnh đèn ở đầu trang luôn giữ nền tối vì ảnh chụp trong phòng tối.
 
@@ -562,6 +562,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Giao diện sáng tối (29/12/2026):** thêm nút đổi trên đầu trang, mặc định là tối vì đó là bảng màu gốc của thương hiệu. Bản sáng dùng bảng Giấy ngà. Lựa chọn nhớ trên máy khách, đặt trước khi trang hiện nên không nháy màu. Các trang để đọc trước đây luôn nền ngà, nay theo giao diện khách chọn. Cảnh đèn, trang dịp nền đỏ và chân trang giữ nguyên ở cả hai. Màu viền đậm của bảng Giấy ngà sẫm hơn một chút cho đủ 3:1.
 - **Món thật (29/12/2026):** thay hàng mẫu bằng 20 món in từ mẫu trên Printables, chỉ nhận giấy phép cho bán và cho sửa. Mỗi món ghi tác giả, link gốc, giấy phép, và có trang `/nguon-mau` gom lại. Ảnh là ảnh bản in của tác giả, có nhãn, chưa có phần khắc tên. Trang dịp "Đèn" thành "Đèn và nến" vì đã đủ món. Địa chỉ `/mon/khoi-ten-de-ban` và `/mon/den-dau-giuong` chuyển hướng sang món gần nhất. Giá vẫn là ước lượng nên web vẫn chặn Google.
 - **Bản xem thử trên mạng (29/12/2026):** web chạy ở địa chỉ `workers.dev`, chặn Google. Gộp vào `main` thì Cloudflare tự đưa web lên. Nhánh chưa gộp được dựng thử, và thiếu biến thì tự dùng giá trị tạm. Bản của `main` thiếu biến vẫn dừng.
 - **Giai đoạn 2, phần trang (29/12/2026):** thêm cách đặt, hỏi đáp, liên hệ, làm riêng, danh sách đã lưu, bốn trang chính sách và hai bài gợi ý. Danh sách chỉ nằm trên máy khách, nhiều nhất 12 món. Các mức cọc, báo lỗi, sửa hình, giao hàng và hủy đơn là **bản nháp**, trang ghi rõ như vậy và chưa cho lên Google tới khi chủ shop xác nhận (`demo` trong `dieu-khoan.json`). JavaScript cả trang khoảng 174 KB nén. Còn chờ chủ shop: xác nhận chính sách, ảnh món thật, link liên hệ, nội dung trang về chúng tôi.

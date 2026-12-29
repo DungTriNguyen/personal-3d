@@ -8,8 +8,8 @@ export const thuongHieu = {
   nganhHang: "đèn và đồ in 3D khắc tên",
 } as const;
 
-/** Màu thanh trình duyệt trên điện thoại, bằng nền của bảng màu mặc định. */
-export const mauTrinhDuyet = brand.themes.dem.tokens.nen;
+/** Màu thanh trình duyệt trên điện thoại, bằng nền của giao diện đang dùng. */
+export const mauTrinhDuyet = { toi: brand.themes.dem.tokens.nen, sang: brand.themes.nga.tokens.nen } as const;
 
 const { large, small } = brand.fonts.engraving;
 

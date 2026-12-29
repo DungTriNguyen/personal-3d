@@ -27,7 +27,7 @@ export default async function TrangCachDat() {
         <ol className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
           {t.buoc(khoan.datCocPhanTram, khoan.suaHinhLan, giao).map((b, i) => (
             <li key={b.de} className="grid grid-cols-[2.2rem_1fr]">
-              <span className="font-d text-[1.9rem] leading-none text-nhan" aria-hidden="true">
+              <span className="font-d text-[1.9rem] leading-none text-diem" aria-hidden="true">
                 {i + 1}
               </span>
               <div>

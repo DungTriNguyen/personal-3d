@@ -5,10 +5,10 @@ import { DuongDan, type Buoc } from "./duong-dan";
 
 type Props = { buoc: Buoc[]; tieuDe: string; moDau: string; canhDau?: ReactNode; children: ReactNode };
 
-/** Khung của mọi trang để đọc: nền giấy ngà, đường dẫn, tiêu đề, câu mở đầu. */
+/** Khung của mọi trang để đọc: đường dẫn, tiêu đề, câu mở đầu. */
 export function KhungDoc({ buoc, tieuDe, moDau, canhDau, children }: Props) {
   return (
-    <div data-mau="nga" className="bg-nen bien pt-3 pb-24 text-chu lg:pb-32">
+    <div className="bien pt-3 pb-24 lg:pb-32">
       <JsonLd data={duongDanLd(buoc)} />
       <DuongDan buoc={buoc} />
       <header className="mt-4 grid gap-x-[5vw] gap-y-6 lg:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
