@@ -2,8 +2,10 @@ import { z } from "zod";
 
 /** Kiểu và luật dữ liệu của món, dịp. Dữ liệu sai thì build dừng (kế hoạch mục 5.4). */
 
-const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Địa chỉ chỉ gồm chữ thường không dấu, số và dấu gạch nối");
-const ngay = z.iso.date();
+export const slugSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Địa chỉ chỉ gồm chữ thường không dấu, số và dấu gạch nối");
+export const ngaySchema = z.iso.date();
 
 export const KIEU_KHAC = ["chim", "noi", "xuyen-sang"] as const;
 export type KieuKhac = (typeof KIEU_KHAC)[number];
@@ -38,14 +40,14 @@ const canhDenSchema = z.object({
   doCong: z.number().min(0).max(1),
 });
 
-const seoSchema = z.object({
+export const seoSchema = z.object({
   tieuDe: z.string().min(10).max(70),
   moTa: z.string().min(60).max(170),
 });
 
 export const monSchema = z
   .object({
-    slug,
+    slug: slugSchema,
     ma: z.string().regex(/^P3-\d{2,3}$/, "Mã món có dạng P3-01"),
     ten: z.string().min(2),
     cauTa: z.string().min(20),
@@ -54,14 +56,14 @@ export const monSchema = z
     cachLam: z.string().min(20),
     luuY: z.array(z.string().min(8)).min(1),
     seo: seoSchema,
-    slugCu: z.array(slug).default([]),
-    capNhat: ngay,
-    dip: z.array(slug).min(1),
+    slugCu: z.array(slugSchema).default([]),
+    capNhat: ngaySchema,
+    dip: z.array(slugSchema).min(1),
     trangThai: z.enum(["nhan-dat", "sap-co"]),
     gia: z.number().int().positive(),
     giaTu: z.boolean().default(false),
     kieu: z.array(z.object({ id: z.enum(KIEU_KHAC), cong: z.number().int().nonnegative().default(0) })).min(1),
-    mau: z.array(slug).min(1),
+    mau: z.array(slugSchema).min(1),
     kichThuoc: z.string().min(4),
     nhua: z.string().min(3),
     soNgay: z.tuple([z.number().int().positive(), z.number().int().positive()]),
@@ -85,9 +87,9 @@ export const monSchema = z
       })
       .optional(),
     coDien: z.boolean().default(false),
-    hopQuy: z.object({ so: z.string().min(3), noiCap: z.string().min(3), hetHan: ngay }).optional(),
+    hopQuy: z.object({ so: z.string().min(3), noiCap: z.string().min(3), hetHan: ngaySchema }).optional(),
     quyenThietKe: z.enum(["tu-ve", "giay-phep-ban"]),
-    ngayInThu: ngay.optional(),
+    ngayInThu: ngaySchema.optional(),
     demo: z.boolean().default(false),
   })
   .superRefine((m, ctx) => {
@@ -108,22 +110,22 @@ export type Mon = z.infer<typeof monSchema>;
 
 export const dipSchema = z
   .object({
-    slug,
+    slug: slugSchema,
     ten: z.string().min(2),
     tieuDe: z.string().min(4),
     cauTa: z.string().min(8),
     moDau: z.array(z.string().min(40)).min(1),
     goiY: z.array(z.object({ de: z.string().min(3), ta: z.string().min(20) })).default([]),
     seo: seoSchema,
-    slugCu: z.array(slug).default([]),
-    capNhat: ngay,
+    slugCu: z.array(slugSchema).default([]),
+    capNhat: ngaySchema,
     bangMau: z.enum(BANG_MAU).default("dem"),
     anhBia: anhSchema,
     /** Món muốn đứng đầu trang dịp, theo thứ tự. Món khác xếp sau. */
-    monDau: z.array(slug).default([]),
-    ngayLe: ngay.optional(),
-    moTu: ngay.optional(),
-    hanDat: ngay.optional(),
+    monDau: z.array(slugSchema).default([]),
+    ngayLe: ngaySchema.optional(),
+    moTu: ngaySchema.optional(),
+    hanDat: ngaySchema.optional(),
     thuTu: z.number().int(),
   })
   .superRefine((d, ctx) => {
@@ -144,24 +146,13 @@ export const dipSchema = z
 export type Dip = z.infer<typeof dipSchema>;
 
 export const mauNhuaSchema = z.object({
-  id: slug,
+  id: slugSchema,
   ten: z.string().min(2),
   hex: z.string().regex(/^#[0-9a-f]{6}$/),
   chat: z.enum(CHAT_LIEU),
   conHang: z.boolean().default(true),
 });
 export type MauNhua = z.infer<typeof mauNhuaSchema>;
-
-export const dieuKhoanSchema = z.object({
-  baoLoiNgay: z.number().int().positive(),
-  datCocPhanTram: z.number().int().min(0).max(100),
-  suaHinhLan: z.number().int().positive(),
-  giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
-});
-export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;
-
-export const hoiDapSchema = z.object({ hoi: z.string().min(8).endsWith("?"), dap: z.string().min(20) });
-export type HoiDap = z.infer<typeof hoiDapSchema>;
 
 /** Thông số ảnh đã thu nhỏ, do scripts/anh.ts ghi ra. */
 export const thongSoAnhSchema = z.object({

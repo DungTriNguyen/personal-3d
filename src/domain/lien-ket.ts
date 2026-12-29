@@ -12,6 +12,10 @@ export function thamSo(chon: LuaChon): string {
   return p.toString();
 }
 
+export function linkXem(slug: string, chon: LuaChon): string {
+  return `/xem/${slug}?${thamSo(chon)}`;
+}
+
 /** Đọc lựa chọn từ link. Link do người khác gửi nên giá trị lạ thì bỏ, lấy giá trị đầu của món. */
 export function docThamSo(
   tim: string,

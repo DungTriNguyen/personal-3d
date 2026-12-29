@@ -4,7 +4,7 @@ import { dinhDangTien, donGia, hienSoNgay, kepSoLuong, tamTinh } from "@/domain/
 import { cauLich, conBaoNhieuNgay, ngayGon, trangThaiDip, xepDip } from "@/domain/lich";
 import { docThamSo, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
-import { soanTinDat } from "@/domain/tin-nhan";
+import { soanTinDat, soanTinRieng } from "@/domain/tin-nhan";
 
 const mon = {
   ma: "P3-01",
@@ -133,5 +133,18 @@ describe("link thiết kế và lời nhắn", () => {
       "https://vi.du/xem/",
     ])
       expect(tin).toContain(s);
+  });
+});
+
+describe("lời nhắn làm riêng", () => {
+  const trong = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: "chua-co" as const };
+  it("chỉ ghi ô khách đã điền, ngày viết kiểu Việt Nam", () => {
+    const tin = soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", chu: "  Nhà  An ", ngay: "2027-03-08", coSan: "anh" });
+    expect(tin).toContain("Món: Kệ sách nhỏ\nChữ cần khắc: Nhà An\nCần trước ngày: 8/3/2027");
+    expect(tin).not.toContain("Cỡ chừng");
+    expect(tin).toContain("gửi ảnh mẫu bên dưới");
+  });
+  it("để trống hết vẫn ra câu gửi được", () => {
+    expect(soanTinRieng(trong)).toBe("Chào shop, mình muốn làm riêng một món.\n\nMình chưa có hình, nhờ shop gợi ý.");
   });
 });

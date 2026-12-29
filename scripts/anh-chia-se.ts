@@ -16,16 +16,20 @@ type Bang = Record<string, { ma: string; co: number[] }>;
 const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
 
 async function main() {
-  const [mon, dip, bang, brand] = await Promise.all([
+  const [mon, dip, bai, bang, brand] = await Promise.all([
     doc<{ slug: string; anh: Anh[] }[]>("src/content/mon.json"),
     doc<{ slug: string; anhBia: Anh }[]>("src/content/chu-de.json"),
+    doc<{ slug: string; anhBia: Anh }[]>("src/content/goi-y.json"),
     doc<Bang>("src/content/anh.json"),
     doc<{ colors: { hex: string }[] }>("brand/brand.json"),
   ]);
   const viec: [string, Anh][] = [
     ["trang-chu", { tep: "canh-den-ngang-bat" }],
+    ["cach-dat", { tep: "viec-in-lop" }],
+    ["lam-rieng", { tep: "lam-rieng-tuong" }],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),
     ...dip.map((d): [string, Anh] => [`dip-${d.slug}`, d.anhBia]),
+    ...bai.map((b): [string, Anh] => [`goi-y-${b.slug}`, b.anhBia]),
   ];
   await mkdir(RA, { recursive: true });
   const nen = brand.colors[0]!.hex;

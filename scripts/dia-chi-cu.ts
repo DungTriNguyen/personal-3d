@@ -13,5 +13,10 @@ export function diaChiCu(goc = "src/content"): { source: string; destination: st
         permanent: true as const,
       })),
     );
-  return [...cua(doc("mon.json"), "/mon"), ...cua(doc("chu-de.json"), "/chu-de")];
+  return [
+    ...cua(doc("mon.json"), "/mon"),
+    ...cua(doc("chu-de.json"), "/chu-de"),
+    ...cua(doc("goi-y.json"), "/goi-y"),
+    ...cua(doc("chinh-sach.json"), "/chinh-sach"),
+  ];
 }

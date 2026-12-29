@@ -12,3 +12,13 @@ export function dipLenGoogle(slug: string, mon: readonly MonGon[]): boolean {
 
 /** Trang chủ và trang tất cả món: có ít nhất một món thật. */
 export const trangChungLenGoogle = (mon: readonly Pick<MonGon, "demo">[]): boolean => mon.some(monLenGoogle);
+
+/** Cách đặt, hỏi đáp, chính sách có nêu con số cam kết, nên còn phải chờ chủ shop chốt điều khoản. */
+export const trangCamKetLenGoogle = (mon: readonly Pick<MonGon, "demo">[], khoan: { demo: boolean }): boolean =>
+  trangChungLenGoogle(mon) && !khoan.demo;
+
+/** Bài gợi ý chỉ món nào thì món đó phải là món thật. */
+export function baiLenGoogle(bai: { muc: { mon: Pick<MonGon, "demo">[] }[]; khac?: { mon: Pick<MonGon, "demo">[] } }) {
+  const mon = [...bai.muc.flatMap((m) => m.mon), ...(bai.khac?.mon ?? [])];
+  return mon.length > 0 && mon.every(monLenGoogle);
+}

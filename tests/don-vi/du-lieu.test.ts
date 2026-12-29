@@ -5,10 +5,12 @@ import mau from "@/content/mau-nhua.json";
 import anh from "@/content/anh.json";
 import hoiDap from "@/content/hoi-dap.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
+import chinhSach from "@/content/chinh-sach.json";
+import goiY from "@/content/goi-y.json";
 import { getKho, taoKho } from "@/data";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
-const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan };
+const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, chinhSach, goiY };
 const bangTen = mon.find((m) => m.slug === "bang-ten-de-ban")!;
 const den = mon.find((m) => m.slug === "den-chup-gan")!;
 /** Thay một món rồi dựng lại kho dữ liệu. */
@@ -48,12 +50,30 @@ describe("dữ liệu sai thì dừng", () => {
   });
 });
 
+describe("bài viết và chính sách", () => {
+  it("điền con số từ dieu-khoan.json, không để sót dấu ngoặc", async () => {
+    const chu = JSON.stringify(await Promise.all([getKho().dsChinhSach(), getKho().dsBai(), getKho().hoiDap()]));
+    expect(chu).not.toMatch(/\{\w+\}/);
+    expect(chu).toContain(`cọc ${dieuKhoan.datCocPhanTram}%`);
+    const sai = [{ ...hoiDap[0], dap: "Shop bảo hành {baoHanh} ngày cho mọi món." }];
+    expect(() => taoKho({ ...tho, hoiDap: sai })).toThrow(/baoHanh/);
+  });
+  it("bài nói về một tầm giá thì món trong mục phải đúng tầm đó", () => {
+    expect(voi({ slug: "moc-khoa-ten" }, { gia: 155000 })).toThrow(/không thuộc mục/);
+  });
+  it("câu gợi ý khắc phải khắc được", () => {
+    const khac = { ...goiY[1]!.khac!, nhom: [{ ten: "Thử", cau: ["Nhà mới ♥", "An cư"] }] };
+    expect(() => taoKho({ ...tho, goiY: [{ ...goiY[1], khac }] })).toThrow(/không khắc được/);
+  });
+});
+
 describe("địa chỉ cũ", () => {
   it("chuyển hướng vĩnh viễn sang địa chỉ mới", async () => {
     const { mkdtempSync, writeFileSync } = await import("node:fs");
     const thuMuc = mkdtempSync("/tmp/dia-chi-cu-");
     writeFileSync(`${thuMuc}/mon.json`, JSON.stringify([{ slug: "moi", slugCu: ["cu"] }]));
-    writeFileSync(`${thuMuc}/chu-de.json`, JSON.stringify([{ slug: "tet" }]));
+    for (const t of ["chu-de", "goi-y", "chinh-sach"])
+      writeFileSync(`${thuMuc}/${t}.json`, JSON.stringify([{ slug: "tet" }]));
     expect(diaChiCu(thuMuc)).toEqual([{ source: "/mon/cu", destination: "/mon/moi", permanent: true }]);
   });
 });

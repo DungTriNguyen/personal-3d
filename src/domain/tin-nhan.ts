@@ -1,5 +1,6 @@
 import { chuanHoa } from "./chu-khac";
 import { dinhDangTien, tamTinh, type LuaChon } from "./gia";
+import { ngayDu } from "./lich";
 import { maDoiChieu } from "./ma-doi-chieu";
 import type { KieuKhac } from "./mon";
 
@@ -28,5 +29,37 @@ export function soanTinHoi(mon: { ma: string; ten: string }): string {
 }
 
 export const TIN_CHUNG = "Chào shop, mình muốn hỏi về ";
-export const TIN_LAM_RIENG =
-  "Chào shop, mình muốn làm riêng một món.\nMón: \nChữ cần khắc: \nCỡ chừng: \nCần trước ngày: \n\nMình gửi ảnh mẫu bên dưới.";
+
+/** Việc hay nhắn nhất, để khách khỏi nghĩ mở lời ra sao. */
+export const TIN_NHIEU =
+  "Chào shop, mình muốn đặt nhiều món giống nhau.\nMón: \nSố lượng: \nChữ trên từng món: \nCần trước ngày: ";
+export const TIN_LOI =
+  "Chào shop, món mình nhận bị lỗi.\nMã đối chiếu: \nNgày nhận: \nLỗi ở chỗ: \n\nMình gửi ảnh bên dưới.";
+
+export const CO_SAN = ["anh", "phac-tay", "tep-3d", "chua-co"] as const;
+export type CoSan = (typeof CO_SAN)[number];
+export type YeuCauRieng = { mon: string; chu: string; co: string; soLuong: string; ngay: string; coSan: CoSan };
+
+const CUOI_THEO_COSAN: Record<CoSan, string> = {
+  anh: "Mình gửi ảnh mẫu bên dưới.",
+  "phac-tay": "Mình gửi hình phác tay bên dưới.",
+  "tep-3d": "Mình gửi tệp 3D bên dưới.",
+  "chua-co": "Mình chưa có hình, nhờ shop gợi ý.",
+};
+
+/** Ô nào khách bỏ trống thì không ghi dòng đó, để lời nhắn không thành tờ khai. */
+export function soanTinRieng(y: YeuCauRieng): string {
+  const dong: [string, string][] = [
+    ["Món", y.mon.trim()],
+    ["Chữ cần khắc", chuanHoa(y.chu)],
+    ["Cỡ chừng", y.co.trim()],
+    ["Số lượng", y.soLuong.trim()],
+    ["Cần trước ngày", /^\d{4}-\d{2}-\d{2}$/.test(y.ngay) ? ngayDu(y.ngay) : ""],
+  ];
+  return [
+    "Chào shop, mình muốn làm riêng một món.",
+    ...dong.filter(([, x]) => x).map(([ten, x]) => `${ten}: ${x}`),
+    "",
+    CUOI_THEO_COSAN[y.coSan],
+  ].join("\n");
+}

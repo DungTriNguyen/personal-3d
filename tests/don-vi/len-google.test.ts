@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { getKho } from "@/data";
-import { dipLenGoogle, monLenGoogle, trangChungLenGoogle } from "@/domain/len-google";
+import {
+  baiLenGoogle,
+  dipLenGoogle,
+  monLenGoogle,
+  trangCamKetLenGoogle,
+  trangChungLenGoogle,
+} from "@/domain/len-google";
 
 const mon = (demo: boolean, trangThai: "nhan-dat" | "sap-co" = "nhan-dat", dip = ["tet"]) => ({
   slug: "a",
@@ -24,6 +30,16 @@ describe("trang nào được lên Google", () => {
   it("trang chủ chờ có ít nhất một món thật", () => {
     expect(trangChungLenGoogle([mon(true)])).toBe(false);
     expect(trangChungLenGoogle([mon(true), mon(false)])).toBe(true);
+  });
+  it("trang có cam kết chờ chủ shop chốt điều khoản", () => {
+    expect(trangCamKetLenGoogle([mon(false)], { demo: true })).toBe(false);
+    expect(trangCamKetLenGoogle([mon(true)], { demo: false })).toBe(false);
+    expect(trangCamKetLenGoogle([mon(false)], { demo: false })).toBe(true);
+  });
+  it("bài gợi ý chờ mọi món trong bài là món thật", () => {
+    expect(baiLenGoogle({ muc: [{ mon: [mon(false)] }, { mon: [] }] })).toBe(true);
+    expect(baiLenGoogle({ muc: [{ mon: [mon(false)] }], khac: { mon: [mon(true)] } })).toBe(false);
+    expect(baiLenGoogle({ muc: [{ mon: [] }] })).toBe(false);
   });
 });
 
