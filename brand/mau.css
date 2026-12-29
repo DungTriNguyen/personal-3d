@@ -1,0 +1,45 @@
+/* Màu của Khắc. Bảng mặc định: Đêm. Đổi bảng bằng <html data-mau="son">. */
+:root {
+  --then: #17100d;
+  --son: #a4231a;
+  --son-dam: #7c1d16;
+  --trung: #efe3cf;
+  --lua: #ffc65c;
+  --nen: #17100d;
+  --o: #211713;
+  --chu: #efe3cf;
+  --phu: #bda994;
+  --ke: #3a2a23;
+  --ke-dam: #6e5a4d;
+  --nhan: #a4231a;
+  --tren-nhan: #fff4e4;
+  --vien-focus: #ffc65c;
+  --hop: #211713;
+  --man: rgba(8,4,3,.72);
+}
+
+:root[data-mau="son"] {
+  --nen: #5e130d;
+  --o: #6d1a13;
+  --chu: #fbeedb;
+  --phu: #e6bfa9;
+  --ke: #7f2b22;
+  --ke-dam: #b4685c;
+  --nhan: #efe3cf;
+  --tren-nhan: #43100b;
+  --hop: #4d0f0a;
+  --vien-focus: #ffd98f;
+}
+
+:root[data-mau="nga"] {
+  --nen: #efe3cf;
+  --o: #f8f0e1;
+  --chu: #221612;
+  --phu: #6a5447;
+  --ke: #d9c8ad;
+  --ke-dam: #a08c78;
+  --nhan: #a4231a;
+  --tren-nhan: #fff4e4;
+  --hop: #f8f0e1;
+  --vien-focus: #7c1d16;
+}
