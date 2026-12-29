@@ -11,5 +11,7 @@
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,
   "preview_urls": false,
+  // Phải có khối này thì Cloudflare mới dựng thử được nhánh chưa gộp. Để trống vì bản thử không cần gì riêng.
+  "previews": {},
   // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.
 }
