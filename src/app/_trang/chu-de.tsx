@@ -53,7 +53,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
       </header>
 
       <h2 className="mt-14 mb-7 text-[clamp(1.8rem,3vw,2.7rem)] lg:mt-20">{chu.dip.mon(dip.ten)}</h2>
-      <LuoiMon ds={mon} nn={nn} />
+      <LuoiMon ds={mon} nn={nn} dauTrang />
 
       <section className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]">
         <h2 className="text-[clamp(1.8rem,3vw,2.7rem)]">{chu.dip.goiY}</h2>
