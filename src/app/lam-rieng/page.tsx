@@ -1,0 +1,44 @@
+import { getKho } from "@/data";
+import { FormRieng } from "@/features/lam-rieng";
+import { DongMon } from "@/features/mon";
+import { chuTrang } from "@/shared/config/chu-trang";
+import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
+import { KhungDoc, MucDoc, YDoc } from "@/shared/ui/khung-doc";
+
+/** Món hay bị hỏi làm riêng mà thật ra đã có mẫu. */
+const CO_SAN = ["bang-ten-de-ban", "moc-khoa-ten", "hop-khac-ten"];
+
+export const generateMetadata = () => seoTrang("lam-rieng", getKho());
+
+export default async function TrangLamRieng() {
+  const mon = await getKho().dsMon();
+  const t = chuTrang.lamRieng;
+  return (
+    <KhungDoc buoc={buocTrang("lam-rieng")} tieuDe={t.tieuDe} moDau={t.moDau}>
+      <MucDoc de={t.formDe}>
+        <FormRieng />
+      </MucDoc>
+      <MucDoc de={t.nhanDe}>
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {t.nhan.map((n) => (
+            <div key={n.de}>
+              <dt className="font-d text-[1.35rem] leading-tight">{n.de}</dt>
+              <dd className="mt-1.5 text-phu">{n.ta}</dd>
+            </div>
+          ))}
+        </dl>
+      </MucDoc>
+      <MucDoc de={t.giaDe}>
+        {t.gia.map((g) => (
+          <p key={g}>{g}</p>
+        ))}
+      </MucDoc>
+      <MucDoc de={t.khongDe}>
+        <YDoc ds={t.khong} />
+      </MucDoc>
+      <MucDoc de={t.sanDe}>
+        <DongMon ds={CO_SAN.flatMap((s) => mon.filter((m) => m.slug === s))} />
+      </MucDoc>
+    </KhungDoc>
+  );
+}

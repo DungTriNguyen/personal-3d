@@ -1,17 +1,24 @@
 import Link from "next/link";
 import type { DipDayDu } from "@/domain/mon";
 import { ThongBaoDip } from "@/features/chu-de";
+import { LinkDanhSach } from "@/features/danh-sach";
 import { NutNhan } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { thuongHieu } from "@/shared/config/brand";
+import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { ThucDon } from "./thuc-don";
 
+/** Số dịp trên thanh đầu trang của máy tính. Các dịp còn lại nằm ở trang chủ và chân trang. */
+const SO_DIP = 3;
+
 export function DauTrang({ dip }: { dip: DipDayDu[] }) {
-  const muc = [
+  const mon = [
     { ten: chu.chung.tatCaMon, href: "/mon" },
     ...dip.map((d) => ({ ten: d.ten, href: `/chu-de/${d.slug}` })),
   ];
+  const trang = DS_TRANG.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` }));
+  const lk = "border-b-[1.5px] border-transparent py-2.5 whitespace-nowrap hover:border-lua";
   return (
     <>
       <ThongBaoDip
@@ -25,19 +32,16 @@ export function DauTrang({ dip }: { dip: DipDayDu[] }) {
         >
           <Logo className="h-9 w-auto lg:h-10" />
         </Link>
-        <nav aria-label={chu.chung.dieuHuong} className="mr-auto hidden gap-[clamp(14px,2vw,30px)] lg:flex">
-          {muc.slice(0, 5).map((m) => (
-            <Link
-              key={m.href}
-              href={m.href}
-              className="border-b-[1.5px] border-transparent py-2.5 whitespace-nowrap hover:border-lua"
-            >
+        <nav aria-label={chu.chung.dieuHuong} className="mr-auto hidden gap-[clamp(14px,1.8vw,28px)] lg:flex">
+          {[...mon.slice(0, 1 + SO_DIP), ...trang.slice(0, 2)].map((m) => (
+            <Link key={m.href} href={m.href} className={lk}>
               {m.ten}
             </Link>
           ))}
         </nav>
+        <LinkDanhSach className={`${lk} hidden lg:inline`} />
         <NutNhan className="nut nut-son ml-auto min-h-11 px-4 py-2 lg:ml-0">{chu.chung.nhanShop}</NutNhan>
-        <ThucDon muc={muc} />
+        <ThucDon mon={mon} trang={trang} />
       </header>
     </>
   );

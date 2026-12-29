@@ -4,52 +4,65 @@ import { NutNhan } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { thuongHieu } from "@/shared/config/brand";
 import { lienHe } from "@/shared/config/lien-he";
+import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-trung hover:underline lg:min-h-9";
 
-export function ChanTrang({ mon, dip }: { mon: MonDayDu[]; dip: DipDayDu[] }) {
-  const cot = "mb-2 font-b text-base font-semibold tracking-normal text-tren-nhan";
+const DE = "mb-2 font-b text-base font-semibold tracking-normal text-tren-nhan";
+
+type Muc = { ten: string; href: string };
+type Trang = { slug: string; ten: string };
+
+function Cot({ de, ds }: { de: string; ds: Muc[] }) {
+  return (
+    <div>
+      <h2 className={DE}>{de}</h2>
+      <ul>
+        {ds.map((m) => (
+          <li key={m.href}>
+            <Link href={m.href} className={LK}>
+              {m.ten}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+type Props = { mon: MonDayDu[]; dip: DipDayDu[]; bai: Trang[]; chinhSach: Trang[] };
+
+export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
+  const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
     <footer className="bg-[color-mix(in_srgb,var(--then)_78%,black)] bien pt-16 pb-28 text-trung lg:pt-24 lg:pb-8">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr]">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.25fr_1.2fr_.9fr_1.2fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
-          <h2 className={cot}>{thuongHieu.ten}</h2>
+          <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
         </div>
-        <div>
-          <h2 className={cot}>{chu.chan.mon}</h2>
-          <ul>
-            {mon.map((m) => (
-              <li key={m.slug}>
-                <Link href={`/mon/${m.slug}`} className={LK}>
-                  {m.ten}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className={cot}>{chu.chan.dip}</h2>
-          <ul>
-            {dip.map((d) => (
-              <li key={d.slug}>
-                <Link href={`/chu-de/${d.slug}`} className={LK}>
-                  {d.ten}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="col-span-2 lg:col-span-1">
-          <h2 className={cot}>{chu.chan.nhan}</h2>
-          <ul className="grid grid-cols-2 lg:grid-cols-1">
-            {Object.values(lienHe).map((k) => (
-              <li key={k.ten}>
-                <NutNhan className={LK}>{k.ten}</NutNhan>
-              </li>
-            ))}
-          </ul>
+        <Cot de={chu.chan.mon} ds={toi("/mon", mon)} />
+        <Cot de={chu.chan.dip} ds={toi("/chu-de", dip)} />
+        <Cot
+          de={chu.chan.datHang}
+          ds={[
+            ...DS_TRANG.map((t) => ({ ten: trangThongTin[t].ten, href: `/${t}` })),
+            ...toi("/chinh-sach", chinhSach),
+          ]}
+        />
+        <div className="grid content-start gap-9">
+          <Cot de={chu.chan.goiY} ds={toi("/goi-y", bai)} />
+          <div>
+            <h2 className={DE}>{chu.chan.nhan}</h2>
+            <ul>
+              {Object.values(lienHe).map((k) => (
+                <li key={k.ten}>
+                  <NutNhan className={LK}>{k.ten}</NutNhan>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
       <div className="mt-14 overflow-hidden opacity-25" aria-hidden="true">

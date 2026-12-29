@@ -31,7 +31,8 @@ export default async function TrangDip({ params }: PageProps<"/chu-de/[slug]">) 
   const kho = getKho();
   const dip = await kho.dip((await params).slug);
   if (!dip) notFound();
-  const [mon, tatCaDip] = await Promise.all([kho.monCuaDip(dip.slug), kho.dsDip()]);
+  const [mon, tatCaDip, tatCaBai] = await Promise.all([kho.monCuaDip(dip.slug), kho.dsDip(), kho.dsBai()]);
+  const bai = tatCaBai.filter((b) => b.dip === dip.slug);
   const buoc = [
     { ten: chu.chung.trangChu, href: "/" },
     { ten: dip.ten, href: `/chu-de/${dip.slug}` },
@@ -67,6 +68,23 @@ export default async function TrangDip({ params }: PageProps<"/chu-de/[slug]">) 
               <p className="mt-1.5 text-phu">{g.ta}</p>
             </div>
           ))}
+          {bai.length > 0 && (
+            <div>
+              <h3>{chu.dip.docThem}</h3>
+              <ul className="mt-1">
+                {bai.map((b) => (
+                  <li key={b.slug}>
+                    <Link
+                      href={`/goi-y/${b.slug}`}
+                      className="inline-flex min-h-11 items-center underline underline-offset-4"
+                    >
+                      {b.ten}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
