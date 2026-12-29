@@ -78,6 +78,9 @@ test("trang làm riêng ghép các ô thành lời nhắn", async ({ page }) => 
   await page.goto("/lam-rieng", { waitUntil: "networkidle" });
   await page.getByLabel("Bạn cần món gì").fill("Kệ chìa khóa");
   await page.getByLabel("Cần trước ngày").fill("2027-03-08");
+  await page.getByRole("button", { name: "Soạn lời nhắn" }).click();
+  await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(/Cần trước ngày: 8\/3\/2027$/);
+  await page.keyboard.press("Escape");
   await page.getByRole("radio", { name: "Hình phác tay" }).check();
   await page.getByRole("button", { name: "Soạn lời nhắn" }).click();
   await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(

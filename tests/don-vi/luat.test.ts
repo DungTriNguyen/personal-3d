@@ -147,4 +147,9 @@ describe("lời nhắn làm riêng", () => {
   it("để trống hết vẫn ra câu gửi được", () => {
     expect(soanTinRieng(trong)).toBe("Chào shop, mình muốn làm riêng một món.\n\nMình chưa có hình, nhờ shop gợi ý.");
   });
+  it("chưa chọn có sẵn gì thì không hứa gửi ảnh thay khách", () => {
+    expect(soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", coSan: null })).toBe(
+      "Chào shop, mình muốn làm riêng một món.\nMón: Kệ sách nhỏ",
+    );
+  });
 });

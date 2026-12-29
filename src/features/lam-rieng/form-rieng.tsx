@@ -5,7 +5,7 @@ import { CO_SAN, soanTinRieng, type YeuCauRieng } from "@/domain/tin-nhan";
 import { moNhanTin } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 
-const TRONG: YeuCauRieng = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: "anh" };
+const TRONG: YeuCauRieng = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: null };
 
 /** Vài ô để khách khỏi quên thông tin. Web chỉ ghép thành lời nhắn, không gửi đi đâu. */
 export function FormRieng() {

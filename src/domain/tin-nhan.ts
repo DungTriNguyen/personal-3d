@@ -38,7 +38,15 @@ export const TIN_LOI =
 
 export const CO_SAN = ["anh", "phac-tay", "tep-3d", "chua-co"] as const;
 export type CoSan = (typeof CO_SAN)[number];
-export type YeuCauRieng = { mon: string; chu: string; co: string; soLuong: string; ngay: string; coSan: CoSan };
+export type YeuCauRieng = {
+  mon: string;
+  chu: string;
+  co: string;
+  soLuong: string;
+  ngay: string;
+  /** null là khách chưa chọn, khi đó lời nhắn không nhắc tới ảnh. */
+  coSan: CoSan | null;
+};
 
 const CUOI_THEO_COSAN: Record<CoSan, string> = {
   anh: "Mình gửi ảnh mẫu bên dưới.",
@@ -59,7 +67,6 @@ export function soanTinRieng(y: YeuCauRieng): string {
   return [
     "Chào shop, mình muốn làm riêng một món.",
     ...dong.filter(([, x]) => x).map(([ten, x]) => `${ten}: ${x}`),
-    "",
-    CUOI_THEO_COSAN[y.coSan],
+    ...(y.coSan ? ["", CUOI_THEO_COSAN[y.coSan]] : []),
   ].join("\n");
 }
