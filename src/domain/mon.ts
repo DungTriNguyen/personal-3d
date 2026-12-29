@@ -19,11 +19,15 @@ export type ChatLieu = (typeof CHAT_LIEU)[number];
 export const PHONG_KHAC = ["lon", "nho"] as const;
 export type PhongKhac = (typeof PHONG_KHAC)[number];
 
-/** that: ảnh món thật. xem-thu: hình dựng trên máy. tam: ảnh mượn, chỉ dùng cho món demo. */
+/**
+ * that: ảnh món shop đã in. xem-thu: hình dựng trên máy.
+ * tac-gia: ảnh bản in của người vẽ mẫu, chưa có chữ khắc. tam: ảnh minh họa.
+ * Hai loại sau là ảnh của người khác, chỉ dùng cho món demo.
+ */
 export const anhSchema = z.object({
   tep: z.string().min(1),
   ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
-  loai: z.enum(["that", "xem-thu", "tam"]),
+  loai: z.enum(["that", "xem-thu", "tac-gia", "tam"]),
   viTri: z.string().optional(),
 });
 export type AnhMon = z.infer<typeof anhSchema>;
@@ -44,6 +48,29 @@ export const seoSchema = z.object({
   tieuDe: z.string().min(10).max(70),
   moTa: z.string().min(60).max(170),
 });
+
+/** Chỉ ba giấy phép này cho in bán và cho sửa mẫu, nên mới khắc thêm tên được (ADR-003). */
+export const GIAY_PHEP = ["CC0", "CC BY 4.0", "CC BY-SA 4.0"] as const;
+export type GiayPhep = (typeof GIAY_PHEP)[number];
+
+const nguonMauSchema = z.object({
+  ten: z.string().min(2),
+  tacGia: z.string().min(2),
+  link: z.url({ protocol: /^https$/ }),
+  giayPhep: z.enum(GIAY_PHEP),
+});
+/** goc: mẫu mà tác giả đã dựa vào, cũng phải ghi tên. */
+const thietKeSchema = nguonMauSchema.extend({ goc: z.array(nguonMauSchema).default([]) });
+export type ThietKe = z.infer<typeof thietKeSchema>;
+
+/** Ảnh không phải ảnh món: ghi tên người chụp ở trang nguồn mẫu. */
+export const nguonAnhSchema = z.object({
+  anh: z.string().min(8),
+  nguoiChup: z.string().min(2),
+  link: z.url({ protocol: /^https$/ }),
+  doi: z.string().min(8).optional(),
+});
+export type NguonAnh = z.infer<typeof nguonAnhSchema>;
 
 export const monSchema = z
   .object({
@@ -89,6 +116,7 @@ export const monSchema = z
     coDien: z.boolean().default(false),
     hopQuy: z.object({ so: z.string().min(3), noiCap: z.string().min(3), hetHan: ngaySchema }).optional(),
     quyenThietKe: z.enum(["tu-ve", "giay-phep-ban"]),
+    thietKe: thietKeSchema.optional(),
     ngayInThu: ngaySchema.optional(),
     demo: z.boolean().default(false),
   })
@@ -99,9 +127,12 @@ export const monSchema = z
     if (m.coDien && m.trangThai === "nhan-dat" && !m.hopQuy)
       loi("hopQuy", "món có điện chưa có giấy hợp quy thì chưa được nhận đặt (kế hoạch mục 8.1)");
     if (m.coDien !== Boolean(m.den)) loi("den", "món có điện phải ghi nguồn và công suất, món khác thì không");
+    if ((m.quyenThietKe === "giay-phep-ban") !== Boolean(m.thietKe))
+      loi("thietKe", "mẫu theo giấy phép phải ghi tác giả, link gốc và giấy phép, mẫu tự vẽ thì không");
     if (!m.demo) {
       if (!m.anh.some((a) => a.loai === "that")) loi("anh", "món thật phải có ảnh món thật");
-      if (m.anh.some((a) => a.loai === "tam")) loi("anh", "còn ảnh mượn, phải thay bằng ảnh món thật");
+      if (m.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia"))
+        loi("anh", "còn ảnh của người khác, phải thay bằng ảnh món shop in");
       if (m.den && !m.den.canh) loi("den", "đèn phải có ảnh lúc tắt và lúc bật");
       if (!m.ngayInThu) loi("ngayInThu", "chưa ghi ngày in thử");
     }
@@ -173,4 +204,18 @@ export type MonDayDu = Omit<Mon, "mau" | "anh" | "den"> & {
   anh: AnhDayDu[];
   den?: { nguon: string; congSuatToiDaW: number; canh?: { doc: CanhDen; ngang: CanhDen } };
 };
+/** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
+export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(
+  mon: T,
+  ds: readonly T[],
+  so: number,
+): T[] {
+  const i = ds.findIndex((m) => m.slug === mon.slug);
+  const chung = (m: T) => m.dip.filter((d) => mon.dip.includes(d)).length;
+  return [...ds.slice(i + 1), ...ds.slice(0, Math.max(i, 0))]
+    .filter((m) => m.trangThai === "nhan-dat" && chung(m) > 0)
+    .sort((a, b) => chung(b) - chung(a))
+    .slice(0, so);
+}
+
 export type DipDayDu = Omit<Dip, "anhBia"> & { anhBia: AnhDayDu; soMon: number };

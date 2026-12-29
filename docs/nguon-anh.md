@@ -1,27 +1,23 @@
 # Nguồn ảnh đang dùng trên web
 
-**Tất cả là ảnh tạm.** Trước khi mở bán phải thay bằng ảnh món do shop in, vì khách sẽ tin đó là hàng của shop. Món nào còn ảnh tạm thì phải để `demo: true`, bỏ dòng đó mà chưa thay ảnh thì build dừng.
+**Chưa có ảnh nào là ảnh món shop in.** Trước khi mở bán món nào thì thay ảnh của món đó. Món còn ảnh của người khác phải để `demo: true`, bỏ dòng đó mà chưa thay ảnh thì build dừng.
 
-## Ảnh của người khác
+## Ảnh món
 
-Lấy từ Unsplash theo [Giấy phép Unsplash](https://unsplash.com/license): được dùng cho việc kinh doanh, không bắt buộc ghi tên, không được bán lại nguyên ảnh.
+Ảnh của chính người vẽ mẫu, lấy từ trang mẫu trên Printables, theo cùng giấy phép với mẫu. Tên tác giả, link và giấy phép nằm ở trường `thietKe` của từng món trong `src/content/mon.json`, và hiện ở trang `/nguon-mau`. Tên tệp là `<slug của món>-<số>`. Ảnh đã thu nhỏ, vài tấm có cắt bớt viền. Lý do chọn cách này: [ADR-003](adr/003-mau-in-theo-giay-phep.md).
 
-| Ảnh trên web | Dùng cho | Ảnh gốc |
+## Ảnh khác
+
+Lấy từ Unsplash theo [Giấy phép Unsplash](https://unsplash.com/license): được dùng cho việc kinh doanh, không bắt buộc ghi tên, không được bán lại nguyên ảnh. Tên người chụp nằm ở `src/content/nguon-anh.json`.
+
+| Ảnh trên web | Dùng cho | Người chụp |
 |---|---|---|
-| `canh-den-doc-*`, `canh-den-ngang-*`, `den-chup-gan` | cảnh đèn đầu trang, đèn chụp gân | [1732552599124-f3dd512c02ff](https://images.unsplash.com/photo-1732552599124-f3dd512c02ff?w=1200) |
-| `den-dau-giuong` | đèn đầu giường | [1786840320376-79cd01e84fa5](https://images.unsplash.com/photo-1786840320376-79cd01e84fa5?w=1200) |
-| `binh-hoa-khac-loi-nhan` | bình hoa | [1703221561813-cdaa308cf9e7](https://images.unsplash.com/photo-1703221561813-cdaa308cf9e7?w=1200) |
-| `khoi-ten-de-ban` | khối tên | [1749675336897-976d979d461b](https://images.unsplash.com/photo-1749675336897-976d979d461b?w=1200) |
-| `hop-khac-ten` | hộp | [1740625948252-a96c3cc5fb3c](https://images.unsplash.com/photo-1740625948252-a96c3cc5fb3c?w=1200) |
-| `lam-rieng-tuong` | mục làm riêng | [1684770114368-6e01b4f8741a](https://images.unsplash.com/photo-1684770114368-6e01b4f8741a?w=1200) |
-| `viec-in-lop` | mục các bước | [1704283860614-803aa8be7993](https://images.unsplash.com/photo-1704283860614-803aa8be7993?w=1200) |
-| `viec-ve-mau` | mục các bước | [1776090893591-90f5ea3fa523](https://images.unsplash.com/photo-1776090893591-90f5ea3fa523?w=1200) |
+| `canh-den-doc-*`, `canh-den-ngang-*`, `den-chup-gan` | cảnh đèn đầu trang, đèn chụp gân | [EProjets Lab](https://unsplash.com/photos/a-white-vase-sitting-on-top-of-a-table-6hbEh_1VDhw) |
+| `lam-rieng-tuong` | mục làm riêng | [Sparsh Paliwal](https://unsplash.com/photos/a-person-is-holding-a-small-white-statue-u3cYbsqu9Us) |
+| `viec-in-lop` | mục các bước | [Jakub Żerdzicki](https://unsplash.com/photos/a-close-up-of-a-machine-with-wires-attached-to-it-DX0YfVfjljk) |
+| `viec-ve-mau` | mục các bước | [QIU DEXING](https://unsplash.com/photos/laptop-displaying-3d-model-with-warm-lamp-light-aaJ6l22Y1Vk) |
 
-Tên những người chụp ghi ở mục "Nguồn ảnh" cuối trang web. Cảnh đèn lúc tắt được chỉnh từ ảnh lúc bật, vài ảnh đã đổi nền hoặc chỉnh màu.
-
-## Hình tự dựng
-
-`bang-ten-de-ban`, `chen-nen-khac-ten`, `moc-khoa-khac-ten`, `chu-phuc-khac-ten` là hình dựng từ công cụ khắc chữ của web. Trên web luôn có nhãn "Hình xem thử".
+Cảnh đèn lúc tắt được chỉnh từ ảnh lúc bật, nền cũng đã đổi.
 
 ## Ảnh gốc ở đâu
 

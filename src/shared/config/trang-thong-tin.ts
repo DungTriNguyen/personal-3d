@@ -44,8 +44,19 @@ export const trangThongTin = {
     anhChiaSe: "trang-chu",
     capNhat: "2026-12-29",
   },
+  "nguon-mau": {
+    ten: "Nguồn mẫu và ảnh",
+    camKet: false,
+    seo: {
+      tieuDe: "Nguồn mẫu 3D và ảnh trên web",
+      moTa: "Tên tác giả, link gốc và giấy phép của từng mẫu in 3D shop dùng để khắc tên, cùng người chụp các ảnh trên web. Tác giả cần sửa gì thì nhắn shop.",
+    },
+    anhChiaSe: "trang-chu",
+    capNhat: "2026-12-29",
+  },
 } as const;
 
 export type TrangThongTin = keyof typeof trangThongTin;
-/** Thứ tự trên thực đơn và chân trang. */
 export const DS_TRANG = Object.keys(trangThongTin) as TrangThongTin[];
+/** Thứ tự trên thực đơn và chân trang. Trang ghi công có link riêng ở cuối chân trang. */
+export const TRANG_MENU = DS_TRANG.filter((t) => t !== "nguon-mau");

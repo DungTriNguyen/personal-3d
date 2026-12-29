@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import chuDe from "@/content/chu-de.json";
 import mon from "@/content/mon.json";
+import nguonAnh from "@/content/nguon-anh.json";
 import mau from "@/content/mau-nhua.json";
 import anh from "@/content/anh.json";
 import hoiDap from "@/content/hoi-dap.json";
@@ -10,7 +11,7 @@ import goiY from "@/content/goi-y.json";
 import { getKho, taoKho } from "@/data";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
-const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, chinhSach, goiY };
+const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
 const bangTen = mon.find((m) => m.slug === "bang-ten-de-ban")!;
 const den = mon.find((m) => m.slug === "den-chup-gan")!;
 /** Thay một món rồi dựng lại kho dữ liệu. */
@@ -20,10 +21,17 @@ const that = { demo: false, ngayInThu: "2027-01-10" };
 
 describe("dữ liệu đang dùng", () => {
   it("qua hết phần kiểm, và ẩn dịp chưa đủ 3 món", async () => {
-    const dip = await getKho().dsDip();
-    expect(dip.map((d) => d.slug)).not.toContain("den");
-    expect(dip.length).toBeGreaterThanOrEqual(5);
-    expect(await getKho().dip("den")).toBeNull();
+    expect((await getKho().dsDip()).length).toBeGreaterThanOrEqual(5);
+    const con2 = mon.filter((m) => m.dip.includes("den") && m.trangThai === "nhan-dat").slice(2);
+    const it2 = taoKho({
+      ...tho,
+      mon: mon.map((m) => (con2.includes(m) ? { ...m, trangThai: "sap-co" } : m)),
+    });
+    expect((await it2.dsDip()).map((d) => d.slug)).not.toContain("den");
+    expect(await it2.dip("den")).toBeNull();
+  });
+  it("mẫu của người khác thì ghi đủ tác giả, link gốc và giấy phép cho bán, cho sửa", async () => {
+    for (const m of await getKho().dsMon()) expect(Boolean(m.thietKe)).toBe(m.quyenThietKe === "giay-phep-ban");
   });
   it("món có điện chưa có giấy thì chỉ ở trạng thái sắp có", async () => {
     for (const m of await getKho().dsMon()) if (m.coDien && !m.hopQuy) expect(m.trangThai).toBe("sap-co");
@@ -47,6 +55,22 @@ describe("dữ liệu sai thì dừng", () => {
     expect(voi(bangTen, { dip: ["khong-co"] })).toThrow(/không có dịp/);
     expect(voi(bangTen, { mau: ["khong-co"] })).toThrow(/không có màu/);
     expect(voi(bangTen, { slug: "hop-khac-ten" })).toThrow(/trùng/);
+  });
+});
+
+describe("mẫu lấy theo giấy phép", () => {
+  it("dừng khi thiếu tác giả, khi giấy phép cấm bán hoặc cấm sửa", () => {
+    expect(voi(bangTen, { thietKe: undefined })).toThrow(/tác giả/);
+    expect(voi(bangTen, { quyenThietKe: "tu-ve" })).toThrow(/tác giả/);
+    for (const giayPhep of ["CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-NC-SA 4.0"])
+      expect(voi(bangTen, { thietKe: { ...bangTen.thietKe, giayPhep } })).toThrow();
+  });
+  it("món thật không dùng ảnh của tác giả mẫu, phải là ảnh món shop in", () => {
+    const anh = [
+      { ...bangTen.anh[0], loai: "that" },
+      { ...bangTen.anh[0], loai: "tac-gia" },
+    ];
+    expect(voi(bangTen, { ...that, anh })).toThrow(/ảnh của người khác/);
   });
 });
 

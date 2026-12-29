@@ -179,6 +179,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /ve-chung-toi            Ai làm, làm thế nào. Chưa làm, đợi chủ shop kể ❓
 /chinh-sach/[slug]       dat-hang, giao-hang, doi-tra, du-lieu
 /lien-he
+/nguon-mau               Tên tác giả, link gốc, giấy phép của từng mẫu in và ảnh
 /quan-tri                Giai đoạn 4
 ```
 
@@ -317,7 +318,7 @@ personal-3d/
 | **Khắc chữ** | kiểu khắc cho phép, bề rộng và chiều cao vùng chữ tính bằng mm, phông, vị trí chữ |
 | **Đèn** | ảnh lúc tắt, ảnh lúc bật, tâm và bán kính chụp đèn trong ảnh, nguồn điện, công suất tối đa |
 | **Hợp quy** | số giấy, nơi cấp, ngày hết hạn. Bắt buộc với món có điện, thiếu thì build dừng |
-| **Quyền thiết kế** | tự vẽ hoặc giấy phép nào. Giấy tờ để ở máy chủ shop, repo chỉ ghi loại |
+| **Quyền thiết kế** | tự vẽ, hoặc mẫu theo giấy phép CC0, CC BY, CC BY-SA. Mẫu theo giấy phép phải ghi tên mẫu, tác giả, link gốc ([ADR-003](adr/003-mau-in-theo-giay-phep.md)) |
 | **Màu nhựa** | tên, mã màu hiển thị, ảnh cuộn thật, còn hàng |
 | **SEO**, có ở món, dịp và bài gợi ý | tiêu đề, mô tả, lời tả từng ảnh, ngày cập nhật thật, các địa chỉ cũ. Thiếu tiêu đề, mô tả hoặc lời tả ảnh thì build dừng |
 
@@ -424,7 +425,9 @@ Không tốn công vào những thứ không còn tác dụng: Google đã [bỏ
 
 ## 6. Hàng mở web 💡
 
-Cần 8 đến 9 món in thật. Giá là ước lượng từ bảng giá đối thủ, phải tính lại theo giờ in và nhựa thật trước khi đăng.
+**Đang có trên web (29/12/2026):** 20 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 21 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
+
+**Để một món thành hàng bán được:** mở lại link gốc xem giấy phép, tải tệp, in thử có khắc tên, chụp ảnh, tính lại giá theo giờ in và nhựa, thay ảnh rồi bỏ `demo`. Nên làm trước 8 đến 9 món dưới đây. Bảng này là đề xuất ban đầu, món 3 và món 4 đã thôi, hoa sen để nến và hộp nắp Kumiko thay vào.
 
 | # | Món đề xuất | Giá dự kiến 🧪 | Kiểu khắc | Có điện | Vì sao |
 |---|---|---|---|---|---|
@@ -456,7 +459,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 
 - **Đèn:** một tấm lúc tắt, một tấm lúc bật, máy đặt trên chân, không nhúc nhích, khóa nét và khóa sáng. Thêm video 10 giây lúc bật đèn, trên tay, cận bề mặt, hộp quà.
 - **Món khác:** đặt trên gỗ sẫm hoặc vải đỏ son, một đèn rọi từ bên trái. Chính diện, trên tay, trong phòng, cận nét chữ, hộp quà.
-- Ảnh trong web mẫu là ảnh mượn từ Unsplash, **phải thay hết** bằng ảnh món của shop trước khi mở bán.
+- Ảnh trên web là ảnh của tác giả mẫu và ảnh Unsplash, **phải thay hết** bằng ảnh món của shop trước khi mở bán. Nguồn ghi ở `docs/nguon-anh.md`.
 
 ---
 
@@ -535,7 +538,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 |---|---|---|---|
 | 1 | Kế hoạch này đã ổn chưa, cần sửa gì? | ✅ Đã duyệt ngày 29/12/2026 | |
 | 2 | Tự in hay đặt xưởng, máy gì, khổ bao nhiêu, in được mấy màu? | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
-| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? | Bắt đầu từ bảng thử chữ | Giai đoạn 1 |
+| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 20 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
 | 5 | Chọn tên miền ghép nào? Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
 | 6 | Link Zalo, Facebook, Instagram, Telegram? | Nút chép tin, ghi "đang cập nhật" | Mở web |
@@ -559,6 +562,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Món thật (29/12/2026):** thay hàng mẫu bằng 20 món in từ mẫu trên Printables, chỉ nhận giấy phép cho bán và cho sửa. Mỗi món ghi tác giả, link gốc, giấy phép, và có trang `/nguon-mau` gom lại. Ảnh là ảnh bản in của tác giả, có nhãn, chưa có phần khắc tên. Trang dịp "Đèn" thành "Đèn và nến" vì đã đủ món. Địa chỉ `/mon/khoi-ten-de-ban` và `/mon/den-dau-giuong` chuyển hướng sang món gần nhất. Giá vẫn là ước lượng nên web vẫn chặn Google.
 - **Bản xem thử trên mạng (29/12/2026):** web chạy ở địa chỉ `workers.dev`, chặn Google. Gộp vào `main` thì Cloudflare tự đưa web lên. Nhánh chưa gộp được dựng thử, và thiếu biến thì tự dùng giá trị tạm. Bản của `main` thiếu biến vẫn dừng.
 - **Giai đoạn 2, phần trang (29/12/2026):** thêm cách đặt, hỏi đáp, liên hệ, làm riêng, danh sách đã lưu, bốn trang chính sách và hai bài gợi ý. Danh sách chỉ nằm trên máy khách, nhiều nhất 12 món. Các mức cọc, báo lỗi, sửa hình, giao hàng và hủy đơn là **bản nháp**, trang ghi rõ như vậy và chưa cho lên Google tới khi chủ shop xác nhận (`demo` trong `dieu-khoan.json`). JavaScript cả trang khoảng 174 KB nén. Còn chờ chủ shop: xác nhận chính sách, ảnh món thật, link liên hệ, nội dung trang về chúng tôi.
 - **Giai đoạn 1, phần code (29/12/2026):** xong khung web, trang chủ, trang tất cả món, 9 trang món, 6 trang dịp, link xem thử, sitemap, robots, bộ kiểm SEO và kiểm trình duyệt. Đo trên máy, trang chủ bản điện thoại: JavaScript 165 KB nén, tổng tải lần đầu khoảng 440 KB, không xê dịch bố cục. Trang chỉ đọc dữ liệu ở tầng `app/`. Thêm `monDau` để chọn món đứng đầu từng dịp. Còn chờ chủ shop: bảng thử in thật, ảnh món thật, link liên hệ.

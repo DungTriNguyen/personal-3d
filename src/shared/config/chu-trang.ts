@@ -106,6 +106,25 @@ export const chuTrang = {
     khacDe: "Bài khác",
     mua: (dip: string) => `Xem món hợp ${dip.toLowerCase()}`,
   },
+  nguonMau: {
+    tieuDe: "Nguồn mẫu và ảnh",
+    moDau:
+      "Phần lớn món trên web in từ mẫu của các tác giả chia sẻ trên mạng, loại giấy phép cho in bán và cho chỉnh sửa. Trang này ghi tên từng người.",
+    mauDe: "Mẫu in",
+    mauTa: "Bấm tên mẫu để tới trang gốc của tác giả.",
+    doiDe: "Shop đổi gì trên mẫu",
+    doi: [
+      "Thêm phần khắc tên, có chỗ thì đắp một mảng liền để chữ nằm vừa.",
+      "Phóng to, thu nhỏ hoặc đổi màu theo món bạn đặt.",
+      "Mẫu gốc ghi CC BY-SA thì tệp shop chỉnh cũng theo đúng giấy phép đó.",
+      "Không tác giả nào ở đây bảo trợ hay liên kết với shop. Hỏi về món đã đặt thì bạn nhắn shop, đừng nhắn tác giả.",
+    ],
+    anhDe: "Ảnh",
+    anhTa: "Ảnh món là ảnh bản in của chính tác giả mẫu. Các ảnh khác lấy từ Unsplash, theo Giấy phép Unsplash.",
+    tacGiaDe: "Bạn là tác giả?",
+    tacGiaTa:
+      "Bạn muốn sửa cách ghi tên, đổi link, hoặc muốn shop thôi dùng mẫu và ảnh của bạn thì nhắn shop, shop sẽ sửa.",
+  },
   danhSach: {
     moTa: "Các món khắc tên bạn đã lưu trên máy này, kèm chữ, màu và số lượng. Gửi shop một lần cho cả danh sách, không cần tài khoản.",
     ta: "Lưu trên máy này, không cần tài khoản. Gửi shop một lần cho cả danh sách.",

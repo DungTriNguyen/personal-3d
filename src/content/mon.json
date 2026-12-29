@@ -1,42 +1,1253 @@
 [
   {
+    "slug": "hoa-sen-de-nen",
+    "ma": "P3-10",
+    "ten": "Hoa sen để nến",
+    "cauTa": "Đặt nến điện tử vào lòng hoa, ánh sáng lọt qua từng cánh. Tên nằm trên lá dưới cùng.",
+    "moTa": [
+      "Cánh trong khép, cánh ngoài xòe. Bật nến lên, lớp cánh trong sáng ấm còn cánh ngoài chìm vào bóng tối.",
+      "Lòng hoa vừa nến điện tử tròn 37 mm, loại chạy pin bán sẵn. Tác giả gọi mẫu này là hoa tulip, shop nhìn thấy giống sen hơn nên đặt tên vậy."
+    ],
+    "deLamGi": "Đầu giường, bàn trà, góc yên tĩnh trong nhà. Quà tân gia, quà cho mẹ.",
+    "cachLam": "In lớp mỏng 0,16 mm, mặt ngoài tạo nhám như cánh hoa thật. Phần chống đỡ được gỡ bằng tay sau khi in.",
+    "luuY": ["Chỉ dùng nến điện tử, không đốt nến thật", "Không kèm nến", "Cánh mỏng, quét bụi bằng cọ mềm"],
+    "seo": {
+      "tieuDe": "Hoa sen để nến khắc tên, dùng nến điện tử",
+      "moTa": "Hoa sen để nến in 3D, vừa nến điện tử 37 mm, ánh sáng lọt qua từng cánh. Khắc tên trên lá, gõ thử ngay, có hình duyệt trước khi in."
+    },
+    "slugCu": ["den-dau-giuong"],
+    "capNhat": "2026-12-29",
+    "dip": ["den", "tan-gia", "8-3", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 190000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["trang-nga", "do-vang"],
+    "kichThuoc": "Lòng hoa vừa nến tròn 37 mm, phóng to được",
+    "nhua": "PLA trắng sữa",
+    "soNgay": [2, 4],
+    "khac": {
+      "nhan": "Tên trên lá",
+      "goiY": "An Nhiên",
+      "rongMm": 62,
+      "caoMm": 16,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "hoa-sen-de-nen-1",
+        "ta": "Hoa sen in 3D màu trắng, nến điện tử sáng vàng giữa các cánh hoa",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hoa-sen-de-nen-2",
+        "ta": "Hoa sen in 3D nhìn thẳng, lớp cánh trong sáng ấm trên nền tối",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Tulip LED tea light holder",
+      "tacGia": "RUMcajz",
+      "link": "https://www.printables.com/model/1265418-tulip-led-tea-light-holder",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-khac-ten",
+    "ma": "P3-07",
+    "ten": "Hộp trang sức nắp Kumiko",
+    "cauTa": "Hộp vuông 20 cm, nắp là tấm lưới hoa văn kiểu ghép gỗ Nhật. Tên khắc ở mặt trước.",
+    "moTa": [
+      "Nắp lấy hoa văn Goma trong nghề ghép gỗ Kumiko: lưới tam giác, mỗi ô lồng một hình lục giác. Dưới lưới có tấm mica trong dày 1,5 mm nên nhìn được đồ bên trong mà bụi không lọt vào.",
+      "Lòng hộp chia ngăn sẵn cho nhẫn, bông tai, dây chuyền, đồng hồ. Khung và lưới là hai phần rời nên phối hai màu được, như trắng với đen trong ảnh."
+    ],
+    "deLamGi": "Đựng trang sức, đồng hồ, kỷ vật. Quà tân gia, quà cho mẹ, quà cưới.",
+    "cachLam": "Thân, nắp và tấm lưới in riêng. Lưới đặt vào khung nắp rồi dán, tấm mica dán ở mặt dưới. Nắp xoay trên bản lề.",
+    "luuY": ["Bản lề nhựa, mở nhẹ tay", "Không kín nước", "Để trong nhà, tránh nắng rọi thẳng"],
+    "seo": {
+      "tieuDe": "Hộp trang sức khắc tên, nắp hoa văn Kumiko",
+      "moTa": "Hộp trang sức vuông 20 cm, nắp lưới Kumiko có mica trong, lòng chia ngăn. Khắc tên ở mặt trước, gõ thử ngay, có hình duyệt trước khi in."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tan-gia", "8-3", "tet", "sinh-nhat", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 520000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["trang-nga", "den-vang", "nau-go", "do-vang"],
+    "kichThuoc": "Hộp 20 × 20 cm, nắp 20,5 × 20,5 cm, ô lưới 18 × 18 cm",
+    "nhua": "PLA mờ, mica trong 1,5 mm",
+    "soNgay": [4, 6],
+    "khac": {
+      "nhan": "Tên ở mặt trước hộp",
+      "goiY": "Ngọc Hà",
+      "rongMm": 160,
+      "caoMm": 30,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "hop-khac-ten-1",
+        "ta": "Hộp vuông màu trắng, nắp lưới hoa văn Kumiko màu đen, đặt trên bàn gỗ sẫm",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-khac-ten-2",
+        "ta": "Nắp hộp nhìn từ trên xuống, lưới tam giác lồng lục giác",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-khac-ten-3",
+        "ta": "Lòng hộp màu trắng chia nhiều ngăn lớn nhỏ, khay trên nhấc rời được",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Kumiko Goma Jewelry Box, 200 mm, dual colour lattice",
+      "tacGia": "Jasen Pashov",
+      "link": "https://www.printables.com/model/1839504-kumiko-goma-jewelry-box-200-mm-dual-colour-lattice",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chen-nen-khac-ten",
+    "ma": "P3-05",
+    "ten": "Chén nến tổ ong khắc tên",
+    "cauTa": "Thành chén đục ô lục giác, đặt nến điện tử vào là bóng tổ ong hắt lên bàn.",
+    "moTa": [
+      "Chén vừa loại nến tròn 38 đến 40 mm bán sẵn ở nhiều nơi. Phòng càng tối, hoa văn hắt ra càng rõ.",
+      "Tên nằm trên một mảng liền giữa các ô lục giác. Ảnh của tác giả chụp với nến thật, còn nhựa PLA bắt đầu mềm ở khoảng 60°C nên shop chỉ khuyên dùng nến điện tử."
+    ],
+    "deLamGi": "Bàn ăn, kệ trang trí, đầu giường, bàn tiệc nhỏ. Tặng tân gia kèm vài viên nến điện tử.",
+    "cachLam": "In đứng một mạch từ đáy lên miệng, vành trên dày hơn cho cứng. Không có phần chống đỡ nên thành chén sạch vết cắt.",
+    "luuY": ["Chỉ dùng nến điện tử, không đốt nến thật bên trong", "Không kèm nến", "Không đựng đồ ăn"],
+    "seo": {
+      "tieuDe": "Chén nến khắc tên, dùng nến điện tử",
+      "moTa": "Chén nến tổ ong khắc tên, vừa nến tròn 38 đến 40 mm. Đặt nến điện tử vào là bóng lục giác hắt lên bàn. Gõ tên xem thử, đặt từ một cái."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["den", "tan-gia", "8-3", "tet", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 150000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["nau-go", "den-vang", "trang-nga", "do-vang"],
+    "kichThuoc": "Lòng chén vừa nến tròn 38 đến 40 mm",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên thành chén",
+      "goiY": "Lan & Huy",
+      "rongMm": 90,
+      "caoMm": 18,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "chen-nen-khac-ten-1",
+        "ta": "Chén nến tổ ong sáng vàng, bóng lục giác tỏa lên tường",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chen-nen-khac-ten-2",
+        "ta": "Chén nến tổ ong màu xanh rêu lúc chưa thắp",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Honeycomb Tealight Candle Holder",
+      "tacGia": "Mateusz Tokarz",
+      "link": "https://www.printables.com/model/1506288-honeycomb-tealight-candle-holder",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "moc-khoa-ten",
+    "ma": "P3-08",
+    "ten": "Móc khóa khắc tên",
+    "cauTa": "Viền ôm theo dáng chữ, hai lớp màu. Nhỏ, rẻ, làm nhanh nhất.",
+    "moTa": [
+      "Viền móc khóa đi theo nét chữ nên mỗi cái tên ra một dáng khác nhau. Chữ một màu, nền một màu, nhìn xa vẫn đọc được.",
+      "Muốn một chữ cái thật to thì gõ đúng một chữ. Đặt cho cả lớp hay cả phòng thì gửi shop danh sách tên trong khung chat."
+    ],
+    "deLamGi": "Chìa khóa, cặp sách, thẻ hành lý. Quà nhỏ cho cả lớp, cả phòng, tiệc sinh nhật của bé.",
+    "cachLam": "In nền trước, giữa chừng đổi sang nhựa màu thứ hai rồi in tiếp phần chữ. Không sơn nên không tróc.",
+    "luuY": [
+      "Kiểu chữ theo khung xem thử, khác kiểu chữ trong ảnh của tác giả",
+      "Chữ nhỏ nhất cao 7 mm, tên dài quá khung xem thử sẽ báo",
+      "Mặt nhựa trầy dần theo thời gian như mọi chiếc móc khóa"
+    ],
+    "seo": {
+      "tieuDe": "Móc khóa khắc tên, móc khóa chữ cái",
+      "moTa": "Móc khóa khắc tên hai màu, viền ôm theo dáng chữ, bằng nhựa PETG. Gõ tên xem thử, đặt từ một cái, đặt cả lớp thì gửi danh sách tên."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["sinh-nhat", "valentine", "tet", "8-3"],
+    "trangThai": "nhan-dat",
+    "gia": 55000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["trang-nga", "den-vang", "do-vang", "nau-go"],
+    "kichThuoc": "Dài theo tên, chữ cao từ 7 mm",
+    "nhua": "PETG",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên móc khóa",
+      "goiY": "An",
+      "rongMm": 54,
+      "caoMm": 13,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "moc-khoa-ten-1",
+        "ta": "Tám móc khóa tên hai màu có khoen kim loại, xếp trên nền da đen",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "moc-khoa-ten-2",
+        "ta": "Một đống móc khóa tên nhiều màu chồng lên nhau",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Customizable name keychain/tag",
+      "tacGia": "rmfms",
+      "link": "https://www.printables.com/model/820622-customizable-name-keychain-tag",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chan-nen-trai-tim",
+    "ma": "P3-14",
+    "ten": "Chân nến trái tim",
+    "cauTa": "Hai mặt tim đục lưới, giữa là khoang đặt nến điện tử. Sáng cả hai phía.",
+    "moTa": [
+      "Hai tấm tim đục lưới đứng song song, khoảng giữa vừa một viên nến. Bật lên, nét lưới in bóng xuống bàn và lên tường.",
+      "Các phần cài vào nhau bằng chốt, không dùng keo. Ảnh của tác giả chụp với nến thật, còn món shop làm thì chỉ dùng nến điện tử."
+    ],
+    "deLamGi": "Bàn ăn tối, đầu giường, kệ phòng khách. Quà Valentine, quà cưới, quà tân gia.",
+    "cachLam": "In từng mặt nằm phẳng cho nét lưới sắc, đợi nhựa nguội hẳn rồi lắp bằng chốt.",
+    "luuY": ["Chỉ dùng nến điện tử, không đốt nến thật", "Không kèm nến", "Chốt nhỏ, đừng tháo ra lắp lại nhiều lần"],
+    "seo": {
+      "tieuDe": "Chân nến trái tim khắc tên, dùng nến điện tử",
+      "moTa": "Chân nến trái tim hai mặt đục lưới, đặt nến điện tử vào là bóng lưới in lên tường. Khắc tên hai người bên hông, gõ thử ngay rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["valentine", "den", "tan-gia", "8-3"],
+    "trangThai": "nhan-dat",
+    "gia": 180000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["trang-nga", "do-vang"],
+    "kichThuoc": "Khoang giữa vừa một viên nến tròn",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 4],
+    "khac": {
+      "nhan": "Tên bên hông tim",
+      "goiY": "Lan & Huy",
+      "rongMm": 72,
+      "caoMm": 18,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "chan-nen-trai-tim-1",
+        "ta": "Chân nến trái tim đục lưới sáng vàng trong phòng tối",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chan-nen-trai-tim-2",
+        "ta": "Chân nến trái tim màu trắng lúc chưa thắp",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Valentine's Day Heart Tealight Candle Holder V2",
+      "tacGia": "Jacky1983ig",
+      "link": "https://www.printables.com/model/1175979-valentines-day-heart-tealight-candle-holder-v2",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "den-long-tet",
+    "ma": "P3-11",
+    "ten": "Lồng đèn Tết khắc tên",
+    "cauTa": "Lồng đèn nhỏ, vặn ren là xong, không cần keo. Bỏ nến điện tử vào là cả thân sáng đỏ.",
+    "moTa": [
+      "Thân đèn chỉ dày hai lớp nhựa nên ánh sáng đi qua dễ dàng. Nắp trên và đáy vặn vào thân, muốn thay nến thì vặn ra.",
+      "Có năm dáng để chọn, từ tròn tới trụ. Treo một dãy trước cửa, hoặc đặt giữa chậu cây như trong ảnh. Chỗ có tên được in dày hơn nên chữ sẫm lại khi đèn sáng."
+    ],
+    "deLamGi": "Treo cửa, treo cành mai cành đào, đặt giữa chậu cây ngày Tết. Bày Trung thu cũng hợp.",
+    "cachLam": "Thân in rỗng hai lớp, không đáy không nắp. Nắp và đáy in riêng, có ren để vặn vào.",
+    "luuY": [
+      "Chỉ dùng nến điện tử chạy pin, không đốt nến thật",
+      "Shop bán vỏ lồng đèn, không kèm nến và dây treo",
+      "Thân mỏng, đừng bóp mạnh"
+    ],
+    "seo": {
+      "tieuDe": "Lồng đèn Tết khắc tên gia đình",
+      "moTa": "Lồng đèn Tết in 3D nhỏ gọn, vặn ren không cần keo, bỏ nến điện tử vào là sáng đỏ. Khắc họ hoặc tên gia đình, gõ thử ngay, đặt từ một cái."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tet", "den", "tan-gia"],
+    "trangThai": "nhan-dat",
+    "gia": 140000,
+    "kieu": [
+      {
+        "id": "xuyen-sang"
+      }
+    ],
+    "mau": ["do-vang", "trang-nga"],
+    "kichThuoc": "Vừa một viên nến điện tử, số đo ghi trên hình duyệt",
+    "nhua": "PLA mỏng hai lớp",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên thân đèn",
+      "goiY": "Nhà họ Lê",
+      "rongMm": 74,
+      "caoMm": 24,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "den-long-tet-1",
+        "ta": "Lồng đèn in 3D sáng đỏ cam giữa tán lá trong phòng tối",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "den-long-tet-2",
+        "ta": "Ba lồng đèn dáng khác nhau sáng đỏ giữa các chậu cây",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Lunar / Chinese New Year Lantern",
+      "tacGia": "Crafty Sven",
+      "link": "https://www.printables.com/model/376216-lunar-chinese-new-year-lantern",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
     "slug": "bang-ten-de-ban",
     "ma": "P3-01",
     "ten": "Bảng tên để bàn",
-    "cauTa": "Bảng dài 16 cm, chân liền thân, đặt đâu đứng đó. Chữ khắc chìm hoặc nổi, đọc được từ phía bên kia bàn.",
+    "cauTa": "Bảng gập hình mái nhà, đặt đâu đứng đó. Chữ khác màu nền nên đọc được từ bên kia bàn.",
     "moTa": [
-      "Bảng tên để bàn cho quầy lễ tân, bàn giáo viên, phòng khám, hoặc bàn làm việc của bạn. Mặt bảng ngả ra sau chừng 15 độ nên người đứng nhìn xuống vẫn đọc rõ.",
+      "Hai mặt bảng nối với nhau bằng bản lề in liền, không ốc, không keo. Gập lại thành hình mái nhà thì đứng trên bàn, mở phẳng ra thì cất vừa ngăn cặp.",
       "Tên ngắn thì chữ to và có nét thanh nét đậm. Tên đủ họ và chữ lót thì web tự đổi sang kiểu chữ gọn hơn để nét vẫn đủ dày mà in."
     ],
-    "deLamGi": "Bàn làm việc, quầy lễ tân, bàn giáo viên, phòng khám. Làm quà nhận chức, quà cảm ơn thầy cô.",
-    "cachLam": "In liền một khối, chân đế nằm trong thân nên không có mối dán. Khắc chìm thì chữ sâu 2 mm, khắc nổi thì chữ nhô lên 1,5 mm.",
+    "deLamGi": "Bàn làm việc, quầy lễ tân, bàn giáo viên, phòng khám, gian hàng hội chợ. Làm quà nhận chức, quà cảm ơn thầy cô.",
+    "cachLam": "Bản lề được in sẵn trong lúc in thân bảng, lấy khỏi máy là gập được. Mặt có chữ úp xuống bàn in nên phẳng và mịn hơn các mặt khác.",
     "luuY": [
       "Để trong nhà, tránh nắng rọi thẳng cả ngày",
       "Lau bằng khăn ẩm, không dùng cồn mạnh",
-      "Nhìn gần thấy vân lớp in chạy ngang"
+      "Bản lề nhựa, gập nhẹ tay"
     ],
     "seo": {
       "tieuDe": "Bảng tên để bàn khắc tên theo yêu cầu",
-      "moTa": "Bảng tên để bàn dài 16 cm, khắc chìm hoặc khắc nổi đúng tên có dấu. Gõ tên xem thử ngay, chọn màu, đặt từ một cái, có hình duyệt trước khi in."
+      "moTa": "Bảng tên để bàn gập được, khắc chìm hoặc khắc nổi đúng tên có dấu. Gõ tên xem thử ngay, chọn màu, đặt từ một cái, có hình duyệt trước khi in."
     },
     "capNhat": "2026-12-29",
     "dip": ["ban-lam-viec", "8-3", "tan-gia", "tet"],
     "trangThai": "nhan-dat",
     "gia": 180000,
-    "kieu": [{ "id": "chim" }, { "id": "noi", "cong": 20000 }],
-    "mau": ["den-vang", "nau-go", "do-vang", "trang-nga"],
-    "kichThuoc": "Dài 16 cm, cao 5 cm, dày 3 cm. Dài hơn một chiếc điện thoại chút xíu",
-    "nhua": "PLA mờ",
-    "soNgay": [2, 4],
-    "khac": { "nhan": "Tên trên bảng", "goiY": "Minh Anh", "rongMm": 142, "caoMm": 26, "phong": ["lon", "nho"] },
-    "anh": [
+    "kieu": [
       {
-        "tep": "bang-ten-de-ban",
-        "ta": "Hình xem thử bảng tên để bàn khắc chìm chữ Minh Anh màu vàng đồng trên nền đen",
-        "loai": "xem-thu"
+        "id": "chim"
+      },
+      {
+        "id": "noi",
+        "cong": 20000
       }
     ],
-    "quyenThietKe": "tu-ve",
+    "mau": ["den-vang", "nau-go", "do-vang", "trang-nga"],
+    "kichThuoc": "Chiều dài chỉnh theo tên, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 4],
+    "khac": {
+      "nhan": "Tên trên bảng",
+      "goiY": "Minh Anh",
+      "rongMm": 150,
+      "caoMm": 26,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "bang-ten-de-ban-1",
+        "ta": "Bảng tên gập màu đen, chữ trắng SIGNALIST, đặt trên nền đá hoa",
+        "loai": "tac-gia",
+        "viTri": "30% 60%"
+      },
+      {
+        "tep": "bang-ten-de-ban-2",
+        "ta": "Bảng tên màu đen nhìn thẳng, chữ trắng nổi rõ trên nền",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Foldable Desk Name Plate - parametric",
+      "tacGia": "SA0PEJ",
+      "link": "https://www.printables.com/model/664710-foldable-desk-name-plate-parametric",
+      "giayPhep": "CC BY 4.0",
+      "goc": [
+        {
+          "ten": "Hinge Led Cover (Print-in-place, Parametric)",
+          "tacGia": "Daniel",
+          "link": "https://www.printables.com/model/211135",
+          "giayPhep": "CC0"
+        }
+      ]
+    },
+    "demo": true,
+    "slugCu": ["khoi-ten-de-ban"]
+  },
+  {
+    "slug": "hop-tim-van-song",
+    "ma": "P3-13",
+    "ten": "Hộp tim vân sóng",
+    "cauTa": "Nắp hộp gợn sóng chạy dọc trái tim, rọi đèn nghiêng là thấy từng gân.",
+    "moTa": [
+      "Nắp có gân sâu chạy song song, bắt sáng rõ và sờ rất vui tay. Thân hộp trơn để tên nằm gọn bên hông.",
+      "Đựng trang sức, kẹo có giấy gói hay một món quà nhỏ. Cần sâu hơn thì shop kéo cao thân hộp mà nắp vẫn vừa."
+    ],
+    "deLamGi": "Hộp quà Valentine, đựng nhẫn, bông tai. Quà sinh nhật, quà 8/3.",
+    "cachLam": "Thân in nằm phẳng. Nắp in ngửa để mặt gân lên trên cho sắc, phần chống đỡ bên trong gỡ sau khi in.",
+    "luuY": ["Bụi dễ bám trong khe gân, quét bằng cọ mềm", "Không kín nước", "Đựng kẹo thì để nguyên giấy gói"],
+    "seo": {
+      "tieuDe": "Hộp tim khắc tên, nắp vân sóng đựng quà",
+      "moTa": "Hộp tim in 3D nắp vân sóng, đựng trang sức hoặc quà nhỏ, khắc tên bên hông. Gõ tên hai người xem thử, chọn màu, đặt từ một hộp."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["valentine", "sinh-nhat", "8-3"],
+    "trangThai": "nhan-dat",
+    "gia": 160000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["do-vang", "trang-nga", "nau-go", "den-vang"],
+    "kichThuoc": "Phóng to thu nhỏ được, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên bên hông hộp",
+      "goiY": "Lan & Huy",
+      "rongMm": 74,
+      "caoMm": 14,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "hop-tim-van-song-1",
+        "ta": "Hộp tim màu hồng đậm mở nắp, nắp vân sóng gác lên thân hộp",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-tim-van-song-2",
+        "ta": "Hộp tim và nắp đặt rời, thấy lòng hộp trơn",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-tim-van-song-3",
+        "ta": "Hộp tim đóng nắp, gân sóng chạy chéo trên mặt",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Ribbed Heart Gift Box - Striped Pattern",
+      "tacGia": "Mateusz Tokarz",
+      "link": "https://www.printables.com/model/1557855-ribbed-heart-gift-box-striped-pattern",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "ong-but-to-ong",
+    "ma": "P3-17",
+    "ten": "Ống bút tổ ong khắc tên",
+    "cauTa": "Cao 10 cm, thành đục ô lục giác, có mảng liền cho tên hoặc chức danh.",
+    "moTa": [
+      "Mặt ngoài vuông bo góc, lòng trong tròn, nên ô lục giác ở góc nghiêng dần theo thành. Bút, thước, kéo nhỏ đều vừa.",
+      "Đặt cho cả phòng thì mỗi người một tên, cùng một màu nhựa. Tên nằm trên mảng liền ở mặt trước."
+    ],
+    "deLamGi": "Bàn làm việc, bàn học, quầy lễ tân. Quà cho đồng nghiệp mới, quà 20/11.",
+    "cachLam": "In đứng một mạch, không cần phần chống đỡ nên các ô lục giác sạch vết cắt.",
+    "luuY": ["Thành đục lỗ, không đựng nước", "Lau bằng khăn ẩm, bút mực nhớ đậy nắp"],
+    "seo": {
+      "tieuDe": "Ống bút khắc tên để bàn, họa tiết tổ ong",
+      "moTa": "Ống bút để bàn cao 10,2 cm họa tiết tổ ong, khắc tên hoặc chức danh ở mặt trước. Gõ tên xem thử, đặt một cái hoặc đặt cho cả phòng."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec", "sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 130000,
+    "kieu": [
+      {
+        "id": "noi"
+      },
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["trang-nga", "den-vang", "nau-go", "do-vang"],
+    "kichThuoc": "Cao 10,2 cm, rộng 7,6 cm, sâu 9,5 cm, lòng tròn 6,4 cm",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên ống bút",
+      "goiY": "Minh Khôi",
+      "rongMm": 58,
+      "caoMm": 18,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "ong-but-to-ong-1",
+        "ta": "Ống bút tổ ong màu trắng đựng đầy bút trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "ong-but-to-ong-2",
+        "ta": "Ống bút tổ ong màu trắng để trống, thấy các ô lục giác quanh thành",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Honeycomb Pen Holder / Desk Cup",
+      "tacGia": "tsmcc",
+      "link": "https://www.printables.com/model/1903848-honeycomb-pen-holder-desk-cup",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chan-sach-tinh-the",
+    "ma": "P3-16",
+    "ten": "Chặn sách tinh thể",
+    "cauTa": "Hai cụm tinh thể nhiều mặt chặn hai đầu hàng sách. Xoay góc nào cũng đổi sáng tối.",
+    "moTa": [
+      "Mỗi cụm có cả chục ngọn tinh thể, mặt phẳng xen nhau. Bản trong ảnh in bằng nhựa ánh lụa chuyển màu, một bên đỏ vàng, một bên xanh bạc.",
+      "Bán theo cặp, hai bên hai màu cũng được. Chân đế là tấm mỏng luồn dưới sách, sức nặng của sách giữ cho cụm đứng yên. Tên khắc trên tấm đế."
+    ],
+    "deLamGi": "Kệ sách, bàn làm việc, góc trưng đồ. Quà cho người mê đá và tinh thể.",
+    "cachLam": "In đứng, không cần phần chống đỡ nên các mặt tinh thể sạch vết cắt.",
+    "luuY": [
+      "Đầu tinh thể khá nhọn, để xa tầm tay trẻ nhỏ",
+      "Nhựa ánh lụa mỗi đợt một khác, shop gửi ảnh màu trước khi in"
+    ],
+    "seo": {
+      "tieuDe": "Chặn sách tinh thể khắc tên, bán theo cặp",
+      "moTa": "Cặp chặn sách hình cụm tinh thể in 3D, nhựa ánh lụa đổi sáng tối theo góc nhìn. Khắc tên trên đế, gõ thử ngay, có hình duyệt trước khi in."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec", "sinh-nhat", "tan-gia"],
+    "trangThai": "nhan-dat",
+    "gia": 320000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["do-vang", "den-vang", "trang-nga"],
+    "kichThuoc": "Một cặp, phóng to được theo kệ, số đo ghi trên hình duyệt",
+    "nhua": "PLA ánh lụa",
+    "soNgay": [4, 6],
+    "khac": {
+      "nhan": "Tên trên đế",
+      "goiY": "Hải Đăng",
+      "rongMm": 80,
+      "caoMm": 18,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "chan-sach-tinh-the-1",
+        "ta": "Cặp chặn sách tinh thể, một cụm đỏ cam, một cụm xanh dương, có tấm đế luồn dưới sách",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chan-sach-tinh-the-2",
+        "ta": "Hai cụm tinh thể đỏ cam và xanh bạc nhìn gần",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Crystal Cluster Bookends",
+      "tacGia": "Triple G Workshop",
+      "link": "https://www.printables.com/model/447388-crystal-cluster-bookends",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chu-phuc-khac-ten",
+    "ma": "P3-09",
+    "ten": "Chữ Phúc khắc tên gia đình",
+    "cauTa": "Đĩa tròn đỏ, chữ Phúc vàng đồng. Tên nhà bạn nằm ở mặt sau.",
+    "moTa": [
+      "Hai khoen trên dưới để nối dây treo và tua rua, hoặc móc vài chiếc thành một dây dài. Mặt trước là chữ Phúc, mặt sau là họ hoặc tên nhà bạn.",
+      "Món này không ghi năm, Tết xong cất đi, năm sau treo lại. Dây và tua rua trong ảnh là của tác giả, bạn cần kèm dây thì nhắn shop."
+    ],
+    "deLamGi": "Treo cửa, treo cành mai cành đào, treo phòng khách dịp Tết. Quà tân gia.",
+    "cachLam": "In nền đỏ trước, giữa chừng đổi sang nhựa vàng đồng để in chữ nên không sơn, không tróc. Mặt có tên là một đĩa nữa, dán lưng vào nhau.",
+    "luuY": ["Treo trong nhà hoặc dưới mái hiên, tránh nắng rọi thẳng", "Nhẹ, treo được bằng móc dán"],
+    "seo": {
+      "tieuDe": "Chữ Phúc khắc tên gia đình trang trí Tết",
+      "moTa": "Chữ Phúc trang trí Tết hai màu đỏ vàng, có khoen treo, mặt sau khắc họ hoặc tên gia đình. Không ghi năm nên năm sau treo lại được. Gõ tên xem thử."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tet", "tan-gia"],
+    "trangThai": "nhan-dat",
+    "gia": 120000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["do-vang", "den-vang"],
+    "kichThuoc": "Phóng to thu nhỏ được, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên ở mặt sau",
+      "goiY": "Nhà họ Trần",
+      "rongMm": 96,
+      "caoMm": 24,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "chu-phuc-khac-ten-1",
+        "ta": "Đĩa tròn đỏ có chữ Phúc vàng đồng, treo bằng khoen",
+        "loai": "tac-gia",
+        "viTri": "50% 55%"
+      },
+      {
+        "tep": "chu-phuc-khac-ten-2",
+        "ta": "Chữ Phúc treo kèm nút thắt và tua rua xám",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Good Fortune Lunar New Year Decoration",
+      "tacGia": "Dany Sánchez",
+      "link": "https://www.printables.com/model/1177302-good-fortune-lunar-new-year-decoration",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "gia-dien-thoai",
+    "ma": "P3-18",
+    "ten": "Giá điện thoại khắc tên",
+    "cauTa": "Một dải nhựa gấp khúc, đặt điện thoại lên là xem được. Tên nằm ở mép trước.",
+    "moTa": [
+      "Không khớp, không ốc nên không có gì để lỏng. Điện thoại dựng nghiêng khi ngồi bàn, xem công thức nấu ăn hay gọi video đều tiện.",
+      "Mép trước là chỗ khắc tên, nhìn thấy cả khi đang có điện thoại. Giá in nằm nghiêng một bên nên lớp nhựa chạy dọc theo chỗ gấp và chỗ đó cứng."
+    ],
+    "deLamGi": "Bàn làm việc, bếp, tủ đầu giường. Quà nhỏ cho đồng nghiệp.",
+    "cachLam": "In nằm trên một cạnh bên, lớp nhựa liền mạch từ mép trước ra lưng tựa.",
+    "luuY": ["Điện thoại có ốp dày thì nhắn shop để nới rãnh", "Không để trong xe hơi đóng kín giữa trưa"],
+    "seo": {
+      "tieuDe": "Giá đỡ điện thoại để bàn khắc tên",
+      "moTa": "Giá đỡ điện thoại để bàn một mảnh, không khớp không ốc, khắc tên ở mép trước. Gõ tên xem thử ngay, chọn màu, đặt từ một cái."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec", "sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 90000,
+    "kieu": [
+      {
+        "id": "chim"
+      },
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["den-vang", "trang-nga", "nau-go", "do-vang"],
+    "kichThuoc": "Vừa điện thoại thông thường, máy tính bảng thì nhắn shop",
+    "nhua": "PLA mờ",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên ở mép trước",
+      "goiY": "Quang Huy",
+      "rongMm": 64,
+      "caoMm": 12,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "gia-dien-thoai-1",
+        "ta": "Giá điện thoại một mảnh màu xám đen trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "gia-dien-thoai-2",
+        "ta": "Giá điện thoại nhìn thẳng, mép trước là chỗ khắc tên",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "gia-dien-thoai-3",
+        "ta": "Giá điện thoại nhìn từ phía sau bên hông",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Minimalist Phone Stand",
+      "tacGia": "Črt",
+      "link": "https://www.printables.com/model/1858775-minimalist-phone-stand",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-tim-hoa-hong",
+    "ma": "P3-12",
+    "ten": "Hộp tim hoa hồng",
+    "cauTa": "Nửa nắp là hoa hồng nổi, nửa kia để trống cho tên hoặc ngày kỷ niệm.",
+    "moTa": [
+      "Hộp tim nhỏ để nhẫn, bông tai hoặc một lá thư gấp. Hoa hồng in nổi dày trên nắp, sờ thấy từng cánh.",
+      "Nửa nắp trống là chỗ khắc: hai cái tên, một ngày, hay một câu ngắn như trong ảnh. Hộp hoa to phía sau là đồ tác giả bày thêm, không bán kèm."
+    ],
+    "deLamGi": "Quà Valentine, kỷ niệm ngày cưới, hộp nhẫn cầu hôn. Quà 8/3 cho mẹ, cho vợ.",
+    "cachLam": "Nắp in đặc một khối rồi cài vào thân hộp. Shop dùng PETG vì chỗ cài nắp dẻo và bền hơn PLA.",
+    "luuY": ["Cánh hoa nổi, lau bằng cọ mềm", "Không đựng đồ ăn chưa gói", "Không kín nước"],
+    "seo": {
+      "tieuDe": "Hộp tim hoa hồng khắc tên đựng trang sức",
+      "moTa": "Hộp tim đựng nhẫn và trang sức, nửa nắp hoa hồng nổi, nửa nắp khắc tên hoặc ngày kỷ niệm. Gõ hai tên xem thử, có hình duyệt trước khi in."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["valentine", "8-3", "sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 260000,
+    "kieu": [
+      {
+        "id": "noi"
+      },
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["do-vang", "trang-nga", "den-vang"],
+    "kichThuoc": "Phóng to thu nhỏ được, số đo ghi trên hình duyệt",
+    "nhua": "PETG",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Chữ trên nắp",
+      "goiY": "Lan & Huy",
+      "rongMm": 64,
+      "caoMm": 20,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "hop-tim-hoa-hong-1",
+        "ta": "Ba hộp tim đỏ, xanh, trắng có hoa hồng nổi, hai nắp có chữ Je t'aime và Mi amore",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Customizable Heart Box with Roses (Jewelry / Gift Box)",
+      "tacGia": "Jevgeni_F",
+      "link": "https://www.printables.com/model/1570238-customizable-heart-box-with-roses-jewelry-gift-box",
+      "giayPhep": "CC BY-SA 4.0",
+      "goc": [
+        {
+          "ten": "Decorative rose",
+          "tacGia": "Andi",
+          "link": "https://www.printables.com/model/94284-decorative-rose",
+          "giayPhep": "CC BY-SA 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-nu-trang-co-dien",
+    "ma": "P3-23",
+    "ten": "Hộp nữ trang cổ điển",
+    "cauTa": "Hộp chữ nhật có chân, viền chạm quanh nắp và thân như đồ gỗ xưa.",
+    "moTa": [
+      "Hoa văn chạy thành từng dải quanh thân, bốn chân nhỏ nâng hộp khỏi mặt bàn. In màu nâu gỗ thì đứng xa dễ tưởng hộp gỗ.",
+      "Nắp phẳng, chừa một khung lớn để khắc tên hoặc họ gia đình. Bản trong ảnh được tác giả khắc hai chữ cái ở góc nắp."
+    ],
+    "deLamGi": "Đựng nữ trang, giấy tờ nhỏ, thư cũ. Quà cưới, quà tân gia, quà mừng thọ.",
+    "cachLam": "Nắp và thân in riêng, lắp với nhau bằng bản lề bắt ốc M3.",
+    "luuY": ["Khe hoa văn dễ bám bụi, quét bằng cọ mềm", "Không kín nước, không có khóa"],
+    "seo": {
+      "tieuDe": "Hộp nữ trang khắc tên kiểu cổ điển",
+      "moTa": "Hộp nữ trang in 3D kiểu cổ điển có chân, viền chạm quanh thân, nắp phẳng khắc tên hoặc họ gia đình. Gõ tên xem thử, có hình duyệt trước khi in."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tet", "tan-gia", "8-3"],
+    "trangThai": "nhan-dat",
+    "gia": 450000,
+    "kieu": [
+      {
+        "id": "chim"
+      },
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["nau-go", "do-vang", "den-vang"],
+    "kichThuoc": "Phóng to thu nhỏ được, số đo ghi trên hình duyệt",
+    "nhua": "PLA pha bột gỗ hoặc PLA mờ",
+    "soNgay": [4, 6],
+    "khac": {
+      "nhan": "Tên trên nắp hộp",
+      "goiY": "Nhà họ Trần",
+      "rongMm": 130,
+      "caoMm": 40,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "hop-nu-trang-co-dien-1",
+        "ta": "Hộp nữ trang màu nâu đỏ viền chạm, góc nắp khắc hai chữ cái, đặt cạnh cửa sổ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-nu-trang-co-dien-2",
+        "ta": "Hộp nữ trang nhìn từ phía bản lề, thấy bốn chân nhỏ",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Jewelry box",
+      "tacGia": "Chi-bum",
+      "link": "https://www.printables.com/model/708289-jewelry-box",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "binh-hoa-khac-loi-nhan",
+    "ma": "P3-06",
+    "ten": "Bình hoa trái tim khắc lời nhắn",
+    "cauTa": "Khung tim đứng trên bàn, ống hoa cắm giữa. Lời nhắn khắc dọc chân tim.",
+    "moTa": [
+      "Khung tim và ống hoa là hai phần rời, chọn hai màu khác nhau được. Cắm hoa giả, hoa khô thì dùng ngay.",
+      "Muốn cắm một hai cành hoa tươi thì lồng thêm ống nghiệm thủy tinh vào trong, vì thành in 3D có thể rịn nước. Nhắn shop cỡ ống bạn có để shop chỉnh cho vừa."
+    ],
+    "deLamGi": "Quà 8/3, 20/10, Valentine, kỷ niệm ngày cưới. Để bàn ăn hoặc bàn làm việc.",
+    "cachLam": "Khung tim in nằm nghiêng, mặt ngoài tạo nhám để giấu vân lớp. Ống hoa in đứng rồi lồng vào khung.",
+    "luuY": [
+      "Cắm hoa tươi cần thêm ống nghiệm, món không kèm sẵn",
+      "Hoa trong ảnh là đồ bày của tác giả",
+      "Lời nhắn nên dưới 18 ký tự để nét còn to"
+    ],
+    "seo": {
+      "tieuDe": "Bình hoa trái tim khắc lời nhắn, khắc tên",
+      "moTa": "Bình hoa trái tim in 3D, khắc tên hoặc lời nhắn dọc chân tim. Hợp quà 8/3, 20/10, Valentine. Gõ lời nhắn xem thử rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["8-3", "valentine", "sinh-nhat", "tan-gia"],
+    "trangThai": "nhan-dat",
+    "gia": 220000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["do-vang", "trang-nga", "nau-go", "den-vang"],
+    "kichThuoc": "Bản gốc cỡ 100 mm, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [3, 4],
+    "khac": {
+      "nhan": "Lời nhắn dọc chân tim",
+      "goiY": "Mẹ ơi",
+      "rongMm": 96,
+      "caoMm": 14,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "binh-hoa-khac-loi-nhan-1",
+        "ta": "Bình hoa trái tim đỏ cắm một bó hoa giả màu trắng và đỏ đô",
+        "loai": "tac-gia",
+        "viTri": "50% 70%"
+      },
+      {
+        "tep": "binh-hoa-khac-loi-nhan-2",
+        "ta": "Khung tim đỏ với ống hoa màu trắng trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "binh-hoa-khac-loi-nhan-3",
+        "ta": "Khung tim đỏ với ống hoa màu vàng trên bàn gỗ",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Heart Vase - Octagonal 100mm",
+      "tacGia": "Katie",
+      "link": "https://www.printables.com/model/759724-heart-vase-octagonal-100mm-perfect-for-valentines-",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "danh-dau-sach-meo",
+    "ma": "P3-22",
+    "ten": "Đánh dấu sách mèo khắc tên",
+    "cauTa": "Chú mèo bám mép sách ngó ra, thẻ dấu chân nằm giữa hai trang.",
+    "moTa": [
+      "Gập sách lại chỉ còn cái đầu và hai bàn chân thò lên trên. Tên khắc trên thẻ, xen giữa những dấu chân mèo.",
+      "Thẻ rút ra được, lỡ gãy thì thay thẻ, giữ lại mèo. Hợp sách bìa cứng và sổ dày."
+    ],
+    "deLamGi": "Đánh dấu sách, sổ tay. Quà nhỏ cho người nuôi mèo, quà cho bé mê đọc.",
+    "cachLam": "Đầu mèo và thẻ in riêng, cài vào nhau không cần keo.",
+    "luuY": ["Thẻ mỏng, đừng bẻ cong", "Sách quá mỏng thì mèo đứng không vững"],
+    "seo": {
+      "tieuDe": "Đánh dấu sách hình mèo khắc tên",
+      "moTa": "Đánh dấu sách in 3D hình chú mèo ngó ra khỏi mép sách, thẻ dấu chân có khắc tên. Gõ tên xem thử, chọn màu, đặt từ một cái làm quà nhỏ."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["sinh-nhat", "ban-lam-viec"],
+    "trangThai": "nhan-dat",
+    "gia": 60000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["den-vang", "trang-nga", "nau-go"],
+    "kichThuoc": "Thẻ cỡ một chiếc đánh dấu sách thường",
+    "nhua": "PLA mờ",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "goiY": "Mít",
+      "rongMm": 60,
+      "caoMm": 12,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "danh-dau-sach-meo-1",
+        "ta": "Đầu mèo đen và hai chân trước bám mép cuốn sách bìa xanh",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "danh-dau-sach-meo-2",
+        "ta": "Mèo đen ngó ra từ giữa cuốn sách mở",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "danh-dau-sach-meo-3",
+        "ta": "Thẻ đánh dấu sách màu đen in dấu chân mèo trắng, đầu mèo ở trên",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Peeking Cat Bookmark (3D)",
+      "tacGia": "Schrittmotor",
+      "link": "https://www.printables.com/model/346623-peeking-cat-bookmark-3d",
+      "giayPhep": "CC BY-SA 4.0",
+      "goc": [
+        {
+          "ten": "Thicker Bookmark Piece",
+          "tacGia": "AcrylicPlasma",
+          "link": "https://www.printables.com/model/369400-thicker-bookmark-piece",
+          "giayPhep": "CC BY-SA 4.0"
+        },
+        {
+          "ten": "猫（Cat）3Dデータ",
+          "tacGia": "YahooJAPAN",
+          "link": "https://www.thingiverse.com/thing:182091",
+          "giayPhep": "CC BY 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "hoa-tulip",
+    "ma": "P3-21",
+    "ten": "Hoa tulip khắc tên",
+    "cauTa": "Một cành tulip không tàn, tên khắc trên lá.",
+    "moTa": [
+      "Bông, cuống và lá in rời rồi ghép. Cắm một cành vào lọ là đủ, gom năm bảy cành thành bó cũng đẹp.",
+      "Mỗi cành một tên được, hợp khi cả lớp tặng cô hay tặng các chị trong phòng. Bông hoa thủy tiên trong ảnh thứ hai là mẫu khác của cùng tác giả."
+    ],
+    "deLamGi": "Quà 8/3, 20/10, Valentine. Cắm lọ ở bàn làm việc, bàn ăn.",
+    "cachLam": "In từng phần với màu riêng, rồi ghép bằng keo dán nhựa.",
+    "luuY": ["Cuống và lá có cạnh cứng, không phải đồ chơi", "Để xa nắng gắt cho màu bền"],
+    "seo": {
+      "tieuDe": "Hoa tulip in 3D khắc tên người nhận",
+      "moTa": "Hoa tulip in 3D không tàn, tên người nhận khắc trên lá. Hợp quà 8/3, 20/10, Valentine, tặng cả lớp mỗi người một cành. Gõ tên xem thử."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["8-3", "valentine", "sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 85000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["do-vang", "trang-nga"],
+    "kichThuoc": "Một cành, dài ngắn chỉnh được theo lọ",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên lá",
+      "goiY": "Cô Hoa",
+      "rongMm": 56,
+      "caoMm": 11,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "hoa-tulip-1",
+        "ta": "Một cành tulip đỏ có lá xanh, cầm trên tay trước tường xám",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hoa-tulip-2",
+        "ta": "Cành tulip đỏ đứng cạnh một bông thủy tiên trắng nhụy vàng",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hoa-tulip-3",
+        "ta": "Cành tulip đỏ nhìn từ bên hông, lá xanh ôm cuống",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Beautiful Tulip With Stem",
+      "tacGia": "Souky1122",
+      "link": "https://www.printables.com/model/681635-beautiful-tulip-with-stem-best-valentines-day-gift",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chan-sach-hoa-hong",
+    "ma": "P3-15",
+    "ten": "Chặn sách hoa hồng",
+    "cauTa": "Một cặp hoa hồng đối nhau giữ hàng sách đứng thẳng, nét hoa viền màu trên thân đen.",
+    "moTa": [
+      "Bông hồng vẽ bằng nét viền, nhìn xuyên qua được nên không nặng mắt trên kệ. In một màu, hoặc hai màu như trong ảnh.",
+      "Bán theo cặp, hai bông quay mặt vào nhau. Tên khắc trên thanh đế phía trước."
+    ],
+    "deLamGi": "Kệ sách, bàn học, góc đọc. Quà cho người mê sách, quà 8/3, quà 20/11.",
+    "cachLam": "In nằm từng chiếc, đổi màu nhựa ở mấy lớp cuối để có đường viền.",
+    "luuY": ["Hàng sách dày và nặng thì dán thêm miếng chống trượt dưới đế", "Không kèm sách"],
+    "seo": {
+      "tieuDe": "Chặn sách hoa hồng khắc tên, bán theo cặp",
+      "moTa": "Cặp chặn sách hoa hồng in 3D viền hai màu, khắc tên trên thanh đế. Quà cho người mê sách, quà 8/3, 20/11. Gõ tên xem thử, nhắn shop đặt."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["8-3", "ban-lam-viec", "sinh-nhat", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 240000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["den-vang", "do-vang", "trang-nga"],
+    "kichThuoc": "Một cặp, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên thanh đế",
+      "goiY": "Thu Trang",
+      "rongMm": 96,
+      "caoMm": 14,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "chan-sach-hoa-hong-1",
+        "ta": "Cặp chặn sách hoa hồng thân đen viền cam đứng đối nhau",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chan-sach-hoa-hong-2",
+        "ta": "Một chiếc chặn sách hoa hồng nằm nghiêng, thấy độ dày của thân",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Rose Bookends 2 color or single",
+      "tacGia": "Triple G Workshop",
+      "link": "https://www.printables.com/model/448527-rose-bookends-2-color-or-single",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "lot-ly-luc-giac",
+    "ma": "P3-19",
+    "ten": "Bộ lót ly lục giác",
+    "cauTa": "Hộp đen ốp hoa văn lục giác, bên trong xếp gọn một chồng lót ly.",
+    "moTa": [
+      "Lót ly hai màu, mỗi chiếc một màu viền để cả nhà khỏi nhầm ly. Hộp giữ được khoảng chín chiếc, dán thêm nỉ dưới đáy từng chiếc thì còn bảy.",
+      "Giá trên web là bộ sáu chiếc kèm hộp. Tên gia đình khắc ở một mặt hộp, thay cho một tấm hoa văn."
+    ],
+    "deLamGi": "Bàn trà, bàn ăn, bàn làm việc. Quà tân gia, quà Tết.",
+    "cachLam": "Hộp và bốn tấm hoa văn in riêng, đổi màu nhựa giữa chừng rồi dán vào khung.",
+    "luuY": ["Không đặt ly vừa rót nước sôi, nhựa có thể cong", "Rửa bằng nước nguội, không cho vào máy rửa chén"],
+    "seo": {
+      "tieuDe": "Bộ lót ly khắc tên gia đình, có hộp đựng",
+      "moTa": "Bộ sáu lót ly họa tiết lục giác kèm hộp đựng, khắc tên gia đình ở mặt hộp. Quà tân gia dùng được mỗi ngày. Gõ tên xem thử, nhắn shop đặt."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tan-gia", "ban-lam-viec", "tet"],
+    "trangThai": "nhan-dat",
+    "gia": 260000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["den-vang", "trang-nga", "nau-go"],
+    "kichThuoc": "Sáu lót ly và một hộp, số đo ghi trên hình duyệt",
+    "nhua": "PLA mờ",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên mặt hộp",
+      "goiY": "Nhà An",
+      "rongMm": 70,
+      "caoMm": 30,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "lot-ly-luc-giac-1",
+        "ta": "Hộp đựng lót ly màu đen ốp tấm lục giác trắng, bên trong là chồng lót ly nhiều màu viền",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "lot-ly-luc-giac-2",
+        "ta": "Hộp lót ly nhìn từ trên, thấy họa tiết lục giác của chiếc trên cùng",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "lot-ly-luc-giac-3",
+        "ta": "Hộp lót ly nhìn từ góc, hai mặt ốp hoa văn trắng",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Hexagon Coaster Set Alternative Holder",
+      "tacGia": "MERoy",
+      "link": "https://www.printables.com/model/222382-hexagon-coaster-set-alternative-holder",
+      "giayPhep": "CC BY 4.0",
+      "goc": [
+        {
+          "ten": "Hexagon Coaster Set",
+          "tacGia": "joey aronson",
+          "link": "https://www.printables.com/model/63238-hexagon-coaster-set",
+          "giayPhep": "CC BY 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "chau-cay-tu-tuoi",
+    "ma": "P3-20",
+    "ten": "Chậu cây tự tưới khắc tên",
+    "cauTa": "Hai lớp: lớp ngoài chứa nước, lớp trong chứa đất. Khe ở miệng chậu để châm thêm.",
+    "moTa": [
+      "Cây hút nước từ ngăn dưới lên nên bạn đỡ phải tưới mỗi ngày. Khe khuyết ở miệng chậu là chỗ châm nước và nhìn mực nước.",
+      "Tên khắc trên lớp ngoài, tên người hay tên cây đều được. Hợp cây nhỏ để bàn, bậu cửa sổ, ban công có mái."
+    ],
+    "deLamGi": "Bàn làm việc, bậu cửa sổ, bếp. Quà tân gia, quà cho người mê cây.",
+    "cachLam": "Lớp ngoài in đặc bằng PETG để giữ nước, in xong đổ nước để qua đêm kiểm rịn rồi mới giao.",
+    "luuY": [
+      "Cây ưa khô như xương rồng thì không hợp",
+      "Châm nước vừa tới khe, đừng đổ đầy",
+      "Để trên mặt gỗ thì kê thêm đĩa lót"
+    ],
+    "seo": {
+      "tieuDe": "Chậu cây tự tưới khắc tên để bàn",
+      "moTa": "Chậu cây tự tưới hai lớp bằng nhựa PETG, có khe châm nước, khắc tên người hoặc tên cây. Gõ tên xem thử, quà tân gia cho người mê cây."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tan-gia", "ban-lam-viec", "8-3", "sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 240000,
+    "kieu": [
+      {
+        "id": "noi"
+      },
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["trang-nga", "nau-go", "den-vang"],
+    "kichThuoc": "Cỡ để bàn, số đo ghi trên hình duyệt",
+    "nhua": "PETG",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên thân chậu",
+      "goiY": "Cây của Mít",
+      "rongMm": 92,
+      "caoMm": 24,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "chau-cay-tu-tuoi-1",
+        "ta": "Chậu cây hai lớp màu xanh dương và trắng, trồng dây thường xuân, đặt trên bàn gỗ",
+        "loai": "tac-gia",
+        "viTri": "50% 55%"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Modern self-watering planter",
+      "tacGia": "tigert",
+      "link": "https://www.printables.com/model/701483-modern-self-watering-planter",
+      "giayPhep": "CC BY-SA 4.0"
+    },
     "demo": true
   },
   {
@@ -63,13 +1274,30 @@
     "dip": ["den", "tan-gia"],
     "trangThai": "sap-co",
     "gia": 540000,
-    "kieu": [{ "id": "xuyen-sang" }],
+    "kieu": [
+      {
+        "id": "xuyen-sang"
+      }
+    ],
     "mau": ["trang-nga"],
     "kichThuoc": "Cao 24 cm, rộng 18 cm",
     "nhua": "PLA trắng sữa",
     "soNgay": [4, 6],
-    "khac": { "nhan": "Tên trên chụp đèn", "goiY": "An Nhiên", "rongMm": 150, "caoMm": 55, "phong": ["lon"] },
-    "anh": [{ "tep": "den-chup-gan", "ta": "Đèn chụp gân đang sáng trên bàn tròn", "loai": "tam", "viTri": "55% 50%" }],
+    "khac": {
+      "nhan": "Tên trên chụp đèn",
+      "goiY": "An Nhiên",
+      "rongMm": 150,
+      "caoMm": 55,
+      "phong": ["lon"]
+    },
+    "anh": [
+      {
+        "tep": "den-chup-gan",
+        "ta": "Đèn chụp gân đang sáng trên bàn tròn",
+        "loai": "tam",
+        "viTri": "55% 50%"
+      }
+    ],
     "den": {
       "nguon": "Bóng LED đui E27",
       "congSuatToiDaW": 9,
@@ -95,266 +1323,6 @@
       }
     },
     "coDien": true,
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "den-dau-giuong",
-    "ma": "P3-03",
-    "ten": "Đèn đầu giường",
-    "cauTa": "Đèn nhỏ rộng 12 cm, ánh vàng dịu, tên nằm dưới chân chụp.",
-    "moTa": [
-      "Thân đèn chia ô như tổ ong, mỗi ô dày mỏng khác nhau nên có chỗ sáng, chỗ dịu. Cỡ nhỏ, để vừa tủ đầu giường hay một góc kệ sách.",
-      "Mẫu này cũng đang in thử cùng đèn chụp gân, chưa nhận đặt. Bạn nhắn shop để được báo khi có."
-    ],
-    "deLamGi": "Tủ đầu giường, kệ sách, góc bàn cần chút ánh vàng.",
-    "cachLam": "Thành đèn dày mỏng xen kẽ, in liền một khối từ chân lên miệng.",
-    "luuY": ["Chỉ dùng bóng LED, dưới 5 W", "Để cách rèm và chăn ít nhất một gang tay", "Giá và ngày làm là dự kiến"],
-    "seo": {
-      "tieuDe": "Đèn đầu giường nhỏ có khắc tên",
-      "moTa": "Đèn đầu giường rộng 12 cm, ánh vàng dịu, có tên bạn dưới chân chụp. Mẫu đang in thử, chưa nhận đặt, để lại lời nhắn để shop báo khi có."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["den", "valentine", "ban-lam-viec"],
-    "trangThai": "sap-co",
-    "gia": 420000,
-    "kieu": [{ "id": "xuyen-sang" }],
-    "mau": ["trang-nga"],
-    "kichThuoc": "Cao 20 cm, rộng 12 cm",
-    "nhua": "PLA trắng sữa",
-    "soNgay": [3, 5],
-    "khac": { "nhan": "Tên dưới chân chụp", "goiY": "Bảo Châu", "rongMm": 95, "caoMm": 24, "phong": ["lon"] },
-    "anh": [{ "tep": "den-dau-giuong", "ta": "Đèn nhỏ thân tổ ong tỏa ánh vàng trong phòng tối", "loai": "tam" }],
-    "den": { "nguon": "Bóng LED đui E14", "congSuatToiDaW": 5 },
-    "coDien": true,
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "khoi-ten-de-ban",
-    "ma": "P3-04",
-    "ten": "Khối tên để bàn",
-    "cauTa": "Khối vuông bo cạnh, tên chạm sâu 4 mm. Cầm nặng tay, chạm vào là đọc được.",
-    "moTa": [
-      "Một khối vuông cạnh 6 cm, mỗi mặt một chữ cái hoặc một tên ngắn. Để một mình trên bàn, hoặc ghép vài khối cạnh nhau thành tên cả nhà.",
-      "Khắc chìm thì nét gọn và sắc. Khắc nổi thì sờ thấy từng nét, các cạnh đều bo tròn."
-    ],
-    "deLamGi": "Quà sinh nhật, quà cho đôi, chặn giấy trên bàn làm việc.",
-    "cachLam": "In một khối liền, đáy dày để đứng vững. Chữ chạm sâu 4 mm ở mặt trước.",
-    "luuY": ["Tên trên 6 chữ cái nên chọn bảng tên để nét to hơn", "Để trong nhà, tránh xe hơi đóng kín giữa trưa"],
-    "seo": {
-      "tieuDe": "Khối tên để bàn khắc chữ theo yêu cầu",
-      "moTa": "Khối tên để bàn cạnh 6 cm, khắc chìm hoặc nổi tên và chữ cái đầu. Ghép nhiều khối thành tên cả nhà. Gõ thử chữ của bạn, đặt từ một khối."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["sinh-nhat", "valentine", "ban-lam-viec", "tan-gia"],
-    "trangThai": "nhan-dat",
-    "gia": 190000,
-    "kieu": [{ "id": "chim" }, { "id": "noi" }],
-    "mau": ["nau-go", "den-vang", "trang-nga", "do-vang"],
-    "kichThuoc": "Cạnh 6 cm, vừa lòng bàn tay",
-    "nhua": "PLA mờ",
-    "soNgay": [2, 3],
-    "khac": { "nhan": "Chữ trên khối", "goiY": "Linh", "rongMm": 50, "caoMm": 36, "phong": ["lon", "nho"] },
-    "anh": [{ "tep": "khoi-ten-de-ban", "ta": "Khối vuông khắc chìm chữ cái trên nền tối", "loai": "tam" }],
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "chen-nen-khac-ten",
-    "ma": "P3-05",
-    "ten": "Chén nến khắc tên",
-    "cauTa": "Đặt nến điện tử vào trong, tên hiện quanh thành chén. Không dùng với nến thật.",
-    "moTa": [
-      "Chén tròn rộng 9 cm, thành mỏng vừa đủ để ánh nến điện tử xuyên qua. Chỗ khắc tên dày hơn nên chữ sẫm lại giữa vùng sáng.",
-      "Món này không kèm nến. Bạn dùng loại nến điện tử chạy pin hình tròn, đường kính chừng 4 cm."
-    ],
-    "deLamGi": "Bàn ăn, kệ trang trí, bàn tiệc nhỏ.",
-    "cachLam": "Thành chén in mỏng, chữ in dày hơn ở mặt trong nên mặt ngoài vẫn phẳng.",
-    "luuY": [
-      "Tuyệt đối không đốt nến thật bên trong, nhựa sẽ mềm và cháy",
-      "Không kèm nến điện tử",
-      "Không đựng đồ ăn"
-    ],
-    "seo": {
-      "tieuDe": "Chén nến khắc tên, dùng nến điện tử",
-      "moTa": "Chén nến khắc tên rộng 9 cm, đặt nến điện tử vào là tên hiện quanh thành chén. Gõ tên xem thử lúc có ánh sáng, đặt từ một cái."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["tan-gia", "8-3", "tet", "valentine"],
-    "trangThai": "nhan-dat",
-    "gia": 180000,
-    "kieu": [{ "id": "xuyen-sang" }],
-    "mau": ["trang-nga"],
-    "kichThuoc": "Rộng 9 cm, cao 8 cm, vừa nến điện tử 4 cm",
-    "nhua": "PLA trắng sữa",
-    "soNgay": [2, 3],
-    "khac": {
-      "nhan": "Tên quanh thành chén",
-      "goiY": "Lan & Huy",
-      "rongMm": 110,
-      "caoMm": 30,
-      "phong": ["lon", "nho"]
-    },
-    "anh": [
-      {
-        "tep": "chen-nen-khac-ten",
-        "ta": "Hình xem thử tên Lan sẫm màu giữa vùng sáng vàng của nến điện tử",
-        "loai": "xem-thu"
-      }
-    ],
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "binh-hoa-khac-loi-nhan",
-    "ma": "P3-06",
-    "ten": "Bình hoa khắc lời nhắn",
-    "cauTa": "Bình gân xoắn cao 22 cm, lời nhắn khắc nổi quanh chân bình.",
-    "moTa": [
-      "Gân bình xoắn từ đáy lên miệng nên đi quanh sẽ thấy sáng tối đổi theo. Lời nhắn nằm quanh chân bình, phải cúi xuống mới đọc, như một câu chỉ dành cho người nhận.",
-      "Cắm hoa khô thì dùng ngay. Muốn cắm hoa tươi thì đặt một ống thủy tinh nhỏ vào trong, vì thành in 3D có thể rịn nước."
-    ],
-    "deLamGi": "Quà 8/3, 20/10, tân gia. Cắm hoa khô hoặc để không.",
-    "cachLam": "Thân bình in xoắn liền một nét từ đáy lên, chữ in nổi 1 mm quanh chân.",
-    "luuY": ["Cắm hoa tươi cần thêm ống lót thủy tinh, món không kèm sẵn", "Lời nhắn nên dưới 18 ký tự để nét còn to"],
-    "seo": {
-      "tieuDe": "Bình hoa khắc lời nhắn, khắc tên người nhận",
-      "moTa": "Bình hoa gân xoắn cao 22 cm, khắc nổi tên hoặc lời nhắn quanh chân bình. Hợp quà 8/3, 20/10, tân gia. Gõ lời nhắn xem thử rồi nhắn shop."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["8-3", "tan-gia", "sinh-nhat"],
-    "trangThai": "nhan-dat",
-    "gia": 240000,
-    "kieu": [{ "id": "noi" }],
-    "mau": ["trang-nga", "nau-go", "den-vang"],
-    "kichThuoc": "Cao 22 cm, miệng rộng 6 cm",
-    "nhua": "PLA mờ",
-    "soNgay": [3, 4],
-    "khac": {
-      "nhan": "Lời nhắn quanh chân bình",
-      "goiY": "Mẹ ơi",
-      "rongMm": 130,
-      "caoMm": 18,
-      "phong": ["lon", "nho"]
-    },
-    "anh": [
-      {
-        "tep": "binh-hoa-khac-loi-nhan",
-        "ta": "Bình hoa gân xoắn đổi màu từ tím sang đồng",
-        "loai": "tam",
-        "viTri": "40% 40%"
-      }
-    ],
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "hop-khac-ten",
-    "ma": "P3-07",
-    "ten": "Hộp khắc tên trên nắp",
-    "cauTa": "Hộp nhỏ nắp vòm có bản lề, tên khắc chìm ngay giữa nắp.",
-    "moTa": [
-      "Hộp dài 12 cm, đủ cho nhẫn, bông tai, vài đồng xu hay một tờ giấy gấp nhỏ. Bản lề in liền với thân nên không có con ốc nào để rơi mất.",
-      "Tên nằm giữa nắp, nét chìm nên sờ vào thấy lõm. Màu nâu gỗ hợp với phòng khách, màu đỏ son hợp dịp Tết."
-    ],
-    "deLamGi": "Đựng trang sức, kỷ vật, đồ nhỏ trên bàn. Quà tân gia, quà cho mẹ.",
-    "cachLam": "Nắp và thân in cùng một lần, bản lề lồng sẵn vào nhau.",
-    "luuY": ["Bản lề nhựa, mở nhẹ tay, đừng bẻ quá 120 độ", "Không kín nước", "Để trong nhà"],
-    "seo": {
-      "tieuDe": "Hộp khắc tên trên nắp, đựng đồ nhỏ",
-      "moTa": "Hộp nhỏ dài 12 cm khắc chìm tên trên nắp, đựng trang sức và kỷ vật. Bản lề in liền, bốn màu. Gõ tên xem thử, có hình duyệt trước khi in."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["tan-gia", "8-3", "tet", "sinh-nhat", "valentine", "ban-lam-viec"],
-    "trangThai": "nhan-dat",
-    "gia": 240000,
-    "kieu": [{ "id": "chim" }],
-    "mau": ["nau-go", "do-vang", "den-vang", "trang-nga"],
-    "kichThuoc": "Dài 12 cm, rộng 8 cm, cao 7 cm",
-    "nhua": "PLA pha bột gỗ hoặc PLA mờ",
-    "soNgay": [3, 5],
-    "khac": { "nhan": "Tên trên nắp hộp", "goiY": "Ngọc Hà", "rongMm": 96, "caoMm": 34, "phong": ["lon", "nho"] },
-    "anh": [
-      { "tep": "hop-khac-ten", "ta": "Hộp nhỏ nắp vòm màu nâu gỗ đặt trên thùng gỗ", "loai": "tam", "viTri": "62% 50%" }
-    ],
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "moc-khoa-ten",
-    "ma": "P3-08",
-    "ten": "Móc khóa khắc tên",
-    "cauTa": "Thẻ dài 7 cm, chữ nổi, có lỗ xỏ khoen. Nhỏ, rẻ, làm nhanh nhất.",
-    "moTa": [
-      "Thẻ dày 4 mm bo tròn các cạnh, tên nổi lên sờ thấy được. Bỏ trong túi quần hay treo cặp sách đều không vướng.",
-      "Muốn một chữ cái thật to thì gõ đúng một chữ. Đặt cho cả lớp hay cả phòng thì gửi shop danh sách tên trong khung chat."
-    ],
-    "deLamGi": "Chìa khóa, cặp sách, thẻ hành lý. Quà nhỏ cho cả lớp, cả phòng.",
-    "cachLam": "In bằng PETG vì móc khóa hay để trong xe và cọ vào nhau.",
-    "luuY": [
-      "Chữ nhỏ nhất cao 7 mm, tên dài quá khung xem thử sẽ báo",
-      "Mặt nhựa trầy dần theo thời gian như mọi chiếc móc khóa"
-    ],
-    "seo": {
-      "tieuDe": "Móc khóa khắc tên, móc khóa chữ cái",
-      "moTa": "Móc khóa khắc tên nổi dài 7 cm hoặc móc khóa chữ cái, bằng nhựa PETG. Gõ tên xem thử, đặt từ một cái, đặt cả lớp thì gửi danh sách tên."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["sinh-nhat", "valentine", "tet", "8-3"],
-    "trangThai": "nhan-dat",
-    "gia": 55000,
-    "kieu": [{ "id": "noi" }],
-    "mau": ["trang-nga", "den-vang", "do-vang", "nau-go"],
-    "kichThuoc": "Dài 7 cm, cao 2 cm, dày 4 mm",
-    "nhua": "PETG",
-    "soNgay": [1, 2],
-    "khac": { "nhan": "Tên trên móc khóa", "goiY": "An", "rongMm": 54, "caoMm": 13, "phong": ["nho"] },
-    "anh": [
-      { "tep": "moc-khoa-khac-ten", "ta": "Hình xem thử tên An khắc nổi trên nền nhựa trắng ngà", "loai": "xem-thu" }
-    ],
-    "quyenThietKe": "tu-ve",
-    "demo": true
-  },
-  {
-    "slug": "chu-phuc-khac-ten",
-    "ma": "P3-09",
-    "ten": "Chữ Phúc khắc tên gia đình",
-    "cauTa": "Chữ Phúc nổi trên nền đỏ son, họ hoặc tên gia đình nằm bên dưới.",
-    "moTa": [
-      "Tấm vuông cạnh 18 cm, chữ Phúc nổi màu vàng đồng. Dòng dưới là họ hoặc tên nhà bạn, nên treo cửa nhà nào là đúng nhà đó.",
-      "Món này không ghi năm, Tết xong cất đi, năm sau treo lại. Tân gia tặng cũng hợp vì chữ Phúc treo quanh năm được."
-    ],
-    "deLamGi": "Treo cửa, treo phòng khách dịp Tết. Quà tân gia.",
-    "cachLam": "Nền và chữ in liền một tấm, đổi màu nhựa giữa chừng nên không sơn, không tróc.",
-    "luuY": ["Treo trong nhà hoặc dưới mái hiên, tránh nắng rọi thẳng", "Lỗ treo nằm ở mặt sau, vừa đinh hoặc móc dán"],
-    "seo": {
-      "tieuDe": "Chữ Phúc khắc tên gia đình trang trí Tết",
-      "moTa": "Chữ Phúc trang trí Tết cạnh 18 cm, khắc thêm họ hoặc tên gia đình bên dưới. Không ghi năm nên năm sau treo lại được. Gõ tên xem thử, nhắn shop."
-    },
-    "capNhat": "2026-12-29",
-    "dip": ["tet", "tan-gia"],
-    "trangThai": "nhan-dat",
-    "gia": 180000,
-    "kieu": [{ "id": "noi" }],
-    "mau": ["do-vang", "den-vang"],
-    "kichThuoc": "Vuông cạnh 18 cm, dày 8 mm",
-    "nhua": "PLA mờ",
-    "soNgay": [2, 4],
-    "khac": {
-      "nhan": "Dòng dưới chữ Phúc",
-      "goiY": "Nhà họ Trần",
-      "rongMm": 150,
-      "caoMm": 26,
-      "phong": ["lon", "nho"]
-    },
-    "anh": [
-      {
-        "tep": "chu-phuc-khac-ten",
-        "ta": "Hình xem thử chữ Phúc khắc nổi màu vàng đồng trên nền đỏ son",
-        "loai": "xem-thu"
-      }
-    ],
     "quyenThietKe": "tu-ve",
     "demo": true
   }

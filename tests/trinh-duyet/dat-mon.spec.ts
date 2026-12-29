@@ -87,9 +87,9 @@ test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang tra
 
 test("lọc món theo dịp", async ({ page }) => {
   await page.goto("/mon", { waitUntil: "networkidle" });
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(9);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(21);
   await page.getByRole("button", { name: "Tết Đinh Mùi" }).click();
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(5);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(8);
 });
 
 test.describe("tắt JavaScript", () => {
@@ -97,8 +97,8 @@ test.describe("tắt JavaScript", () => {
   test("vẫn đọc được giá, thông số và link sang trang khác", async ({ page }) => {
     await page.goto("/mon/bang-ten-de-ban");
     await expect(page.locator("main")).toContainText("180.000đ");
-    await expect(page.locator("main")).toContainText("Dài 16 cm");
+    await expect(page.locator("main")).toContainText("Chiều dài chỉnh theo tên");
     await page.goto("/mon");
-    await expect(page.locator(".luoi-mon a")).toHaveCount(9);
+    await expect(page.locator(".luoi-mon a")).toHaveCount(21);
   });
 });

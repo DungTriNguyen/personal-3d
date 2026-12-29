@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hienGia, hienSoNgay } from "@/domain/gia";
 import { monLenGoogle } from "@/domain/len-google";
+import { monCungDip } from "@/domain/mon";
 import { getKho } from "@/data";
 import { gonMon, KhungMon, LuoiMon } from "@/features/mon";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { duongDanLd, monLd, pageMetadata } from "@/shared/lib/seo";
 import { Anh } from "@/shared/ui/anh";
+import { BoAnh } from "@/shared/ui/bo-anh";
 import { DuongDan } from "@/shared/ui/duong-dan";
+import { GhiCong } from "@/shared/ui/ghi-cong";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
 
 export const dynamicParams = false;
@@ -33,9 +36,7 @@ export default async function TrangMon({ params }: PageProps<"/mon/[slug]">) {
   const mon = await kho.mon((await params).slug);
   if (!mon) notFound();
   const [ds, khoan] = await Promise.all([kho.dsMon(), kho.dieuKhoan()]);
-  const cungDip = ds
-    .filter((m) => m.slug !== mon.slug && m.trangThai === "nhan-dat" && m.dip.some((d) => mon.dip.includes(d)))
-    .slice(0, 4);
+  const cungDip = monCungDip(mon, ds, 4);
   const t = chu.mon;
   const sapCo = mon.trangThai === "sap-co";
   const buoc = [
@@ -72,19 +73,7 @@ export default async function TrangMon({ params }: PageProps<"/mon/[slug]">) {
             <p className="mt-3 max-w-[52ch] text-[1.1rem]">{mon.cauTa}</p>
           </>
         }
-        anhThat={
-          chupThat && (
-            <div className="relative tran-le">
-              <Anh
-                anh={anhDau!}
-                sizes="(min-width: 1024px) 56vw, 100vw"
-                uuTien
-                className="aspect-[4/3.2] w-full object-cover lg:aspect-[16/10]"
-              />
-              <NhanAnh loai={anhDau!.loai} />
-            </div>
-          )
-        }
+        anhThat={chupThat && <BoAnh ds={mon.anh} />}
         anhCho={!chupThat && <Anh anh={anhDau!} sizes="(min-width: 1024px) 56vw, 100vw" uuTien />}
         than={
           <>
@@ -92,14 +81,20 @@ export default async function TrangMon({ params }: PageProps<"/mon/[slug]">) {
               {mon.moTa.map((d) => (
                 <p key={d}>{d}</p>
               ))}
-              {mon.demo && <p className="text-[.95rem] text-phu">{t.monMau}</p>}
+              {mon.demo && (
+                <p className="text-[.95rem] text-phu">
+                  {mon.thietKe && `${t.monMauAnh} `}
+                  {t.monMau}
+                </p>
+              )}
             </div>
-            {anhKhac.map((a) => (
-              <div key={a.tep} className="relative mt-6">
-                <Anh anh={a} sizes="(min-width: 1024px) 38vw, 100vw" className="w-full" />
-                <NhanAnh loai={a.loai} />
-              </div>
-            ))}
+            {!chupThat &&
+              anhKhac.map((a) => (
+                <div key={a.tep} className="relative mt-6">
+                  <Anh anh={a} sizes="(min-width: 1024px) 38vw, 100vw" className="w-full" />
+                  <NhanAnh loai={a.loai} />
+                </div>
+              ))}
             <dl className="so-lieu mt-6">
               {soLieu.map(([k, v]) => (
                 <div key={k}>
@@ -108,6 +103,7 @@ export default async function TrangMon({ params }: PageProps<"/mon/[slug]">) {
                 </div>
               ))}
             </dl>
+            {mon.thietKe && <GhiCong mau={mon.thietKe} className="mt-5 text-[.95rem] text-phu" />}
             <details className="gap-mo" open>
               <summary>{t.luuY}</summary>
               <ul className="grid gap-1.5">

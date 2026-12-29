@@ -12,10 +12,9 @@
       "moTa": "Gợi ý quà tân gia theo ngân sách: dưới 100 nghìn, dưới 200 nghìn, dưới 300 nghìn và quà góp chung. Kèm chữ nên khắc và những món nên hỏi trước khi tặng."
     },
     "anhBia": {
-      "tep": "binh-hoa-khac-loi-nhan",
-      "ta": "Bình hoa gân xoắn đổi màu từ tím sang đồng",
-      "loai": "tam",
-      "viTri": "40% 40%"
+      "tep": "hop-khac-ten-2",
+      "ta": "Nắp hộp nhìn từ trên xuống, lưới tam giác lồng lục giác",
+      "loai": "tac-gia"
     },
     "muc": [
       {
@@ -36,25 +35,27 @@
       {
         "de": "Từ 100 đến 200 nghìn: một món để bàn hoặc treo cửa",
         "doan": [
-          "Tầm này đủ cho một món nhìn thấy mỗi ngày. Chữ Phúc có họ gia đình thì treo cửa. Bảng tên thì để kệ tivi hoặc bàn làm việc trong nhà. Chén nến thì để bàn ăn, dùng với nến điện tử."
+          "Tầm này đủ cho một món nhìn thấy mỗi ngày. Chữ Phúc có họ gia đình thì treo cửa. Hoa sen và chén nến để bàn ăn, dùng với nến điện tử. Bảng tên thì để kệ tivi hoặc bàn làm việc trong nhà."
         ],
-        "mon": ["chu-phuc-khac-ten", "bang-ten-de-ban", "chen-nen-khac-ten"],
+        "mon": ["chu-phuc-khac-ten", "hoa-sen-de-nen", "chen-nen-khac-ten", "bang-ten-de-ban"],
         "gia": [100000, 200000]
       },
       {
         "de": "Từ 200 đến 300 nghìn: món gia chủ giữ lâu",
         "doan": [
-          "Hộp khắc tên đựng chìa khóa, đồng hồ, trang sức. Bình hoa thì khắc lời nhắn quanh chân bình, cắm hoa khô là dùng được ngay."
+          "Bộ lót ly sáu chiếc có hộp thì khách tới nhà là dùng tới. Chậu cây tự tưới hợp người bận, vài hôm mới phải châm nước. Bình hoa trái tim thì khắc lời nhắn, cắm hoa khô là dùng được ngay."
         ],
-        "mon": ["hop-khac-ten", "binh-hoa-khac-loi-nhan"],
+        "mon": ["lot-ly-luc-giac", "chau-cay-tu-tuoi", "binh-hoa-khac-loi-nhan"],
         "gia": [200000, 300000]
       },
       {
-        "de": "Góp chung cả nhóm",
+        "de": "Trên 300 nghìn: góp chung cả nhóm",
         "doan": [
-          "Cả phòng hay cả nhóm bạn góp lại thì nên chọn hai ba món cùng màu nhựa thay vì một món thật to: hộp để kệ, bình hoa để bàn, chữ Phúc để cửa. Khắc cùng một dòng chữ thì thành một bộ.",
+          "Cả phòng hay cả nhóm bạn góp lại thì chọn một chiếc hộp lớn. Hộp nắp Kumiko chia ngăn sẵn cho đồ nhỏ, hộp nữ trang viền chạm thì có khung lớn trên nắp để khắc họ gia đình.",
           "Muốn món chưa có sẵn, ví dụ bảng số nhà hay kệ chìa khóa đúng cỡ, thì nhắn shop làm riêng."
         ],
+        "mon": ["hop-khac-ten", "hop-nu-trang-co-dien"],
+        "gia": [300000, 600000],
         "dan": {
           "ten": "Kể món bạn cần làm riêng",
           "duong": "/lam-rieng"
@@ -83,7 +84,7 @@
       {
         "de": "Đặt trước bao lâu",
         "doan": [
-          "Các món ở trên làm từ 1 đến 5 ngày, cộng {giaoHangNgay} giao hàng. Nhắn trước ngày ăn tân gia một tuần là thong thả, kể cả khi bạn cần sửa hình duyệt."
+          "Các món ở trên làm từ 1 đến 6 ngày, cộng {giaoHangNgay} giao hàng. Nhắn trước ngày ăn tân gia hai tuần là thong thả, kể cả khi bạn cần sửa hình duyệt."
         ],
         "dan": {
           "ten": "Các bước đặt và số ngày làm từng món",
@@ -105,9 +106,9 @@
       "moTa": "Lời chúc tân gia ngắn cho bạn bè, người thân, đồng nghiệp. Chọn một câu là thấy nó trên hộp, bình hoa hoặc chữ Phúc, kèm mẫu lời chúc dài để viết thiệp."
     },
     "anhBia": {
-      "tep": "chu-phuc-khac-ten",
-      "ta": "Hình xem thử chữ Phúc khắc nổi màu vàng đồng trên nền đỏ son",
-      "loai": "xem-thu"
+      "tep": "chu-phuc-khac-ten-1",
+      "ta": "Đĩa tròn đỏ có chữ Phúc vàng đồng, treo bằng khoen",
+      "loai": "tac-gia"
     },
     "khac": {
       "mon": ["chu-phuc-khac-ten", "bang-ten-de-ban", "binh-hoa-khac-loi-nhan", "hop-khac-ten"],

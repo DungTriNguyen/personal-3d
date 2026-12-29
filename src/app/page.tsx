@@ -16,20 +16,20 @@ const DEN_DAU_TRANG = "den-chup-gan";
 const MON_DAU_TRANG = "bang-ten-de-ban";
 /** Món lên trang chủ, ảnh rộng ở ô đầu và ô cuối. */
 const TRANH = [
-  "hop-khac-ten",
+  "hoa-sen-de-nen",
   "binh-hoa-khac-loi-nhan",
-  "khoi-ten-de-ban",
   "moc-khoa-ten",
-  "chen-nen-khac-ten",
-  "bang-ten-de-ban",
+  "hoa-tulip",
   "chu-phuc-khac-ten",
+  "chan-nen-trai-tim",
+  "hop-khac-ten",
 ];
 
 export async function generateMetadata() {
   return pageMetadata({
     duong: "/",
     tieuDe: `${thuongHieu.ten}, ${thuongHieu.nganhHang}`,
-    moTa: "Bảng tên, hộp, bình hoa, móc khóa và đèn in 3D khắc tên theo yêu cầu. Gõ tên là thấy ngay trên món, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
+    moTa: "Hộp trang sức, chân nến, bình hoa, bảng tên, móc khóa in 3D khắc tên. Gõ tên là thấy ngay trên món, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
     anhChiaSe: "trang-chu",
     lenGoogle: trangChungLenGoogle(await getKho().dsMon()),
     nguyenTieuDe: true,
