@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { NutNhan } from "./nut-nhan";
 
-/** Thanh đáy trên điện thoại, hiện sau khi khách cuộn qua màn đầu. Trang món có thanh riêng kèm giá. */
+/** Thanh đáy trên điện thoại, hiện sau khi khách cuộn qua màn đầu. Trang đã có nút chính của mình thì ẩn. */
 export function ThanhDay() {
   const duong = usePathname();
   const moc = useRef<HTMLDivElement>(null);
   const [qua, datQua] = useState(false);
-  const an = /^\/(mon|xem)\/./.test(duong);
+  const an = /^\/((mon|xem|goi-y)\/.|(danh-sach|lam-rieng)$)/.test(duong);
 
   useEffect(() => {
     if (an || !moc.current) return;

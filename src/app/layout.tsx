@@ -39,7 +39,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: mauTrinhDuyet, colorScheme: "dark", viewportFit: "cover" };
 
 export default async function KhungWeb({ children }: { children: ReactNode }) {
-  const [mon, dip] = await Promise.all([getKho().dsMon(), getKho().dsDip()]);
+  const kho = getKho();
+  const [mon, dip, bai, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsBai(), kho.dsChinhSach()]);
   return (
     <html lang="vi" className={`${phongDe.variable} ${phongThan.variable}`}>
       <body>
@@ -50,7 +51,7 @@ export default async function KhungWeb({ children }: { children: ReactNode }) {
         <main id="noi-dung" tabIndex={-1}>
           {children}
         </main>
-        <ChanTrang mon={mon} dip={dip} />
+        <ChanTrang mon={mon} dip={dip} bai={bai} chinhSach={chinhSach} />
         <ThanhDay />
         <HopNhanTin />
       </body>

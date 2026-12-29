@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { TIN_CHUNG, TIN_LOI, TIN_NHIEU } from "@/domain/tin-nhan";
+import { getKho } from "@/data";
+import { NutNhan } from "@/features/nhan-tin";
+import { chuTrang } from "@/shared/config/chu-trang";
+import { DS_KENH, lienHe } from "@/shared/config/lien-he";
+import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
+import { BieuTuong } from "@/shared/ui/bieu-tuong";
+import { KhungDoc, MucDoc } from "@/shared/ui/khung-doc";
+
+export const generateMetadata = () => seoTrang("lien-he", getKho());
+
+export default function TrangLienHe() {
+  const t = chuTrang.lienHe;
+  const dong =
+    "flex min-h-14 w-full items-center border-t border-ke py-3 text-left font-d text-[1.45rem] leading-tight";
+  return (
+    <KhungDoc buoc={buocTrang("lien-he")} tieuDe={t.tieuDe} moDau={t.moDau}>
+      <MucDoc de={t.kenhDe} ta={t.kenhTa}>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {DS_KENH.map((k) => (
+            <li key={k}>
+              <NutNhan className="kenh w-full bg-o text-[1.05rem] font-semibold">
+                {k !== "zalo" && <BieuTuong ten={k} />}
+                {lienHe[k].ten}
+              </NutNhan>
+            </li>
+          ))}
+        </ul>
+      </MucDoc>
+      <MucDoc de={t.viecDe}>
+        <ul className="border-b border-ke">
+          <li>
+            <NutNhan loi={TIN_CHUNG} className={dong}>
+              {t.viec.hoi}
+            </NutNhan>
+          </li>
+          <li>
+            <Link href="/lam-rieng" className={dong}>
+              {t.viec.rieng}
+            </Link>
+          </li>
+          <li>
+            <NutNhan loi={TIN_NHIEU} className={dong}>
+              {t.viec.nhieu}
+            </NutNhan>
+          </li>
+          <li>
+            <NutNhan loi={TIN_LOI} className={dong}>
+              {t.viec.loi}
+            </NutNhan>
+          </li>
+        </ul>
+      </MucDoc>
+    </KhungDoc>
+  );
+}

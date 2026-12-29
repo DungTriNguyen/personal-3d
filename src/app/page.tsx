@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { TIN_LAM_RIENG } from "@/domain/tin-nhan";
 import { trangChungLenGoogle } from "@/domain/len-google";
 import { getKho } from "@/data";
-import { NutNhan } from "@/features/nhan-tin";
 import { TheMon } from "@/features/mon";
 import { BaKieu, CanhDen, ChoDip } from "@/features/trang-chu";
 import { chu } from "@/shared/config/chu-giao-dien";
+import { chuTrang } from "@/shared/config/chu-trang";
 import { thuongHieu } from "@/shared/config/brand";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { pageMetadata, shopLd, webLd } from "@/shared/lib/seo";
 import { Anh } from "@/shared/ui/anh";
+import { BangNhua } from "@/shared/ui/bang-nhua";
 import { HoiDap } from "@/shared/ui/hoi-dap";
 
 const DEN_DAU_TRANG = "den-chup-gan";
@@ -131,9 +131,9 @@ export default async function TrangChu() {
         <div>
           <h2>{t.lamRieng}</h2>
           <p className="mt-4 mb-7 max-w-[44ch] text-[1.1rem] text-phu">{t.lamRiengTa}</p>
-          <NutNhan loi={TIN_LAM_RIENG} className="nut nut-son w-full sm:w-auto">
+          <Link href="/lam-rieng" className="nut nut-son w-full sm:w-auto">
             {t.lamRiengNut}
-          </NutNhan>
+          </Link>
         </div>
       </section>
 
@@ -142,34 +142,20 @@ export default async function TrangChu() {
           <h2 className="text-[clamp(2.1rem,3.8vw,3.4rem)]">{t.nhua}</h2>
           <p className="mt-4 max-w-[38ch] text-phu">{t.nhuaTa}</p>
         </div>
-        <table className="bang-nhua w-full border-collapse">
-          <thead>
-            <tr>
-              {t.nhuaCot.map((c) => (
-                <th key={c} scope="col">
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {t.nhuaBang.map(([loai, ...o]) => (
-              <tr key={loai}>
-                <th scope="row">{loai}</th>
-                {o.map((x, i) => (
-                  <td key={t.nhuaCot[i + 1]} data-cot={t.nhuaCot[i + 1]}>
-                    {x}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <BangNhua />
       </section>
 
       <section className="grid gap-8 bien pb-[clamp(64px,10vw,140px)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]">
-        <h2 className="text-[clamp(2.1rem,3.8vw,3.4rem)]">{t.hoiDap}</h2>
-        <HoiDap ds={hoi} />
+        <div>
+          <h2 className="text-[clamp(2.1rem,3.8vw,3.4rem)]">{t.hoiDap}</h2>
+          <Link
+            href="/hoi-dap"
+            className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          >
+            {chuTrang.hoiDap.xemThem}
+          </Link>
+        </div>
+        <HoiDap ds={hoi.filter((h) => h.trangChu)} />
       </section>
     </>
   );

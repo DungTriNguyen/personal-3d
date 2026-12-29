@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { dinhDangTien, tamTinh } from "@/domain/gia";
-import { thamSo } from "@/domain/lien-ket";
+import { linkXem, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
 import { useVuaMon } from "@/features/thu-chu";
 import { chu as loi } from "@/shared/config/chu-giao-dien";
-import { linkXem, useLuaChon } from "./dung-chon";
+import { useLuaChon } from "./dung-chon";
 import { HinhMon } from "./hinh-mon";
 import type { MonGon } from "./mon-gon";
 
@@ -48,7 +48,9 @@ export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
             type="button"
             className="nut nut-son sm:col-span-2"
             onClick={() =>
-              moNhanTin(sapCo ? soanTinHoi(mon) : soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon, chon)))
+              moNhanTin(
+                sapCo ? soanTinHoi(mon) : soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon.slug, chon)),
+              )
             }
           >
             {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}

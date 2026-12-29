@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { chuanHoa, DAI_TOI_DA } from "@/domain/chu-khac";
+import { DAI_TOI_DA } from "@/domain/chu-khac";
 import type { LuaChon } from "@/domain/gia";
-import { docThamSo, thamSo } from "@/domain/lien-ket";
+import { docThamSo } from "@/domain/lien-ket";
 import { datTen, useTen } from "@/features/thu-chu";
 import { useThamSo } from "@/shared/lib/dung-trinh-duyet";
 import type { MonGon } from "./mon-gon";
@@ -26,8 +26,4 @@ export function useLuaChon(mon: MonGon) {
       datSua((cu) => ({ ...cu, ...moi }));
     },
   };
-}
-
-export function linkXem(mon: Pick<MonGon, "slug">, chon: LuaChon): string {
-  return `/xem/${mon.slug}?${thamSo({ ...chon, chu: chuanHoa(chon.chu) })}`;
 }

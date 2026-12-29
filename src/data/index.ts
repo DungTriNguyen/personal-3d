@@ -1,23 +1,32 @@
 import { z } from "zod";
 import {
-  dieuKhoanSchema,
+  baiSchema,
+  chinhSachSchema,
+  dienSo,
+  type Bai,
+  type BaiDayDu,
+  type ChinhSach,
+  type ChinhSachDayDu,
+  type MucDayDu,
+} from "@/domain/bai-viet";
+import { dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
+import {
   dipSchema,
-  hoiDapSchema,
   mauNhuaSchema,
   monSchema,
   thongSoAnhSchema,
   type AnhDayDu,
   type AnhMon,
-  type DieuKhoan,
   type Dip,
   type DipDayDu,
-  type HoiDap,
   type Mon,
   type MonDayDu,
 } from "@/domain/mon";
 import { xepDip } from "@/domain/lich";
+import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
+import goiY from "@/content/goi-y.json";
 import hoiDap from "@/content/hoi-dap.json";
 import mauNhua from "@/content/mau-nhua.json";
 import mon from "@/content/mon.json";
@@ -37,9 +46,20 @@ export interface Kho {
   anh(a: AnhMon): AnhDayDu;
   hoiDap(): Promise<HoiDap[]>;
   dieuKhoan(): Promise<DieuKhoan>;
+  dsChinhSach(): Promise<ChinhSachDayDu[]>;
+  dsBai(): Promise<BaiDayDu[]>;
 }
 
-export type DuLieuTho = { mon: unknown; dip: unknown; mau: unknown; anh: unknown; hoiDap: unknown; dieuKhoan: unknown };
+export type DuLieuTho = Record<"mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "goiY", unknown>;
+
+/** Điền các con số của dieu-khoan.json vào mọi câu chữ trong một khối dữ liệu. */
+function dienHet<T>(x: T, khoan: DieuKhoan): T {
+  if (typeof x === "string") return dienSo(x, khoan) as T;
+  if (Array.isArray(x)) return x.map((y: unknown) => dienHet(y, khoan)) as T;
+  if (x && typeof x === "object")
+    return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, dienHet(y as unknown, khoan)])) as T;
+  return x;
+}
 
 function kiemTrung(ten: string, ds: string[]): void {
   const trung = ds.filter((x, i) => ds.indexOf(x) !== i);
@@ -57,8 +77,11 @@ export function taoKho(tho: DuLieuTho): Kho {
       .map((m) => [m.id, m]),
   );
   const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
-  const hoi = z.array(hoiDapSchema).parse(tho.hoiDap);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
+  const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan);
+  const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan);
+  const dsBai: Bai[] = dienHet(z.array(baiSchema).parse(tho.goiY), khoan);
+  const coSeo = [...dsMon, ...dsDip, ...dsChinhSach, ...dsBai];
 
   kiemTrung(
     "Mã món",
@@ -73,12 +96,20 @@ export function taoKho(tho: DuLieuTho): Kho {
     dsDip.flatMap((d) => [d.slug, ...d.slugCu]),
   );
   kiemTrung(
+    "Địa chỉ chính sách",
+    dsChinhSach.flatMap((x) => [x.slug, ...x.slugCu]),
+  );
+  kiemTrung(
+    "Địa chỉ bài gợi ý",
+    dsBai.flatMap((x) => [x.slug, ...x.slugCu]),
+  );
+  kiemTrung(
     "Tiêu đề SEO",
-    [...dsMon, ...dsDip].map((x) => x.seo.tieuDe),
+    coSeo.map((x) => x.seo.tieuDe),
   );
   kiemTrung(
     "Mô tả SEO",
-    [...dsMon, ...dsDip].map((x) => x.seo.moTa),
+    coSeo.map((x) => x.seo.moTa),
   );
 
   const anh = (a: AnhMon): AnhDayDu => {
@@ -109,6 +140,31 @@ export function taoKho(tho: DuLieuTho): Kho {
       },
     };
   });
+  const timMon = (noi: string, slug: string): MonDayDu => {
+    const m = monDayDu.find((x) => x.slug === slug);
+    if (!m) throw new Error(`${noi}: không có món ${slug}`);
+    return m;
+  };
+  const mucDayDu = (noi: string, muc: ChinhSach["muc"]): MucDayDu[] =>
+    muc.map((x) => ({
+      ...x,
+      mon: x.mon.map((s) => {
+        const m = timMon(noi, s);
+        if (x.gia && (m.gia < x.gia[0] || m.gia > x.gia[1]))
+          throw new Error(`${noi}: món ${s} giá ${m.gia} không thuộc mục “${x.de}”`);
+        return m;
+      }),
+    }));
+  const chinhSachDayDu = dsChinhSach.map((x) => ({ ...x, muc: mucDayDu(x.slug, x.muc) }));
+  const baiDayDu = dsBai.map((x): BaiDayDu => {
+    if (!dsDip.some((d) => d.slug === x.dip)) throw new Error(`${x.slug}: không có dịp ${x.dip}`);
+    return {
+      ...x,
+      muc: mucDayDu(x.slug, x.muc),
+      anhBia: anh(x.anhBia),
+      khac: x.khac && { ...x.khac, mon: x.khac.mon.map((s) => timMon(x.slug, s)) },
+    };
+  });
   for (const d of dsDip)
     for (const m of d.monDau)
       if (!dsMon.some((x) => x.slug === m && x.dip.includes(d.slug)))
@@ -136,10 +192,12 @@ export function taoKho(tho: DuLieuTho): Kho {
     anh,
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
+    dsChinhSach: async () => chinhSachDayDu,
+    dsBai: async () => baiDayDu,
   };
 }
 
-const kho = taoKho({ mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan });
+const kho = taoKho({ mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY });
 
 export function getKho(): Kho {
   return kho;

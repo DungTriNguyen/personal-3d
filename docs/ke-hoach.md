@@ -1,6 +1,6 @@
 # KHẮC: KẾ HOẠCH WEBSITE ĐÈN VÀ ĐỒ KHẮC TÊN (v0.3)
 
-> Cập nhật: 29/12/2026. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026, đang làm giai đoạn 1.**
+> Cập nhật: 29/12/2026. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026. Code giai đoạn 1 đã xong, đang làm giai đoạn 2.**
 >
 > **Chủ shop đã chốt:** bộ nhận diện **Khắc**. Web in 3D thứ hai, nhận diện mới hoàn toàn. Trưng bày, khách nhắn tin để chốt, có cá nhân hóa. Đổi món và bộ hàng dễ dàng, ví dụ đồ Tết. Sửa được nhược điểm của web khác. Repo `github.com/DungTriNguyen/personal-3d`, máy `D:\personal-3d`, tài liệu trên Google Drive. **Techstack Next.js và OpenNext trên Cloudflare, làm tương tự Time Machine. Web phải tối ưu SEO** (10:28 ngày 29/12/2026). **Tối ưu trên mọi thiết bị, làm cho điện thoại trước, dùng bản Next.js mới nhất** (11:21).
 >
@@ -175,9 +175,9 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /lam-rieng               Món chưa có mẫu, in 3D theo yêu cầu
 /goi-y/[slug]            Bài giúp chọn quà và lời khắc: tan-gia-nen-tang-gi, loi-chuc-tan-gia 💡
 /cach-dat                Các bước, thời gian, hạn đặt từng dịp
-/hoi-dap                 Hỏi đáp, bảng nhựa
-/ve-chung-toi            Ai làm, làm thế nào ❓
-/chinh-sach/[slug]       Mua hàng, giao hàng, đổi trả, dữ liệu
+/hoi-dap                 Hỏi đáp theo nhóm, bảng nhựa
+/ve-chung-toi            Ai làm, làm thế nào. Chưa làm, đợi chủ shop kể ❓
+/chinh-sach/[slug]       dat-hang, giao-hang, doi-tra, du-lieu
 /lien-he
 /quan-tri                Giai đoạn 4
 ```
@@ -295,14 +295,15 @@ personal-3d/
 │  │  ├─ trang-chu/    cảnh đèn, bố cục trang chủ              (riêng của Khắc)
 │  │  ├─ thu-chu/      chữ trên chụp đèn, phiến ba kiểu khắc   (riêng của Khắc)
 │  │  ├─ khung-trang/  mon/  chu-de/  nhan-tin/                (phần chung)
-│  │  └─ danh-sach/  goi-y/                                    (giai đoạn 2)
+│  │  └─ danh-sach/  lam-rieng/  goi-y/                        (phần chung)
 │  ├─ shared/
 │  │  ├─ ui/           ảnh, logo, biểu tượng, đường dẫn trang, hỏi đáp
-│  │  ├─ lib/          seo.ts, json-ld.tsx
-│  │  └─ config/       brand.ts, câu chữ giao diện, link liên hệ
+│  │  ├─ lib/          seo.ts, seo-trang.ts, json-ld.tsx
+│  │  └─ config/       brand.ts, câu chữ giao diện, danh sách trang thông tin, link liên hệ
 │  ├─ domain/          kiểu, luật: giới hạn chữ, tính giá, hạn đặt, mã đối chiếu, tin nhắn
 │  ├─ data/            nơi duy nhất đọc content
-│  └─ content/         chu-de.json, mon.json, mau-nhua.json, hoi-dap.json, dieu-khoan.json
+│  └─ content/         chu-de.json, mon.json, mau-nhua.json, hoi-dap.json, dieu-khoan.json,
+│                      chinh-sach.json, goi-y.json
 ├─ tests/              don-vi/ (luật, dữ liệu), trinh-duyet/ (thao tác, sáu cỡ màn hình, tiếp cận)
 └─ README.md  AGENTS.md
 ```
@@ -557,6 +558,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Giai đoạn 2, phần trang (29/12/2026):** thêm cách đặt, hỏi đáp, liên hệ, làm riêng, danh sách đã lưu, bốn trang chính sách và hai bài gợi ý. Danh sách chỉ nằm trên máy khách, nhiều nhất 12 món. Các mức cọc, báo lỗi, sửa hình, giao hàng và hủy đơn là **bản nháp**, trang ghi rõ như vậy và chưa cho lên Google tới khi chủ shop xác nhận (`demo` trong `dieu-khoan.json`). JavaScript cả trang khoảng 174 KB nén. Còn chờ chủ shop: xác nhận chính sách, ảnh món thật, link liên hệ, nội dung trang về chúng tôi.
 - **Giai đoạn 1, phần code (29/12/2026):** xong khung web, trang chủ, trang tất cả món, 9 trang món, 6 trang dịp, link xem thử, sitemap, robots, bộ kiểm SEO và kiểm trình duyệt. Đo trên máy, trang chủ bản điện thoại: JavaScript 165 KB nén, tổng tải lần đầu khoảng 440 KB, không xê dịch bố cục. Trang chỉ đọc dữ liệu ở tầng `app/`. Thêm `monDau` để chọn món đứng đầu từng dịp. Còn chờ chủ shop: bảng thử in thật, ảnh món thật, link liên hệ.
 - **v0.3 (29/12/2026):** chủ shop chốt Next.js và OpenNext như Time Machine, và yêu cầu tối ưu SEO, tối ưu mọi thiết bị, làm cho điện thoại trước. Kế hoạch được duyệt. Đổi techstack, kiến trúc tầng, ghi kết quả chạy thử và bảy điều phải giữ. Viết lại mục SEO theo lượng tìm kiếm thật: bảng tên lên món đầu tiên, thêm bài gợi ý, thêm bước mở sớm cho Google. Thêm ADR-001, ADR-002.
 - **v0.2 (29/12/2026):** chủ shop chọn bộ nhận diện Khắc. Viết lại theo đèn và đồ khắc tên: hồ sơ kinh doanh, thương hiệu, trang chủ, công cụ gõ tên, hàng mở web, lộ trình. Thêm bảng thử chữ xuyên sáng, cách làm dày nét chữ, quy định hợp quy cho đèn LED, giá đèn đang bán. Bỏ GSAP và trang tìm quà khỏi bản đầu. Hai hướng cũ Ra Hình và Tập viết không dùng nữa.

@@ -14,6 +14,9 @@ export function ngayGon(iso: string): string {
   return `${Number(ngay)}/${Number(thang)}`;
 }
 
+/** 2027-03-08 thành 8/3/2027 */
+export const ngayDu = (iso: string): string => `${ngayGon(iso)}/${iso.slice(0, 4)}`;
+
 export type LichDip = { ngayLe?: string; moTu?: string; hanDat?: string };
 export type TrangThaiDip = "quanh-nam" | "chua-mo" | "dang-nhan" | "het-han" | "da-qua";
 

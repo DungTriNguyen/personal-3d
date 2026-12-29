@@ -5,6 +5,7 @@
 import { existsSync } from "node:fs";
 import { get } from "node:http";
 import { getKho } from "@/data";
+import { DS_TRANG } from "@/shared/config/trang-thong-tin";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const GOC = (process.argv[2] ?? "http://localhost:8787").replace(/\/+$/, "");
@@ -52,6 +53,9 @@ while (hang.length) {
 for (const d of [
   ...(await getKho().dsMon()).map((m) => `/mon/${m.slug}`),
   ...(await getKho().dsDip()).map((x) => `/chu-de/${x.slug}`),
+  ...(await getKho().dsBai()).map((x) => `/goi-y/${x.slug}`),
+  ...(await getKho().dsChinhSach()).map((x) => `/chinh-sach/${x.slug}`),
+  ...DS_TRANG.map((x) => `/${x}`),
 ])
   if (!thay.has(d)) bao(d, "không trang nào dẫn tới, khách và Google không tìm ra");
 
@@ -120,6 +124,8 @@ if (THAT !== robots.includes("Sitemap:"))
 
 const xem = await fetch(`${GOC}/xem/bang-ten-de-ban?ten=An`);
 if (!xem.headers.get("x-robots-tag")?.includes("noindex")) bao("/xem", "thiếu X-Robots-Tag: noindex");
+if (!meta(await (await fetch(`${GOC}/danh-sach`)).text(), "robots")[0]?.includes("noindex"))
+  bao("/danh-sach", "danh sách riêng của từng khách mà cho lên Google");
 const khongCo = await fetch(`${GOC}/trang-khong-co`);
 if (khongCo.status !== 404) bao("/trang-khong-co", `trả về ${khongCo.status}, phải là 404`);
 

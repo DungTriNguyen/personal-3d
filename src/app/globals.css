@@ -421,6 +421,21 @@
     padding: 0 24px 20px 0;
     color: var(--phu);
   }
+  .y-doc {
+    display: grid;
+    gap: 10px;
+  }
+  .y-doc li {
+    padding-left: 22px;
+    text-indent: -22px;
+  }
+  .y-doc li::before {
+    display: inline-block;
+    width: 22px;
+    color: var(--nhan);
+    content: "–";
+    text-indent: 0;
+  }
   .bang-nhua th,
   .bang-nhua td {
     padding: 5px 0;
@@ -462,6 +477,7 @@
     .bang-nhua tbody th {
       display: table-cell;
       padding: 16px 18px 16px 0;
+      vertical-align: baseline;
       border-bottom: 1px solid var(--ke);
     }
     .bang-nhua td::before {
