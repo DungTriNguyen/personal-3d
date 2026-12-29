@@ -443,6 +443,7 @@ Câu "bật lên, tên bạn hiện ra" là lời hứa lớn nhất của web, 
 
 - **Ba tấm chữ sẫm:** nhựa trắng sữa, 130 × 130 mm, thành dày 0,8; 1,0 và 1,2 mm. Mỗi tấm có ba dòng "Nguyễn Quỳnh", chữ hoa cao 15 mm, dày thêm 0,8; 1,2 và 1,6 mm ở **mặt trong**. Mặt ngoài phẳng trơn.
 - **Một tấm chữ sáng:** thành dày 1,6 mm, chữ khoét từ mặt trong còn 0,8 mm.
+- **Tệp in đã có** (29/12/2026): bốn tệp STL ở thư mục Drive của dự án, cách in và cách xem ở `docs/in-thu.md`. Tấm chữ sáng làm thêm hai dòng còn 0,6 và 1,0 mm để so.
 - **Vì sao chọn các số này:** thành 0,8 đến 1,2 mm cho ánh sáng đều, khoảng 2 mm thì gần như đặc, hoa văn chênh dưới 1 mm dễ bị ánh sáng nuốt mất ([hướng dẫn của Meshy](https://www.meshy.ai/tutorials/how-to-make-and-print-a-lamp-3d-model), [X3D Studios](https://x3dstudios.com/blog/3d-printed-lamps-guide)).
 - **Sau đó in một chụp đèn thật** với số tốt nhất, thử thêm các tên khó: Phượng, Trưởng An, Khắc.
 - **Đạt khi:** đứng xa 2 m đọc được tên lúc bật, đứng gần không thấy chữ lúc tắt, dấu không dính nhau, không lộ bóng đèn bên trong.
