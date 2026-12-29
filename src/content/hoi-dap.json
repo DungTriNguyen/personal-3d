@@ -1,0 +1,27 @@
+[
+  { "hoi": "Đặt một món có làm không?", "dap": "Có. Shop in từng món một nên không có số lượng tối thiểu." },
+  {
+    "hoi": "Từ lúc nhắn tới lúc nhận mất bao lâu?",
+    "dap": "Mỗi món ghi sẵn số ngày làm. Cộng thêm 1 đến 3 ngày giao hàng tùy nơi bạn ở."
+  },
+  {
+    "hoi": "Tên có dấu tiếng Việt in được không?",
+    "dap": "Được. Trước khi in, shop gửi hình duyệt để bạn soát lại từng dấu. Bạn đồng ý rồi máy mới chạy."
+  },
+  {
+    "hoi": "Tên dài quá thì sao?",
+    "dap": "Khung gõ tên đo bề rộng thật của chữ trên từng món. Tên dài thì web tự đổi sang kiểu chữ gọn hơn, dài quá nữa thì báo ngay để bạn rút ngắn hoặc chọn món lớn hơn."
+  },
+  {
+    "hoi": "Nhìn gần có thấy vân lớp không?",
+    "dap": "Có. Máy đắp từng lớp mỏng chừng 0,2 mm nên nhìn gần sẽ thấy vân mảnh chạy ngang."
+  },
+  {
+    "hoi": "Để ngoài nắng hay trong xe hơi được không?",
+    "dap": "Món bằng nhựa PLA nên để trong nhà. PLA bắt đầu mềm ở khoảng 60°C, xe đóng kín giữa trưa có thể nóng gần tới đó. Món cần để ngoài trời thì nhắn shop đổi sang PETG."
+  },
+  {
+    "hoi": "Shop có in nhân vật hoạt hình hay logo không?",
+    "dap": "Shop không in nhân vật hay logo của người khác khi chưa được phép. Bạn gửi hình tự vẽ hoặc logo của chính bạn thì làm được."
+  }
+]
