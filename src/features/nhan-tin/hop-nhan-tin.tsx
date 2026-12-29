@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { chu } from "@/shared/config/chu-giao-dien";
-import { lienHe, type Kenh } from "@/shared/config/lien-he";
+import { DS_KENH, lienHe, type Kenh } from "@/shared/config/lien-he";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { chep } from "./chep";
 import { khoNhan } from "./kho";
 
-const KENH = Object.keys(lienHe) as Kenh[];
-const COLINK = KENH.some((k) => lienHe[k].link);
+const COLINK = DS_KENH.some((k) => lienHe[k].link);
 
 function linkKenh(k: Kenh, loi: string): string {
   const { link, nhanSan } = lienHe[k];
@@ -80,7 +79,7 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
       </button>
       {/* Biểu tượng của Zalo chính là chữ Zalo, nên kênh này chỉ ghi tên. */}
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {KENH.map((k) => (
+        {DS_KENH.map((k) => (
           <li key={k}>
             {lienHe[k].link ? (
               <a

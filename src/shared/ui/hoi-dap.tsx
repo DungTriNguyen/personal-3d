@@ -1,6 +1,6 @@
-import type { HoiDap as Muc } from "@/domain/mon";
+import type { HoiDap as Muc } from "@/domain/dieu-khoan";
 
-export function HoiDap({ ds }: { ds: Muc[] }) {
+export function HoiDap({ ds }: { ds: Pick<Muc, "hoi" | "dap">[] }) {
   return (
     <div className="border-t border-ke">
       {ds.map((m) => (

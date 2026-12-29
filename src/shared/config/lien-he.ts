@@ -10,3 +10,5 @@ export const lienHe: Record<Kenh, { ten: string; link: string | null; nhanSan: b
   instagram: { ten: "Instagram", link: null, nhanSan: false },
   telegram: { ten: "Telegram", link: null, nhanSan: true },
 };
+
+export const DS_KENH = Object.keys(lienHe) as Kenh[];

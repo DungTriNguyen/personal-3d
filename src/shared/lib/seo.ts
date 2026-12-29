@@ -24,9 +24,11 @@ type TrangSeo = {
   lenGoogle: boolean;
   /** Trang chủ: tiêu đề đã có tên thương hiệu, không ghép thêm. */
   nguyenTieuDe?: boolean;
+  /** Bài viết: ngày đăng và ngày sửa. */
+  bai?: { dang: string; capNhat: string };
 };
 
-export function pageMetadata({ duong, tieuDe, moTa, anhChiaSe, lenGoogle, nguyenTieuDe }: TrangSeo): Metadata {
+export function pageMetadata({ duong, tieuDe, moTa, anhChiaSe, lenGoogle, nguyenTieuDe, bai }: TrangSeo): Metadata {
   const url = diaChi(duong);
   const day = nguyenTieuDe ? tieuDe : `${tieuDe} | ${thuongHieu.ten}`;
   const anh = diaChi(`/og/${anhChiaSe}.jpg`);
@@ -36,7 +38,7 @@ export function pageMetadata({ duong, tieuDe, moTa, anhChiaSe, lenGoogle, nguyen
     alternates: { canonical: url },
     robots: choLenGoogle && lenGoogle ? { "max-image-preview": "large" } : { index: false, follow: true },
     openGraph: {
-      type: "website",
+      ...(bai ? { type: "article", publishedTime: bai.dang, modifiedTime: bai.capNhat } : { type: "website" as const }),
       url,
       title: day,
       description: moTa,
@@ -109,6 +111,22 @@ export function monLd(m: MonDayDu) {
       availability: `https://schema.org/${m.trangThai === "nhan-dat" ? "InStock" : "OutOfStock"}`,
       seller: { "@id": MA_SHOP, "@type": "Organization", name: thuongHieu.ten },
     },
+  };
+}
+
+export function baiLd(b: { slug: string; tieuDe: string; seo: { moTa: string }; dang: string; capNhat: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: b.tieuDe,
+    description: b.seo.moTa,
+    image: diaChi(`/og/goi-y-${b.slug}.jpg`),
+    datePublished: b.dang,
+    dateModified: b.capNhat,
+    inLanguage: "vi-VN",
+    mainEntityOfPage: diaChi(`/goi-y/${b.slug}`),
+    author: { "@id": MA_SHOP, "@type": "Organization", name: thuongHieu.ten, url: diaChi("/") },
+    publisher: { "@id": MA_SHOP },
   };
 }
 

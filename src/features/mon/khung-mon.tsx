@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
 import { dinhDangTien, kepSoLuong, tamTinh } from "@/domain/gia";
+import { linkXem } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
+import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
 import { useVuaMon } from "@/features/thu-chu";
 import { chu as loi } from "@/shared/config/chu-giao-dien";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
-import { BieuTuong } from "@/shared/ui/bieu-tuong";
-import { linkXem, useLuaChon } from "./dung-chon";
+import { ChonSo } from "@/shared/ui/chon-so";
+import { useLuaChon } from "./dung-chon";
 import { HinhMon } from "./hinh-mon";
 import type { MonGon } from "./mon-gon";
 
@@ -49,7 +51,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
     e?.preventDefault();
     if (sapCo) return moNhanTin(soanTinHoi(mon));
     if (kq.loi) return o.current?.focus();
-    moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon, chon)));
+    moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon.slug, chon)));
   };
 
   const baoLoi =
@@ -130,33 +132,10 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
 
           {!sapCo && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <span id="sl-de" className="text-[.95rem] font-semibold">
+              <span aria-hidden="true" className="text-[.95rem] font-semibold">
                 {loi.mon.soLuong}
               </span>
-              <div
-                role="group"
-                aria-labelledby="sl-de"
-                className="inline-flex items-center border-[1.5px] border-ke-dam"
-              >
-                <button
-                  type="button"
-                  className="nut-tron"
-                  aria-label={loi.mon.bot}
-                  disabled={chon.soLuong <= 1}
-                  onClick={() => dat({ soLuong: kepSoLuong(chon.soLuong - 1) })}
-                >
-                  <BieuTuong ten="minus" className="size-5" />
-                </button>
-                <output className="min-w-8 text-center tabular-nums">{chon.soLuong}</output>
-                <button
-                  type="button"
-                  className="nut-tron"
-                  aria-label={loi.mon.them}
-                  onClick={() => dat({ soLuong: kepSoLuong(chon.soLuong + 1) })}
-                >
-                  <BieuTuong ten="plus" className="size-5" />
-                </button>
-              </div>
+              <ChonSo nhan={loi.mon.soLuong} so={chon.soLuong} dat={(n) => dat({ soLuong: kepSoLuong(n) })} />
               <p className="sm:ml-auto">
                 {loi.mon.tamTinh} <b className="font-semibold tabular-nums">{tong}</b>
               </p>
@@ -174,6 +153,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
               {loi.mon.maDoiTa}
             </p>
           )}
+          {!sapCo && <NutLuu muc={{ slug: mon.slug, chon }} khoa={Boolean(kq.loi)} />}
         </form>
         <div className="khung-mon-than">{than}</div>
       </div>
