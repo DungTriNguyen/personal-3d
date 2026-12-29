@@ -16,3 +16,45 @@
 - **SEO là yêu cầu chính.** Trang mới phải có tiêu đề, mô tả, địa chỉ chuẩn, ảnh chia sẻ, có trong sitemap hoặc có `noindex`. Địa chỉ đã lên mạng thì không đổi, buộc phải đổi thì chuyển hướng. Xem mục 5.6.
 - Đổi thư viện, kiến trúc hay nguồn dữ liệu thì ghi lý do vào `docs/adr/` trước khi code.
 - Kế hoạch chỉ có một bản. Đổi gì sửa thẳng vào `docs/ke-hoach.md` và ghi nhật ký cuối file.
+
+## Code nằm ở đâu
+
+```
+src/app → src/features → src/shared → src/domain
+src/app → src/data → src/content/*.json
+```
+
+- `domain/`: luật và kiểu dữ liệu, không biết gì về React. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
+- `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
+- `features/<tên>/`: chỉ dùng qua `index.ts`. `thu-chu` và `trang-chu` là phần riêng của thương hiệu, còn lại dùng chung được.
+- `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
+- Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
+- Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
+
+## Trước khi commit
+
+```bash
+npm run typecheck && npm run lint && npm test
+npm run preview                     # để chạy, mở cửa sổ khác cho hai lệnh dưới
+npm run kiem-seo && npm run e2e
+```
+
+Đụng tới giao diện thì tự xem ở 390 px và 1440 px. Commit theo Conventional Commits.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

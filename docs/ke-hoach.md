@@ -277,7 +277,7 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 
 ```
 app/ → features/ → shared/ → domain/
-app/ , features/ → data/ → content/ (JSON)      sau này: data/ → D1
+app/ → data/ → content/ (JSON)                  sau này: data/ → D1
 shared/config/brand.ts đọc brand/brand.json
 ```
 
@@ -286,23 +286,24 @@ personal-3d/
 ├─ brand/              brand.json, mau.css, logo/, chu/
 ├─ docs/               ke-hoach.md, adr/
 ├─ next.config.ts  open-next.config.ts  wrangler.jsonc  eslint.config.mjs
-├─ scripts/            thu nhỏ ảnh, tạo ảnh chia sẻ 1200 × 630
-├─ public/             ảnh đã thu nhỏ, phông chữ, biểu tượng
+├─ scripts/            thu nhỏ ảnh, tạo ảnh chia sẻ 1200 × 630, kiểm SEO
+├─ public/             ảnh đã thu nhỏ
 ├─ src/
 │  ├─ app/             địa chỉ trang, mỗi file vài dòng
 │  │                   kèm sitemap.ts, robots.ts, llms.txt/, not-found.tsx
 │  ├─ features/
 │  │  ├─ trang-chu/    cảnh đèn, bố cục trang chủ              (riêng của Khắc)
 │  │  ├─ thu-chu/      chữ trên chụp đèn, phiến ba kiểu khắc   (riêng của Khắc)
-│  │  └─ chu-de/  mon/  danh-sach/  nhan-tin/  goi-y/          (phần chung)
+│  │  ├─ khung-trang/  mon/  chu-de/  nhan-tin/                (phần chung)
+│  │  └─ danh-sach/  goi-y/                                    (giai đoạn 2)
 │  ├─ shared/
-│  │  ├─ ui/           nút, ô nhập, hộp thoại, thẻ, khung trang
+│  │  ├─ ui/           ảnh, logo, biểu tượng, đường dẫn trang, hỏi đáp
 │  │  ├─ lib/          seo.ts, json-ld.tsx
-│  │  └─ config/       brand.ts
+│  │  └─ config/       brand.ts, câu chữ giao diện, link liên hệ
 │  ├─ domain/          kiểu, luật: giới hạn chữ, tính giá, hạn đặt, mã đối chiếu, tin nhắn
 │  ├─ data/            nơi duy nhất đọc content
-│  └─ content/         chu-de.json, mon.json, goi-y.json, mau-nhua.json, hoi-dap.json, terms.json
-├─ tests/
+│  └─ content/         chu-de.json, mon.json, mau-nhua.json, hoi-dap.json, dieu-khoan.json
+├─ tests/              don-vi/ (luật, dữ liệu), trinh-duyet/ (thao tác, sáu cỡ màn hình, tiếp cận)
 └─ README.md  AGENTS.md
 ```
 
@@ -556,6 +557,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Giai đoạn 1, phần code (29/12/2026):** xong khung web, trang chủ, trang tất cả món, 9 trang món, 6 trang dịp, link xem thử, sitemap, robots, bộ kiểm SEO và kiểm trình duyệt. Đo trên máy, trang chủ bản điện thoại: JavaScript 165 KB nén, tổng tải lần đầu khoảng 440 KB, không xê dịch bố cục. Trang chỉ đọc dữ liệu ở tầng `app/`. Thêm `monDau` để chọn món đứng đầu từng dịp. Còn chờ chủ shop: bảng thử in thật, ảnh món thật, link liên hệ.
 - **v0.3 (29/12/2026):** chủ shop chốt Next.js và OpenNext như Time Machine, và yêu cầu tối ưu SEO, tối ưu mọi thiết bị, làm cho điện thoại trước. Kế hoạch được duyệt. Đổi techstack, kiến trúc tầng, ghi kết quả chạy thử và bảy điều phải giữ. Viết lại mục SEO theo lượng tìm kiếm thật: bảng tên lên món đầu tiên, thêm bài gợi ý, thêm bước mở sớm cho Google. Thêm ADR-001, ADR-002.
 - **v0.2 (29/12/2026):** chủ shop chọn bộ nhận diện Khắc. Viết lại theo đèn và đồ khắc tên: hồ sơ kinh doanh, thương hiệu, trang chủ, công cụ gõ tên, hàng mở web, lộ trình. Thêm bảng thử chữ xuyên sáng, cách làm dày nét chữ, quy định hợp quy cho đèn LED, giá đèn đang bán. Bỏ GSAP và trang tìm quà khỏi bản đầu. Hai hướng cũ Ra Hình và Tập viết không dùng nữa.
 - **v0.1 (29/12/2026):** bản đầu, viết từ nghiên cứu ngày 28/12 và kinh nghiệm bốn dự án trước. Tạm chọn tên Ra Hình, tra nhãn hiệu nhanh, vẽ bộ logo, chọn vinext.
