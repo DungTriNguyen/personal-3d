@@ -1,5 +1,66 @@
 [
   {
+    "slug": "the-qua-khac-ten",
+    "ma": "P3-24",
+    "ten": "Thẻ quà khắc tên",
+    "cauTa": "Tấm thẻ trắng có tên người nhận, buộc vào hộp quà rồi giữ lại làm kỷ niệm.",
+    "moTa": [
+      "Thẻ giấy bóc quà xong là bỏ. Thẻ này cứng, chữ khác màu nền nên đọc rõ, tháo ra còn treo được lên cây, lên túi hoặc lồng vào khung ảnh.",
+      "Tặng cả nhà thì đặt mỗi người một thẻ. Bạn gửi shop danh sách tên trong khung chat, shop làm cùng một đợt cho đều màu."
+    ],
+    "deLamGi": "Buộc vào hộp quà, giỏ quà Tết, túi quà cưới. Làm thẻ chỗ ngồi trên bàn tiệc.",
+    "cachLam": "In nền trước, tới lớp chữ thì đổi sang nhựa màu thứ hai. Lỗ xỏ dây có sẵn ở đầu thẻ.",
+    "luuY": [
+      "Kiểu chữ theo mẫu chữ trên web, khác kiểu chữ trong ảnh của tác giả",
+      "Tên dài quá khung thì web báo ngay khi gõ",
+      "Giá tính cho một thẻ, chưa gồm dây buộc"
+    ],
+    "seo": {
+      "tieuDe": "Thẻ quà khắc tên, thẻ treo hộp quà",
+      "moTa": "Thẻ quà khắc tên người nhận, buộc hộp quà, giỏ Tết hay làm thẻ chỗ ngồi. Gõ tên xem kiểu chữ, đặt từ một thẻ, đặt nhiều thì gửi danh sách."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tet", "sinh-nhat", "8-3", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 45000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["trang-nga", "den-vang", "do-vang", "nau-go"],
+    "kichThuoc": "Khoảng 100 x 45 mm, dày 3 mm",
+    "nhua": "PLA",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "goiY": "Mẹ Lan",
+      "rongMm": 76,
+      "caoMm": 22,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "the-qua-khac-ten-1",
+        "ta": "Bốn thẻ quà màu trắng có tên viết màu đen, xếp trên lát gỗ tròn còn vỏ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "the-qua-khac-ten-2",
+        "ta": "Ba thẻ trắng có lời nhắn viết tay, lồng trong khung ảnh nền xám",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Gift Tag, Ornament",
+      "tacGia": "abela4point5",
+      "link": "https://www.printables.com/model/1946148-gift-tag-ornament",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
     "slug": "hoa-sen-de-nen",
     "ma": "P3-10",
     "ten": "Hoa sen để nến",
@@ -53,6 +114,67 @@
       "ten": "Tulip LED tea light holder",
       "tacGia": "RUMcajz",
       "link": "https://www.printables.com/model/1265418-tulip-led-tea-light-holder",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-nam-cham-khac-ten",
+    "ma": "P3-27",
+    "ten": "Hộp nam châm khắc tên",
+    "cauTa": "Hộp đen có tên từng người trên nắp, nam châm giấu trong thành nên đóng nghe tiếng tách.",
+    "moTa": [
+      "Người vẽ mẫu làm hộp này để tặng dàn phù rể trong đám cưới của mình, mỗi người một hộp có tên. Để vừa đồng hồ, cà vạt, dây chuyền hoặc phong bì gấp đôi.",
+      "Nắp phẳng nên tên nằm gọn giữa hộp. Mua nhiều hộp thì gửi shop danh sách tên, shop làm cùng một đợt cho đều màu."
+    ],
+    "deLamGi": "Quà cho phù rể, phù dâu, đồng nghiệp chia tay. Đựng đồ nhỏ trên bàn làm việc.",
+    "cachLam": "In dừng giữa chừng để đặt tám viên nam châm vào trong thành hộp, rồi in tiếp cho kín. Chữ trên nắp là nhựa màu thứ hai.",
+    "luuY": [
+      "Kiểu chữ theo mẫu chữ trên web, khác kiểu chữ trong ảnh của tác giả",
+      "Có nam châm mạnh bên trong, để xa trẻ nhỏ và người đeo máy trợ tim",
+      "Giá tính cho một hộp, chưa gồm đồ bên trong"
+    ],
+    "seo": {
+      "tieuDe": "Hộp quà nam châm khắc tên trên nắp",
+      "moTa": "Hộp quà nam châm có tên từng người trên nắp, hợp tặng phù rể, phù dâu, đồng nghiệp. Gõ tên xem kiểu chữ, đặt nhiều thì gửi danh sách."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["sinh-nhat", "tan-gia", "tet"],
+    "trangThai": "nhan-dat",
+    "gia": 320000,
+    "kieu": [
+      {
+        "id": "chim"
+      }
+    ],
+    "mau": ["den-vang", "trang-nga", "nau-go", "do-vang"],
+    "kichThuoc": "Khoảng 170 x 90 x 50 mm",
+    "nhua": "PLA",
+    "soNgay": [3, 5],
+    "khac": {
+      "nhan": "Tên trên nắp hộp",
+      "goiY": "Quang Huy",
+      "rongMm": 110,
+      "caoMm": 22,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "hop-nam-cham-khac-ten-1",
+        "ta": "Năm hộp đen có tên màu trắng trên nắp, bày trên bàn gỗ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-nam-cham-khac-ten-2",
+        "ta": "Hộp đen đang mở, bên trong lót trắng và đựng một chiếc ví da nhỏ",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Magnetic Groomsmen Gift Boxes",
+      "tacGia": "IF ONLY 3D",
+      "link": "https://www.printables.com/model/286072-magnetic-groomsmen-gift-boxes",
       "giayPhep": "CC BY 4.0"
     },
     "demo": true
@@ -177,6 +299,72 @@
     "demo": true
   },
   {
+    "slug": "the-ten-thu-cung",
+    "ma": "P3-25",
+    "ten": "Thẻ tên thú cưng",
+    "cauTa": "Tên nổi ở mặt trước, bên trong giấu mảnh giấy ghi số điện thoại của bạn.",
+    "moTa": [
+      "Thẻ là một vỏ trượt. Mặt trước có tên bé, trượt vỏ ra là chỗ để mảnh giấy ghi số điện thoại, nên số của bạn không lộ ra ngoài.",
+      "Đổi số điện thoại thì viết lại mảnh giấy, không phải đặt thẻ mới."
+    ],
+    "deLamGi": "Đeo vòng cổ cho chó, mèo. Treo túi vận chuyển hoặc móc vào dây dắt.",
+    "cachLam": "In rời vỏ, nắp và tấm tên, rồi lắp lại. Tấm tên in hai màu nên chữ không bong như sơn.",
+    "luuY": [
+      "Kiểu chữ theo mẫu chữ trên web, khác kiểu chữ trong ảnh của tác giả",
+      "Vỏ không kín nước, bé hay bơi thì bọc mảnh giấy trong túi nhựa nhỏ",
+      "Bé hay gặm thì nên gắn cao sát cổ, xem lại thẻ mỗi tháng"
+    ],
+    "seo": {
+      "tieuDe": "Thẻ tên thú cưng khắc tên, có ngăn số điện thoại",
+      "moTa": "Thẻ tên chó mèo có tên nổi hai màu, bên trong giấu giấy ghi số điện thoại. Gõ tên bé xem kiểu chữ rồi nhắn shop đặt."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["sinh-nhat"],
+    "trangThai": "nhan-dat",
+    "gia": 75000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["trang-nga", "nau-go", "den-vang", "do-vang"],
+    "kichThuoc": "Khoảng 45 x 24 mm, dày 7 mm",
+    "nhua": "PETG",
+    "soNgay": [1, 3],
+    "khac": {
+      "nhan": "Tên của bé",
+      "goiY": "Mít",
+      "rongMm": 34,
+      "caoMm": 12,
+      "phong": ["nho"]
+    },
+    "anh": [
+      {
+        "tep": "the-ten-thu-cung-1",
+        "ta": "Thẻ tên màu nâu có chữ nổi trên nền trắng, móc vào vòng cổ chó bằng vải dệt",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "the-ten-thu-cung-2",
+        "ta": "Vỏ thẻ tên trượt sang bên, lộ mảnh giấy ghi thông tin ở trong",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "the-ten-thu-cung-3",
+        "ta": "Mặt sau thẻ tên màu nâu đang mở, bên trong có giấy ghi số điện thoại",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Dog tag customizable text with hidden storage",
+      "tacGia": "Zemič",
+      "link": "https://www.printables.com/model/447120-dog-tag-customizable-text-with-hidden-storage",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
     "slug": "moc-khoa-ten",
     "ma": "P3-08",
     "ten": "Móc khóa khắc tên",
@@ -295,6 +483,123 @@
     "demo": true
   },
   {
+    "slug": "the-qua-hoa",
+    "ma": "P3-26",
+    "ten": "Thẻ quà viền hoa",
+    "cauTa": "Viền lượn như ren, tên ở giữa có hoa nhỏ đính quanh.",
+    "moTa": [
+      "Thẻ có viền lượn sóng và vài bông hoa trắng đính quanh tên. Buộc cùng nơ ruy băng là hộp quà đã khác hẳn.",
+      "Hoa làm rời rồi mới gắn lên, nên mỗi thẻ shop xếp hoa theo độ dài của tên, không cái nào giống cái nào."
+    ],
+    "deLamGi": "Quà 8/3, sinh nhật, quà cho cô giáo. Buộc cùng bó hoa hoặc hộp bánh.",
+    "cachLam": "In riêng nền, chữ và hoa theo từng màu, sau đó gắn lại bằng keo.",
+    "luuY": [
+      "Kiểu chữ theo mẫu chữ trên web, khác kiểu chữ trong ảnh của tác giả",
+      "Hoa gắn bằng keo, tránh bẻ hoặc để dưới nắng gắt lâu",
+      "Giá tính cho một thẻ, chưa gồm dây và nơ"
+    ],
+    "seo": {
+      "tieuDe": "Thẻ quà viền hoa có tên người nhận",
+      "moTa": "Thẻ quà viền lượn, tên người nhận ở giữa, hoa nhỏ đính quanh. Hợp quà 8/3, sinh nhật, tặng cô. Gõ tên xem kiểu chữ rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["8-3", "sinh-nhat", "valentine"],
+    "trangThai": "nhan-dat",
+    "gia": 60000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["trang-nga", "nau-go", "do-vang", "den-vang"],
+    "kichThuoc": "Khoảng 110 x 50 mm, dày 4 mm",
+    "nhua": "PLA",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Tên trên thẻ",
+      "goiY": "Cô Hoa",
+      "rongMm": 72,
+      "caoMm": 20,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "the-qua-hoa-1",
+        "ta": "Thẻ quà màu xanh rêu viền lượn, tên màu trắng có ba bông hoa, buộc nơ ruy băng hồng",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Personalized Floral Gift Tag",
+      "tacGia": "Jacob Henson",
+      "link": "https://www.printables.com/model/1426008-personalized-floral-gift-tag",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "bang-ten-cua-nha",
+    "ma": "P3-28",
+    "ten": "Bảng tên cửa nhà",
+    "cauTa": "Tên gia đình viền đen trên nền lưới trắng, gắn lên cửa căn hộ.",
+    "moTa": [
+      "Nền bảng để lộ phần lưới bên trong khi in, nhìn gần như vải dệt. Viền và chữ màu đậm nên đứng ngoài hành lang vẫn đọc được.",
+      "Hợp cửa căn hộ, cửa phòng, văn phòng nhỏ. Muốn ghi số nhà thay cho tên thì gõ số vào ô chữ."
+    ],
+    "deLamGi": "Gắn cửa căn hộ, cửa phòng ngủ, phòng làm việc. Quà tân gia ghi họ gia chủ.",
+    "cachLam": "In lưới nền màu sáng, đổi nhựa sang màu đậm cho viền và chữ. Mặt sau phẳng để dán.",
+    "luuY": [
+      "Kiểu chữ theo mẫu chữ trên web, khác kiểu chữ trong ảnh của tác giả",
+      "Dán bằng băng keo hai mặt, không cần khoan",
+      "Dùng trong nhà hoặc hành lang có mái, tránh nắng chiếu thẳng cả ngày"
+    ],
+    "seo": {
+      "tieuDe": "Bảng tên cửa nhà, bảng số căn hộ khắc tên",
+      "moTa": "Bảng tên gắn cửa căn hộ, cửa phòng, ghi họ gia đình hoặc số nhà. Gõ chữ xem kiểu khắc, dán không cần khoan, hợp làm quà tân gia."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["tan-gia", "tet"],
+    "trangThai": "nhan-dat",
+    "gia": 190000,
+    "kieu": [
+      {
+        "id": "noi"
+      }
+    ],
+    "mau": ["trang-nga", "den-vang", "nau-go", "do-vang"],
+    "kichThuoc": "Khoảng 180 x 60 mm, dày 4 mm",
+    "nhua": "PETG",
+    "soNgay": [1, 3],
+    "khac": {
+      "nhan": "Tên hoặc số nhà",
+      "goiY": "Nhà họ Lê",
+      "rongMm": 150,
+      "caoMm": 34,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "bang-ten-cua-nha-1",
+        "ta": "Bảng tên cửa nền lưới trắng, viền và chữ đen, gắn trên cửa gỗ nâu đỏ",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "bang-ten-cua-nha-2",
+        "ta": "Bảng tên gắn trên cửa gỗ, phía trên mắt thần",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Front Door Nameplate",
+      "tacGia": "krizo96",
+      "link": "https://www.printables.com/model/221802-front-door-nameplate",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
     "slug": "den-long-tet",
     "ma": "P3-11",
     "ten": "Lồng đèn Tết khắc tên",
@@ -388,7 +693,7 @@
         "cong": 20000
       }
     ],
-    "mau": ["den-vang", "nau-go", "do-vang", "trang-nga"],
+    "mau": ["nau-go", "trang-nga", "do-vang", "den-vang"],
     "kichThuoc": "Chiều dài chỉnh theo tên, số đo ghi trên hình duyệt",
     "nhua": "PLA mờ",
     "soNgay": [2, 4],
@@ -1300,27 +1605,7 @@
     ],
     "den": {
       "nguon": "Bóng LED đui E27",
-      "congSuatToiDaW": 9,
-      "canh": {
-        "doc": {
-          "bat": "canh-den-doc-bat",
-          "tat": "canh-den-doc-tat",
-          "ta": "Đèn chụp gân đang sáng trên bàn, tên khắc hiện trên chụp",
-          "tamX": 598,
-          "tamY": 934,
-          "banKinh": 268,
-          "doCong": 0.29
-        },
-        "ngang": {
-          "bat": "canh-den-ngang-bat",
-          "tat": "canh-den-ngang-tat",
-          "ta": "Đèn chụp gân đang sáng trên bàn, tên khắc hiện trên chụp",
-          "tamX": 1788,
-          "tamY": 728,
-          "banKinh": 322,
-          "doCong": 0.29
-        }
-      }
+      "congSuatToiDaW": 9
     },
     "coDien": true,
     "quyenThietKe": "tu-ve",

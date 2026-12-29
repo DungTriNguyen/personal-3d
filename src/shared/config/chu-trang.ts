@@ -6,7 +6,7 @@ import type { Rong } from "./chu-giao-dien";
  */
 export const chuTrangVi = {
   trangChu: {
-    moTa: "Hộp trang sức, chân nến, bình hoa, bảng tên, móc khóa in 3D khắc tên. Gõ tên là thấy ngay trên món, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
+    moTa: "Hộp trang sức, chân nến, bình hoa, bảng tên, móc khóa in 3D khắc tên. Gõ tên là thấy ngay kiểu chữ, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
   },
   tatCaMon: {
     tieuDe: "Đồ in 3D khắc tên theo yêu cầu",

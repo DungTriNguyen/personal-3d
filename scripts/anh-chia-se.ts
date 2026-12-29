@@ -24,7 +24,7 @@ async function main() {
     doc<{ colors: { hex: string }[] }>("brand/brand.json"),
   ]);
   const viec: [string, Anh][] = [
-    ["trang-chu", { tep: "canh-den-ngang-bat" }],
+    ["trang-chu", { tep: "the-qua-khac-ten-1" }],
     ["cach-dat", { tep: "viec-in-lop" }],
     ["lam-rieng", { tep: "lam-rieng-tuong" }],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),
@@ -50,7 +50,7 @@ async function main() {
           width: W - dai,
           height: H,
           fit: "cover",
-          position: a.tep.startsWith("canh-den") ? "right" : "centre",
+          position: "centre",
         })
         .toBuffer();
       await sharp({ create: { width: W, height: H, channels: 3, background: nen } })

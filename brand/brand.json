@@ -8,53 +8,48 @@
   "symbol": "Đĩa đèn dầu và một ngọn lửa, tách ra từ hai cái dấu của chữ ắ. Ít nét nên khắc được xuống đáy từng món.",
   "colors": [
     {
-      "name": "Đêm",
-      "use": "Nền trang, nền ảnh",
-      "hex": "#17100d",
-      "text": "#efe3cf"
+      "name": "Men ngọc",
+      "use": "Nút bấm, link, dòng báo, bao bì",
+      "hex": "#17685a",
+      "text": "#ffffff"
     },
     {
-      "name": "Sơn son",
-      "use": "Nút bấm, bao bì, dịp lễ",
-      "hex": "#a4231a",
-      "text": "#fff4e4"
+      "name": "Sương",
+      "use": "Nền trang",
+      "hex": "#f7fbf9",
+      "text": "#15302a"
     },
     {
-      "name": "Giấy ngà",
-      "use": "Chữ trên nền tối",
-      "hex": "#efe3cf",
-      "text": "#221612"
+      "name": "Mực",
+      "use": "Chữ, nền giao diện tối",
+      "hex": "#15302a",
+      "text": "#ffffff"
     },
     {
       "name": "Lửa",
-      "use": "Chỉ dùng cho ngọn lửa",
-      "hex": "#ffc65c",
-      "text": "#221612"
+      "use": "Ngọn lửa trong logo, điểm nhấn trên nền đậm",
+      "hex": "#f4c569",
+      "text": "#15302a"
     }
   ],
-  "defaultTheme": "dem",
+  "defaultTheme": "sang",
   "themes": {
-    "dem": {
-      "label": "Đêm",
-      "scheme": "dark",
+    "sang": {
+      "label": "Sáng",
+      "scheme": "light",
       "tokens": {
-        "then": "#17100d",
-        "son": "#a4231a",
-        "son-dam": "#7c1d16",
-        "trung": "#efe3cf",
-        "lua": "#ffc65c",
-        "nen": "#17100d",
-        "o": "#211713",
-        "chu": "#efe3cf",
-        "phu": "#bda994",
-        "ke": "#3a2a23",
-        "ke-dam": "#6e5a4d",
-        "nhan": "#a4231a",
-        "tren-nhan": "#fff4e4",
-        "diem": "#ffc65c",
-        "vien-focus": "#ffc65c",
-        "hop": "#211713",
-        "man": "rgba(8,4,3,.72)",
+        "nen": "#f7fbf9",
+        "o": "#e3f0eb",
+        "chu": "#15302a",
+        "phu": "#48625b",
+        "ke": "#cbded7",
+        "ke-dam": "#6d8880",
+        "nhan": "#17685a",
+        "tren-nhan": "#ffffff",
+        "diem": "#985500",
+        "hop": "#ffffff",
+        "vien-focus": "#17685a",
+        "man": "rgba(10,34,28,.5)",
         "f-d": "\"Viaoda Libre\",Georgia,serif",
         "f-b": "Commissioner,\"Segoe UI\",sans-serif",
         "bo-nut": "2px",
@@ -63,38 +58,40 @@
         "le": "clamp(20px,5vw,80px)"
       }
     },
-    "son": {
-      "label": "Sơn son",
+    "toi": {
+      "label": "Tối",
       "scheme": "dark",
       "tokens": {
-        "nen": "#5e130d",
-        "o": "#6d1a13",
-        "chu": "#fbeedb",
-        "phu": "#e6bfa9",
-        "ke": "#7f2b22",
-        "ke-dam": "#b4685c",
-        "nhan": "#efe3cf",
-        "tren-nhan": "#43100b",
-        "diem": "#ffc65c",
-        "hop": "#4d0f0a",
-        "vien-focus": "#ffd98f"
+        "nen": "#12241f",
+        "o": "#1a312a",
+        "chu": "#e6f2ee",
+        "phu": "#a9c0b8",
+        "ke": "#2a463d",
+        "ke-dam": "#65877b",
+        "nhan": "#8fd3c1",
+        "tren-nhan": "#12241f",
+        "diem": "#f4c569",
+        "hop": "#1a312a",
+        "vien-focus": "#f4c569",
+        "man": "rgba(5,14,11,.66)"
       }
     },
-    "nga": {
-      "label": "Giấy ngà",
-      "scheme": "light",
+    "dam": {
+      "label": "Dải nền đậm",
+      "scheme": "dark",
       "tokens": {
-        "nen": "#efe3cf",
-        "o": "#f8f0e1",
-        "chu": "#221612",
-        "phu": "#6a5447",
-        "ke": "#d9c8ad",
-        "ke-dam": "#8a7562",
-        "nhan": "#a4231a",
-        "tren-nhan": "#fff4e4",
-        "diem": "#8f5410",
-        "hop": "#f8f0e1",
-        "vien-focus": "#7c1d16"
+        "nen": "#14493f",
+        "o": "#1c5a4e",
+        "chu": "#f1faf7",
+        "phu": "#b7d6cd",
+        "ke": "#2f6c5f",
+        "ke-dam": "#78a99c",
+        "nhan": "#f1faf7",
+        "tren-nhan": "#14493f",
+        "diem": "#f4c569",
+        "hop": "#1c5a4e",
+        "vien-focus": "#f4c569",
+        "man": "rgba(5,14,11,.66)"
       }
     }
   },
@@ -156,19 +153,19 @@
   },
   "logoBackgrounds": {
     "nen-toi": {
-      "text": "#efe3cf",
-      "accent": "#ffc65c",
-      "sample": "#17100d"
+      "text": "#e6f2ee",
+      "accent": "#f4c569",
+      "sample": "#12241f"
     },
     "nen-sang": {
-      "text": "#221612",
-      "accent": "#a4231a",
-      "sample": "#efe3cf"
+      "text": "#15302a",
+      "accent": "#17685a",
+      "sample": "#f7fbf9"
     },
-    "nen-son": {
-      "text": "#fff4e4",
-      "accent": "#ffc65c",
-      "sample": "#a4231a"
+    "nen-nhan": {
+      "text": "#ffffff",
+      "accent": "#f4c569",
+      "sample": "#17685a"
     }
   },
   "voice": {
@@ -190,10 +187,10 @@
       "giá sốc"
     ]
   },
-  "photography": "Nền tối, một nguồn sáng ấm. Với đèn, chụp hai tấm cùng một chỗ đặt máy: lúc tắt và lúc bật. Món không phải đèn thì đặt trên gỗ sẫm hoặc vải đỏ son, rọi một đèn từ bên trái.",
+  "photography": "Ánh sáng ban ngày, nền sáng hoặc mặt gỗ, một món một ảnh lớn, chữ khắc phải đọc được. Không chụp nền đen, trừ món để nến và đèn chụp thêm một tấm lúc sáng.",
   "packaging": [
-    "Hộp carton nâu đen, tem tròn đỏ son in biểu tượng.",
-    "Thẻ treo giấy ngà, một mặt logo, một mặt tên khách.",
+    "Hộp carton nâu, tem tròn màu men ngọc in biểu tượng.",
+    "Thẻ treo giấy trắng, một mặt logo, một mặt tên khách.",
     "Đáy món khắc chìm biểu tượng."
   ],
   "nameCheck": {

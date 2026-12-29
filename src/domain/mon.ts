@@ -10,18 +10,16 @@ export const ngaySchema = z.iso.date();
 export const KIEU_KHAC = ["chim", "noi", "xuyen-sang"] as const;
 export type KieuKhac = (typeof KIEU_KHAC)[number];
 
-export const BANG_MAU = ["dem", "son", "nga"] as const;
+/** Dịp có màu nhấn riêng, khai trong brand/mau.css. */
+export const BANG_MAU = ["tet"] as const;
 export type BangMau = (typeof BANG_MAU)[number];
-
-export const CHAT_LIEU = ["then", "son", "nga", "go"] as const;
-export type ChatLieu = (typeof CHAT_LIEU)[number];
 
 export const PHONG_KHAC = ["lon", "nho"] as const;
 export type PhongKhac = (typeof PHONG_KHAC)[number];
 
 /**
  * that: ảnh món shop đã in. xem-thu: hình dựng trên máy.
- * tac-gia: ảnh bản in của người vẽ mẫu, chưa có chữ khắc. tam: ảnh minh họa.
+ * tac-gia: ảnh bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. tam: ảnh minh họa.
  * Hai loại sau là ảnh của người khác, chỉ dùng cho món demo.
  */
 export const anhSchema = z.object({
@@ -31,18 +29,6 @@ export const anhSchema = z.object({
   viTri: z.string().optional(),
 });
 export type AnhMon = z.infer<typeof anhSchema>;
-
-/** Hai ảnh chụp cùng một chỗ đặt máy, và vị trí chụp đèn trong ảnh tính bằng điểm ảnh của ảnh gốc. */
-const canhDenSchema = z.object({
-  bat: z.string().min(1),
-  tat: z.string().min(1),
-  ta: z.string().min(12),
-  tamX: z.number().positive(),
-  tamY: z.number().positive(),
-  banKinh: z.number().positive(),
-  /** Mặt trụ nhìn chếch từ trên xuống thì chữ cong xuống bấy nhiêu lần bán kính. */
-  doCong: z.number().min(0).max(1),
-});
 
 export const seoSchema = z.object({
   tieuDe: z.string().min(10).max(70),
@@ -110,7 +96,6 @@ export const monSchema = z
       .object({
         nguon: z.string().min(3),
         congSuatToiDaW: z.number().positive().max(9),
-        canh: z.object({ doc: canhDenSchema, ngang: canhDenSchema }).optional(),
       })
       .optional(),
     coDien: z.boolean().default(false),
@@ -133,7 +118,7 @@ export const monSchema = z
       if (!m.anh.some((a) => a.loai === "that")) loi("anh", "món thật phải có ảnh món thật");
       if (m.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia"))
         loi("anh", "còn ảnh của người khác, phải thay bằng ảnh món shop in");
-      if (m.den && !m.den.canh) loi("den", "đèn phải có ảnh lúc tắt và lúc bật");
+      if (m.den && m.anh.length < 2) loi("anh", "đèn phải có ảnh lúc tắt và lúc bật");
       if (!m.ngayInThu) loi("ngayInThu", "chưa ghi ngày in thử");
     }
   });
@@ -150,7 +135,7 @@ export const dipSchema = z
     seo: seoSchema,
     slugCu: z.array(slugSchema).default([]),
     capNhat: ngaySchema,
-    /** Trang dịp có bảng màu riêng thì giữ nguyên ở cả giao diện sáng và tối. Không có thì theo giao diện. */
+    /** Trang dịp đổi màu nhấn, nền vẫn theo giao diện sáng tối. */
     bangMau: z.enum(BANG_MAU).optional(),
     anhBia: anhSchema,
     /** Món muốn đứng đầu trang dịp, theo thứ tự. Món khác xếp sau. */
@@ -181,7 +166,8 @@ export const mauNhuaSchema = z.object({
   id: slugSchema,
   ten: z.string().min(2),
   hex: z.string().regex(/^#[0-9a-f]{6}$/),
-  chat: z.enum(CHAT_LIEU),
+  /** Màu chữ trên mẫu xem thử. Nhựa hai màu thì là màu thứ hai, một màu thì là sắc đậm hoặc nhạt hơn cho dễ đọc. */
+  hexChu: z.string().regex(/^#[0-9a-f]{6}$/),
   conHang: z.boolean().default(true),
 });
 export type MauNhua = z.infer<typeof mauNhuaSchema>;
@@ -198,13 +184,9 @@ export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
 export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
-export type CanhDen = Omit<z.infer<typeof canhDenSchema>, "bat" | "tat"> & { bat: AnhDayDu; tat: AnhDayDu };
 
-export type MonDayDu = Omit<Mon, "mau" | "anh" | "den"> & {
-  mau: MauNhua[];
-  anh: AnhDayDu[];
-  den?: { nguon: string; congSuatToiDaW: number; canh?: { doc: CanhDen; ngang: CanhDen } };
-};
+export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[] };
+
 /** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
 export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(
   mon: T,

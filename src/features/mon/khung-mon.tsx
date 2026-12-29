@@ -9,32 +9,33 @@ import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
-import { useVuaMon } from "@/features/thu-chu";
+import { TenMau, useVuaMon } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
+import { ChonMau } from "@/shared/ui/chon-mau";
 import { ChonSo } from "@/shared/ui/chon-so";
 import { useLuaChon } from "./dung-chon";
-import { HinhMon } from "./hinh-mon";
 import type { MonGon } from "./mon-gon";
 
 type Props = {
   mon: MonGon;
   /** Các phần máy chủ vẽ sẵn, đặt vào đúng chỗ trong khung. */
   dau: ReactNode;
-  anhThat?: ReactNode;
-  anhCho?: ReactNode;
+  anh: ReactNode;
   than: ReactNode;
 };
 
 /**
- * Khung chính của trang món. Trên điện thoại, khung xem thử nằm ngay trên ô gõ tên
+ * Khung chính của trang món. Mẫu chữ nằm ngay trên ô gõ tên
  * nên lúc bàn phím mở vẫn thấy chữ đổi theo. Màn rộng thì chia hai cột.
  */
-export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
+export function KhungMon({ mon, dau, anh, than }: Props) {
   const nn = useNn();
   const loi = useChu();
   const { chon, dat } = useLuaChon(mon);
   const kq = useVuaMon(chon.chu, mon.khac);
+  const hien = chon.chu.trim() || mon.khac.goiY;
+  const mauHien = useVuaMon(hien, mon.khac);
   const o = useRef<HTMLInputElement>(null);
   const hinh = useRef<HTMLDivElement>(null);
   const nutDat = useRef<HTMLDivElement>(null);
@@ -65,14 +66,14 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
   return (
     <div className="khung-mon">
       <div className="khung-mon-hinh">
-        {anhThat && <div className="khung-mon-anh">{anhThat}</div>}
-        <div ref={hinh} className="khung-mon-thu">
-          <HinhMon mon={mon} chon={chon} phong={kq.phong} anhCho={anhCho} uuTien={!anhThat} />
-        </div>
+        <div className="khung-mon-anh">{anh}</div>
       </div>
       <div className="khung-mon-tin">
         <div className="khung-mon-dau">{dau}</div>
         <form className="khung-mon-chon" onSubmit={gui} noValidate>
+          <div ref={hinh}>
+            <TenMau chu={hien} mau={mau} phong={mauHien.phong} rongEm={mauHien.rongEm} />
+          </div>
           <label className="grid gap-2 text-[.95rem] font-semibold">
             {mon.khac.nhan}
             <input
@@ -112,20 +113,12 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
           )}
 
           {mon.mau.length > 1 ? (
-            <fieldset>
-              <legend className="mb-2 text-[.95rem] font-semibold">
+            <div>
+              <p aria-hidden="true" className="mb-1 text-[.95rem] font-semibold">
                 {loi.mon.mau}: <span className="font-normal">{mau.ten}</span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {mon.mau.map((m) => (
-                  <label key={m.id} className="o-mau">
-                    <input type="radio" name="mau" checked={mau.id === m.id} onChange={() => dat({ mau: m.id })} />
-                    <i style={{ background: m.hex }} aria-hidden="true" />
-                    <span className="sr-only">{m.ten}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+              </p>
+              <ChonMau nhan={loi.mon.mau} ten="mau" ds={mon.mau} chon={mau.id} dat={(id) => dat({ mau: id })} />
+            </div>
           ) : (
             <p className="flex items-center gap-3 text-[.95rem]">
               <i className="hat-mau" style={{ background: mau.hex }} aria-hidden="true" />

@@ -4,7 +4,7 @@ import { getKho } from "@/data";
 import { BanXem, gonMon } from "@/features/mon";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { pageMetadata } from "@/shared/lib/seo";
-import { Anh } from "@/shared/ui/anh";
+import { BoAnh } from "@/shared/ui/bo-anh";
 
 /** Link thiết kế. Tên khách đọc ở trình duyệt nên trang vẫn dựng sẵn được. Không ép force-static (kế hoạch mục 5.2). */
 /** Địa chỉ giống nhau ở mọi ngôn ngữ. */
@@ -29,7 +29,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
   return (
     <div className="bien pt-6 pb-24 lg:pt-10">
       <h1 className="mb-6 text-[clamp(1.7rem,3vw,2.4rem)] lg:mb-10">{chuTheo(nn).xem.tieuDe(mon.ten)}</h1>
-      <BanXem mon={gonMon(mon)} anhCho={<Anh anh={mon.anh[0]!} sizes="(min-width: 1024px) 56vw, 100vw" uuTien />} />
+      <BanXem mon={gonMon(mon)} anh={<BoAnh ds={mon.anh.slice(0, 1)} nn={nn} />} />
     </div>
   );
 }

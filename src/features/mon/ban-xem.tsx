@@ -7,19 +7,19 @@ import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
-import { useVuaMon } from "@/features/thu-chu";
+import { TenMau, useVuaMon } from "@/features/thu-chu";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { useLuaChon } from "./dung-chon";
-import { HinhMon } from "./hinh-mon";
 import type { MonGon } from "./mon-gon";
 
 /** Bản xem thử mở từ link: để shop đối chiếu, hoặc để khách gửi cho người khác xem. */
-export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
+export function BanXem({ mon, anh }: { mon: MonGon; anh: ReactNode }) {
   const nn = useNn();
   const loi = useChu();
   const { chon } = useLuaChon(mon);
-  const { phong } = useVuaMon(chon.chu, mon.khac);
+  const hien = chon.chu.trim() || mon.khac.goiY;
+  const { phong, rongEm } = useVuaMon(hien, mon.khac);
   const [baoTin, datBaoTin] = useState("");
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
   const sapCo = mon.trangThai === "sap-co";
@@ -33,7 +33,10 @@ export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
-      <HinhMon mon={mon} chon={chon} phong={phong} anhCho={anhCho} uuTien />
+      <div className="grid gap-3">
+        <TenMau chu={hien} mau={mau} phong={phong} rongEm={rongEm} className="tran-le aspect-[5/2]" />
+        {anh}
+      </div>
       <div className="grid gap-6">
         <h2 className="text-[2rem] leading-tight break-words">
           {chon.chu.trim() ? loi.xem.moDau(chon.chu.trim()) : loi.xem.chuaCoTen}

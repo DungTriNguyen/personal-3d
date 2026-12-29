@@ -1,6 +1,6 @@
 # Bộ nhận diện Khắc
 
-Đèn và đồ khắc tên. Khắc là chạm chữ lên món đồ, cũng là một khắc muốn giữ lại. Trong chữ ắ, dấu trăng là đĩa đèn dầu, dấu sắc là ngọn lửa.
+Quà và đồ khắc tên. Khắc là chạm chữ lên món đồ, cũng là một khắc muốn giữ lại. Trong chữ ắ, dấu trăng là đĩa đèn dầu, dấu sắc là ngọn lửa.
 
 Màu, chữ, cỡ logo và lời lẽ viết sẵn trong `brand.json`. Code đọc đường dẫn logo và phông chữ từ đó, không gõ tay tên tệp.
 
@@ -9,7 +9,7 @@ Màu, chữ, cỡ logo và lời lẽ viết sẵn trong `brand.json`. Code đ�
 | Tệp | Dùng để làm gì |
 |---|---|
 | `brand.json` | Tên, khẩu hiệu, màu, chữ, cỡ logo, lời lẽ, cách chụp ảnh, bao bì |
-| `mau.css` | Màu của ba bảng, viết thành biến CSS |
+| `mau.css` | Màu sáng, tối và hai bảng phụ, viết thành biến CSS |
 | `logo/svg/` | Logo ba cỡ, mỗi cỡ năm bản cho năm loại nền |
 | `logo/bieu-tuong/` | Biểu tượng, ảnh đại diện, biểu tượng trình duyệt và màn hình điện thoại |
 | `chu/` | Phông chữ bản gốc, giấy phép, và bản nhẹ cho web trong `chu/web/` |
@@ -23,20 +23,20 @@ Màu, chữ, cỡ logo và lời lẽ viết sẵn trong `brand.json`. Code đ�
 | Bản rất nhỏ | Rộng 14 đến 20 mm, 56 đến 80 px | `logo/svg/logo-khac-ban-rat-nho-<nền>.svg` |
 | Biểu tượng | Ảnh đại diện, biểu tượng trình duyệt, chỗ nhỏ hơn nữa, đáy món đồ | `logo/bieu-tuong/` |
 
-`<nền>` là `nen-toi`, `nen-sang`, `nen-son`; bản một màu là `den` và `trang`. Không đổi màu, không kéo méo, không thêm bóng hay hào quang quanh logo.
+`<nền>` là `nen-toi`, `nen-sang`, `nen-nhan` (nền men ngọc); bản một màu là `den` và `trang`. Không đổi màu, không kéo méo, không thêm bóng hay hào quang quanh logo.
 
 ## Màu
 
 | Tên | Mã | Dùng cho |
 |---|---|---|
-| Đêm | `#17100d` | Nền trang, nền ảnh |
-| Sơn son | `#a4231a` | Nút bấm, bao bì, dịp lễ |
-| Giấy ngà | `#efe3cf` | Chữ trên nền tối |
-| Lửa | `#ffc65c` | Chỉ dùng cho ngọn lửa và ánh đèn |
+| Men ngọc | `#17685a` | Nút bấm, link, bao bì |
+| Sương | `#f7fbf9` | Nền trang |
+| Mực | `#15302a` | Chữ, nền tem |
+| Lửa | `#f4c569` | Ngọn lửa trong logo, điểm nhấn trên nền đậm |
 
-Web có ba bảng màu: Đêm là mặc định, Sơn son (`data-mau="son"`), Giấy ngà (`data-mau="nga"`). Khách bấm sang giao diện sáng thì cả trang dùng bảng Giấy ngà (`data-giao-dien="sang"` ở thẻ `html`), riêng cảnh đèn, trang dịp nền đỏ và chân trang giữ màu cũ.
+Web mặc định là giao diện sáng. Khách bấm sang tối thì thẻ `html` có `data-giao-dien="toi"`. Hai bảng phụ đặt cho từng phần: `data-mau="dam"` là dải xanh đậm ở dòng báo trên cùng và chân trang, `data-mau="tet"` chỉ đổi màu nhấn sang đỏ tươi, nền giữ nguyên.
 
-Lửa quá nhạt trên giấy ngà (1,2:1), nên số bước, gạch dưới mục đang chọn và viền ô đang gõ dùng `--diem`: bằng Lửa ở hai bảng tối, thành nâu đồng `#8f5410` ở bảng Giấy ngà. Nút đỏ son so với nền Đêm chỉ chênh 2,5:1, nên nút luôn phải có chữ, không dùng nút đỏ chỉ có biểu tượng.
+Không đặt đỏ lên nền đen: chủ shop đã bỏ bảng đen đỏ cũ vì trông ma mị. Lửa quá nhạt trên nền sáng, nên số bước và gạch dưới mục đang chọn dùng `--diem`, là nâu vàng `#985500` ở giao diện sáng.
 
 ## Chữ
 

@@ -1,8 +1,9 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
+import type { KieuKhac } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
-import { TheMon } from "@/features/mon";
-import { BaKieu, CanhDen, ChoDip } from "@/features/trang-chu";
+import { gonMon, TheMon } from "@/features/mon";
+import { BaKieu, ChoDip, DauTrangChu } from "@/features/trang-chu";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { thuongHieu } from "@/shared/config/brand";
 import { JsonLd } from "@/shared/lib/json-ld";
@@ -12,17 +13,25 @@ import { BangNhua } from "@/shared/ui/bang-nhua";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { HoiDap } from "@/shared/ui/hoi-dap";
 
-const DEN_DAU_TRANG = "den-chup-gan";
-const MON_DAU_TRANG = "bang-ten-de-ban";
+/** Món khách gõ tên thử ngay đầu trang, đặt được ngay. */
+const MON_DAU_TRANG = "the-qua-khac-ten";
+/** Ảnh lớn đầu trang: món và thứ tự ảnh trong món. */
+const ANH_DAU_TRANG = { mon: "the-qua-khac-ten", so: 0 };
+/** Mỗi kiểu chữ một ảnh chụp món thật. */
+const ANH_KIEU: { kieu: KieuKhac; mon: string; so: number }[] = [
+  { kieu: "noi", mon: "the-ten-thu-cung", so: 0 },
+  { kieu: "chim", mon: "bang-ten-de-ban", so: 1 },
+  { kieu: "xuyen-sang", mon: "den-chup-gan", so: 0 },
+];
 /** Món lên trang chủ, ảnh rộng ở ô đầu và ô cuối. */
 const TRANH = [
-  "hoa-sen-de-nen",
+  "hop-nam-cham-khac-ten",
   "binh-hoa-khac-loi-nhan",
-  "moc-khoa-ten",
+  "the-qua-hoa",
   "hoa-tulip",
-  "chu-phuc-khac-ten",
   "chan-nen-trai-tim",
-  "hop-khac-ten",
+  "chau-cay-tu-tuoi",
+  "hoa-sen-de-nen",
 ];
 
 export async function seo(nn: NgonNgu) {
@@ -40,9 +49,16 @@ export async function seo(nn: NgonNgu) {
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const [ds, dip, hoi] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap()]);
-  const den = ds.find((m) => m.slug === DEN_DAU_TRANG);
-  const bangTen = ds.find((m) => m.slug === MON_DAU_TRANG);
-  if (!den?.den?.canh || !bangTen) throw new Error("Trang chủ cần đèn có ảnh tắt bật và bảng tên");
+  const layMon = (slug: string) => {
+    const m = ds.find((x) => x.slug === slug);
+    if (!m) throw new Error(`Trang chủ cần món ${slug}`);
+    return m;
+  };
+  const layAnh = (slug: string, so: number) => {
+    const a = layMon(slug).anh[so];
+    if (!a) throw new Error(`Trang chủ cần ảnh thứ ${so + 1} của ${slug}`);
+    return a;
+  };
   const tranh = TRANH.flatMap((s) => ds.filter((m) => m.slug === s && m.trangThai === "nhan-dat"));
   const t = chuTheo(nn).trangChu;
   const tam = { loai: "tam" as const };
@@ -51,12 +67,8 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     <>
       <JsonLd data={shopLd(nn)} />
       <JsonLd data={webLd(nn)} />
-      <CanhDen
-        canh={den.den.canh}
-        den={{ ma: den.ma, ten: den.ten, khac: { goiY: den.khac.goiY } }}
-        bangTen={{ slug: bangTen.slug }}
-      />
-      <BaKieu goiY={den.khac.goiY} />
+      <DauTrangChu anh={layAnh(ANH_DAU_TRANG.mon, ANH_DAU_TRANG.so)} mon={gonMon(layMon(MON_DAU_TRANG))} />
+      <BaKieu nn={nn} ds={ANH_KIEU.map((k) => ({ kieu: k.kieu, mon: layMon(k.mon), anh: layAnh(k.mon, k.so) }))} />
 
       <section className="bien pb-[clamp(64px,10vw,140px)]">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 lg:mb-14">

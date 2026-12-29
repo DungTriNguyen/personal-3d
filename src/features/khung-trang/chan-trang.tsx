@@ -9,9 +9,9 @@ import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
-const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-trung hover:underline lg:min-h-9";
+const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-chu hover:underline lg:min-h-9";
 
-const DE = "mb-2 font-b text-base font-semibold tracking-normal text-tren-nhan";
+const DE = "mb-2 font-b text-base font-semibold tracking-normal text-chu";
 
 /** Chân trang chỉ dẫn tới vài món đầu, còn lại xem ở trang tất cả món. */
 const SO_MON = 7;
@@ -42,10 +42,7 @@ export function ChanTrang({ nn, mon, dip, bai, chinhSach }: Props) {
   const chu = chuTheo(nn);
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
-    <footer
-      data-mau="dem"
-      className="bg-[color-mix(in_srgb,var(--then)_78%,black)] bien pt-16 pb-28 text-trung lg:pt-24 lg:pb-8"
-    >
+    <footer data-mau="dam" className="bg-nen bien pt-16 pb-28 text-chu lg:pt-24 lg:pb-8">
       <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.25fr_1.2fr_.9fr_1.2fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <h2 className={DE}>{thuongHieu.ten}</h2>

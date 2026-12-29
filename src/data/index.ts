@@ -136,12 +136,6 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   };
   const monDayDu = dsMon.map((m): MonDayDu => {
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có dịp ${d}`);
-    const canh = m.den?.canh;
-    const canhDen = (c: NonNullable<typeof canh>["doc"]) => ({
-      ...c,
-      bat: anh({ tep: c.bat, ta: c.ta, loai: m.demo ? "tam" : "that" }),
-      tat: anh({ tep: c.tat, ta: c.ta, loai: m.demo ? "tam" : "that" }),
-    });
     return {
       ...m,
       mau: m.mau.map((id) => {
@@ -150,11 +144,6 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
         return x;
       }),
       anh: m.anh.map(anh),
-      den: m.den && {
-        nguon: m.den.nguon,
-        congSuatToiDaW: m.den.congSuatToiDaW,
-        canh: canh && { doc: canhDen(canh.doc), ngang: canhDen(canh.ngang) },
-      },
     };
   });
   const timMon = (noi: string, slug: string): MonDayDu => {

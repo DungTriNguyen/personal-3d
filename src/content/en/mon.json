@@ -637,15 +637,167 @@
       }
     ],
     "den": {
-      "nguon": "LED bulb, E27 base",
-      "canh": {
-        "doc": {
-          "ta": "Ribbed lamp glowing on a table, the engraved name showing on the shade"
-        },
-        "ngang": {
-          "ta": "Ribbed lamp glowing on a table, the engraved name showing on the shade"
-        }
-      }
+      "nguon": "LED bulb, E27 base"
     }
+  },
+  "the-qua-khac-ten": {
+    "ten": "Name gift tag",
+    "cauTa": "A white tag with the recipient's name. Tie it to the box, then keep it.",
+    "moTa": [
+      "Paper tags go in the bin with the wrapping. This one is solid, with letters in a second colour, so it can hang on a tree or a bag, or sit in a frame afterwards.",
+      "Giving to the whole family? Order one tag each. Send us the list of names in the chat and we make them in one batch so the colours match."
+    ],
+    "deLamGi": "Gift boxes, Tet hampers, wedding favours. Also works as a place card at the table.",
+    "cachLam": "The base prints first, then we switch to the second colour for the letters. The hole for the string is already in the tag.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "The page tells you while you type if a name is too long",
+      "Price is per tag, string not included"
+    ],
+    "seo": {
+      "tieuDe": "Personalised name gift tag",
+      "moTa": "Name gift tag for gift boxes, Tet hampers or place cards. Type a name to see the lettering, order from one tag, send a list for more."
+    },
+    "kichThuoc": "About 100 x 45 mm, 3 mm thick",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the tag"
+    },
+    "anh": [
+      {
+        "ta": "Four white gift tags with names in black script on a round slice of wood"
+      },
+      {
+        "ta": "Three white tags with handwritten notes in a picture frame with a grey backing"
+      }
+    ]
+  },
+  "the-ten-thu-cung": {
+    "ten": "Pet name tag",
+    "cauTa": "Raised name on the front, a slip with your phone number hidden inside.",
+    "moTa": [
+      "The tag is a sliding case. The name shows on the front, and sliding it open reveals a paper slip with your phone number, so the number stays private.",
+      "New phone number? Rewrite the slip. You do not need a new tag."
+    ],
+    "deLamGi": "A dog or cat collar, a carrier bag or a lead.",
+    "cachLam": "The case, lid and name plate print separately and slide together. The name plate prints in two colours, so the letters do not peel like paint.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "The case is not waterproof, so put the slip in a small plastic sleeve if your pet swims",
+      "If your pet chews, fit the tag high on the neck and check it every month"
+    ],
+    "seo": {
+      "tieuDe": "Personalised pet name tag with hidden phone number",
+      "moTa": "Two-colour raised name tag for dogs and cats, with a paper slip for your phone number inside. Type the name to see the lettering, then message us."
+    },
+    "kichThuoc": "About 45 x 24 mm, 7 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Your pet's name"
+    },
+    "anh": [
+      {
+        "ta": "Brown name tag with raised letters on white, clipped to a woven dog collar"
+      },
+      {
+        "ta": "Name tag slid open to the side with a paper slip inside"
+      },
+      {
+        "ta": "Back of the brown name tag, open, with a slip showing a phone number"
+      }
+    ]
+  },
+  "hop-nam-cham-khac-ten": {
+    "ten": "Magnetic name box",
+    "cauTa": "A black box with one name on each lid. Hidden magnets close it with a click.",
+    "moTa": [
+      "The designer made these for the groomsmen at their own wedding, one named box each. It holds a watch, a tie, a necklace or a folded envelope.",
+      "The lid is flat, so the name sits neatly in the middle. For several boxes, send us the list of names and we make them in one batch so the colours match."
+    ],
+    "deLamGi": "Gifts for groomsmen, bridesmaids or a colleague who is leaving. Small things on a desk.",
+    "cachLam": "We pause the print to set eight magnets inside the walls, then print over them. The letters on the lid are a second colour of plastic.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "There are strong magnets inside, keep away from small children and people with a pacemaker",
+      "Price is per box, contents not included"
+    ],
+    "seo": {
+      "tieuDe": "Magnetic gift box with a name on the lid",
+      "moTa": "Magnetic gift box with a name on every lid, for groomsmen, bridesmaids or colleagues. Type a name to see the lettering, send a list for more."
+    },
+    "kichThuoc": "About 170 x 90 x 50 mm",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the lid"
+    },
+    "anh": [
+      {
+        "ta": "Five black boxes with white names on the lids on a wooden table"
+      },
+      {
+        "ta": "Open black box with a white lining and a small leather case inside"
+      }
+    ]
+  },
+  "the-qua-hoa": {
+    "ten": "Floral gift tag",
+    "cauTa": "A scalloped edge like lace, with small flowers around the name.",
+    "moTa": [
+      "The tag has a scalloped edge and a few white flowers set around the name. Tied on with a ribbon, it lifts a plain gift box.",
+      "The flowers are made separately and added last, so we place them to suit the length of each name. No two tags are quite the same."
+    ],
+    "deLamGi": "Women's Day, birthdays, a gift for a teacher. Tie it to a bouquet or a cake box.",
+    "cachLam": "The base, letters and flowers print separately in their own colours, then we glue them together.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "The flowers are glued on, so do not bend the tag or leave it in strong sun",
+      "Price is per tag, ribbon not included"
+    ],
+    "seo": {
+      "tieuDe": "Floral gift tag with a name",
+      "moTa": "Scalloped gift tag with the recipient's name and small flowers around it. For Women's Day, birthdays and teachers. Type a name to see the lettering."
+    },
+    "kichThuoc": "About 110 x 50 mm, 4 mm thick",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the tag"
+    },
+    "anh": [
+      {
+        "ta": "Moss green scalloped gift tag with a white name and three flowers, tied with pink ribbon"
+      }
+    ]
+  },
+  "bang-ten-cua-nha": {
+    "ten": "Front door name plate",
+    "cauTa": "Your family name with a dark border on a white lattice, for the front door.",
+    "moTa": [
+      "The background leaves the printed lattice exposed, so up close it looks like woven cloth. The dark border and letters stay readable from the hallway.",
+      "Made for flats, bedrooms and small offices. To show a door number instead, type the number in the box."
+    ],
+    "deLamGi": "A flat, a bedroom or a study. A housewarming gift with the family name.",
+    "cachLam": "The lattice prints in the light colour, then we switch to the dark one for the border and letters. The back is flat for sticking.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "Fixes with double-sided tape, no drilling",
+      "For indoors or a covered hallway, keep out of all-day direct sun"
+    ],
+    "seo": {
+      "tieuDe": "Front door name plate for flats and rooms",
+      "moTa": "Name plate for a flat or room door with your family name or number. Type to see the lettering, sticks on without drilling, a good housewarming gift."
+    },
+    "kichThuoc": "About 180 x 60 mm, 4 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name or door number"
+    },
+    "anh": [
+      {
+        "ta": "Door name plate with a white lattice, black border and letters on a reddish wooden door"
+      },
+      {
+        "ta": "Name plate on a wooden door above the peephole"
+      }
+    ]
   }
 }

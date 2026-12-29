@@ -14,7 +14,7 @@ export function ChoDip({ ds }: { ds: Dip[] }) {
   const chu = useChu();
   const [ro, datRo] = useState(0);
   return (
-    <section data-mau="dem" className="bg-son-dam bien doan text-tren-nhan">
+    <section className="bg-o bien doan">
       <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-[6vw]">
         <div>
           <h2 className="mb-6 text-[clamp(1.9rem,3vw,2.6rem)]">{chu.trangChu.choDip}</h2>
@@ -31,7 +31,7 @@ export function ChoDip({ ds }: { ds: Dip[] }) {
             ))}
           </ul>
         </div>
-        <div aria-hidden="true" className="sticky top-28 hidden aspect-[4/5] overflow-hidden bg-then lg:block">
+        <div aria-hidden="true" className="sticky top-28 hidden aspect-[4/5] overflow-hidden bg-nen lg:block">
           {ds.map((d, i) => (
             <span
               key={d.slug}
