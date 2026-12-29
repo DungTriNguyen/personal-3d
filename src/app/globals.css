@@ -628,12 +628,18 @@
   }
   .bo-anh > * {
     flex: none;
-    width: 88%;
+    /* Điện thoại xoay ngang: ảnh theo chiều cao màn hình, tên và giá không bị đẩy xuống xa. */
+    width: min(88%, max(300px, 70svh));
     aspect-ratio: 5 / 4;
     scroll-snap-align: start;
   }
   .bo-anh[data-so="1"] > * {
     width: 100%;
+  }
+  @media (width < 64rem) {
+    .bo-anh[data-so="1"] > * {
+      max-height: max(240px, 56svh);
+    }
   }
   .khung-mon-dau {
     order: 2;

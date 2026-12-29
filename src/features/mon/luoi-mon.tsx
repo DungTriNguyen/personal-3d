@@ -18,6 +18,7 @@ export function LuoiMon({ ds, nn, cap }: { ds: MonDayDu[]; nn: NgonNgu; cap?: "h
               mon={m}
               nn={nn}
               cap={cap}
+              uuTien={i === 0}
               className={mt ? "lg:grid-rows-[1fr_auto]" : ""}
               khung={`${dt ? "aspect-[16/11]" : "aspect-square"} ${mt ? "lg:aspect-auto lg:min-h-full" : "lg:aspect-square"}`}
               sizes={`${mt ? "(min-width: 1024px) 62vw" : bonCot ? "(min-width: 1024px) 23vw" : "(min-width: 1024px) 30vw"}, ${dt ? "100vw" : "50vw"}`}

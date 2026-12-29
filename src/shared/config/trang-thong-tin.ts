@@ -1,4 +1,5 @@
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import { thuongHieu } from "./brand";
 
 /**
  * Các trang thông tin: tên trên menu và phần SEO. Thực đơn, chân trang, sitemap cùng đọc ở đây.
@@ -46,6 +47,16 @@ export const trangThongTin = {
     anhChiaSe: "trang-chu",
     capNhat: "2026-12-29",
   },
+  "ve-chung-toi": {
+    ten: "Về chúng tôi",
+    camKet: false,
+    seo: {
+      tieuDe: "Về chúng tôi, nơi làm đồ in 3D khắc tên",
+      moTa: `${thuongHieu.ten} làm đồ in 3D có tên người nhận. Chữ được dựng vào món rồi in cùng lúc, mẫu có ghi tác giả, giá ghi sẵn, bạn xem hình đồng ý rồi shop mới in.`,
+    },
+    anhChiaSe: "trang-chu",
+    capNhat: "2026-12-29",
+  },
   "nguon-mau": {
     ten: "Nguồn mẫu và ảnh",
     camKet: false,
@@ -87,6 +98,13 @@ const tiengAnh: ChuTrangTin = {
     seo: {
       tieuDe: "Contact us to order a personalised item",
       moTa: "Message us on Zalo, Messenger, Instagram or Telegram about an item, a larger order, a custom piece or a problem. We have a message ready for each.",
+    },
+  },
+  "ve-chung-toi": {
+    ten: "About us",
+    seo: {
+      tieuDe: "About us and how we print names",
+      moTa: `${thuongHieu.ten} makes 3D printed gifts with a name on them. Letters are built into each piece, designers are credited, prices are listed, and you approve first.`,
     },
   },
   "nguon-mau": {

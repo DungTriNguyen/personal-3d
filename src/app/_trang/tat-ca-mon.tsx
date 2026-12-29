@@ -35,12 +35,12 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <p className="mt-3 max-w-[60ch] text-[1.1rem] text-phu">{chu.mon.dsTa}</p>
       <LocMon
         dip={dip.map((d) => ({ slug: d.slug, ten: d.ten }))}
-        ds={nhanTruoc.map((m) => ({
+        ds={nhanTruoc.map((m, i) => ({
           slug: m.slug,
           dip: m.dip,
           gia: m.gia,
           ngay: m.soNgay[1],
-          the: <TheMon mon={m} nn={nn} cap="h2" />,
+          the: <TheMon mon={m} nn={nn} cap="h2" uuTien={i === 0} />,
         }))}
       />
     </div>

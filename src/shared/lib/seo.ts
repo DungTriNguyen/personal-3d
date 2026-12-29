@@ -84,6 +84,17 @@ export function shopLd(nn: NgonNgu) {
   };
 }
 
+/** Trang về chúng tôi nói về shop nào. Không khai địa chỉ, người đại diện khi chủ shop chưa cung cấp. */
+export function gioiThieuLd(nn: NgonNgu) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: diaChi("/ve-chung-toi", nn),
+    inLanguage: MA_VUNG[nn],
+    mainEntity: shopLd(nn),
+  };
+}
+
 export function webLd(nn: NgonNgu) {
   return {
     "@context": "https://schema.org",

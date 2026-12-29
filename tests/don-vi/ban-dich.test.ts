@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { thuongHieu } from "@/shared/config/brand";
 import { getKho } from "@/data";
 import { ghepBanDich } from "@/data/ban-dich";
 import { TEN_KIEU } from "@/domain/tin-nhan";
@@ -61,7 +62,7 @@ describe("bản tiếng Anh đang dùng", () => {
   it("chữ giao diện không sót tiếng Việt, trừ tên nút đổi sang tiếng Việt", () => {
     const tin = Object.fromEntries(DS_TRANG.map((t) => [t, chuTrangTin(t, "en")]));
     for (const x of [chuEn, chuTrangEn, tin])
-      expect(cacChu(x, /doiNgonNgu/).filter(([, c]) => VIET.test(c))).toEqual([]);
+      expect(cacChu(x, /doiNgonNgu/).filter(([, c]) => VIET.test(c.replaceAll(thuongHieu.ten, "")))).toEqual([]);
   });
   it("tên kiểu khắc trong lời nhắn giống tên trên trang", () => {
     for (const k of ["chim", "noi", "xuyen-sang"] as const) {

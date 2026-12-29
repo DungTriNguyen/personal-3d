@@ -170,7 +170,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 ## 4. Sitemap
 
 ```
-/                        Trang chủ, mở đầu bằng cảnh đèn
+/                        Trang chủ, mở đầu bằng ảnh món thật có tên
 /chu-de/[slug]           Một dịp hoặc nhóm: den, tet, valentine, 8-3, tan-gia, sinh-nhat, ban-lam-viec
 /mon                     Tất cả món, lọc theo nhóm và giá
 /mon/[slug]              Chi tiết món, gõ tên ngay trên ảnh
@@ -180,7 +180,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /goi-y/[slug]            Bài giúp chọn quà và lời khắc: tan-gia-nen-tang-gi, loi-chuc-tan-gia 💡
 /cach-dat                Các bước, thời gian, hạn đặt từng dịp
 /hoi-dap                 Hỏi đáp theo nhóm, bảng nhựa
-/ve-chung-toi            Ai làm, làm thế nào. Chưa làm, đợi chủ shop kể ❓
+/ve-chung-toi            Vì sao có tên này, chữ làm ra sao, shop giữ điều gì, mẫu lấy từ đâu. Thêm người làm và địa chỉ khi chủ shop gửi ❓
 /chinh-sach/[slug]       dat-hang, giao-hang, doi-tra, du-lieu
 /lien-he
 /nguon-mau               Tên tác giả, link gốc, giấy phép của từng mẫu in và ảnh
@@ -346,7 +346,7 @@ Thiết kế và viết code cho màn hình 360 px trước, rồi mở rộng d
 | Tốc độ trên mạng thật, điện thoại | LCP dưới 2,5 giây, INP dưới 200 ms, CLS dưới 0,1 |
 | Ảnh cảnh đèn trên điện thoại | Ảnh bật dưới 130 KB và tải trước, ảnh tắt dưới 80 KB và tải sau (web mẫu: 121 KB và 77 KB) |
 | JavaScript trước khi dùng được | Dưới 200 KB nén. Riêng Next.js và React đã chiếm khoảng 137 KB, nên code của web còn khoảng 60 KB |
-| Màn hình | 360, 390, 430, 768, 1024, 1440 px, xoay ngang, không tràn ngang |
+| Màn hình | 320, 360, 390, 430, 768, 1024, 1440, 1920 px, xoay ngang, không tràn ngang |
 | Tiếp cận | WCAG 2.2 mức AA, dùng được bằng bàn phím, vùng bấm từ 44 px |
 | Mở trong app | Thử từ trình duyệt trong Zalo và Facebook |
 
@@ -544,8 +544,8 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 | 2 | Tự in hay đặt xưởng, máy gì, khổ bao nhiêu, in được mấy màu? | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
 | 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 25 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
-| 5 | Chọn tên miền ghép nào? Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
-| 6 | Link Zalo, Facebook, Instagram, Telegram? | Nút chép tin, ghi "đang cập nhật" | Mở web |
+| 5 | Chọn tên miền ghép nào? (29/12: chưa có) Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
+| 6 | Link Zalo, Facebook, Instagram, Telegram? (29/12: chưa có Zalo) | Nút chép tin, ghi "đang cập nhật" | Mở web |
 | 7 | Ngân sách cho tên miền, chụp ảnh, bao bì, thử nghiệm đèn? | Dùng gói miễn phí của Cloudflare | Mở web |
 | 8 | Repo để công khai hay riêng tư? | Giữ công khai, không để dữ liệu nhạy cảm. Đề xuất chuyển riêng tư, vì kế hoạch có định hướng giá 💡 | Lần đẩy code đầu |
 | 9 | Có cần tiếng Anh ngay không? | ✅ Có, chủ shop yêu cầu 29/12/2026, đã làm | Xong |
@@ -566,6 +566,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Trang về chúng tôi và kiểm tra web (29/12/2026):** thêm `/ve-chung-toi` và `/en/ve-chung-toi`, chỉ viết điều web và chính sách đã có, không tự đặt chuyện về người làm hay số năm. Câu chuyện của tên nằm trong `brand/brand.json`. Đo bằng Lighthouse trên máy thử, giả lập điện thoại: trang chủ từ 94 lên 99 điểm, trang tất cả món từ 94 lên 99 (ảnh chính hiện sau 2,9 xuống 1,5 giây), trang dịp Tết từ 94 lên 99 (3,0 xuống 1,6 giây), nhờ tải trước ảnh món đầu tiên. Bảo mật: thêm hai tiêu đề bảo vệ, nâng một thư viện phụ, `npm audit` từ 4 cảnh báo về 0. Hiển thị: nút nhắn shop không còn xuống dòng ở 320 px, ảnh đầu trang không chiếm hết màn hình khi xoay ngang.
 - **Đổi màu và ảnh (29/12/2026):** chủ shop thấy đen đỏ trông ma mị và chữ khắc dựng máy xấu. Web chuyển sang nền sáng, màu chính là men ngọc, giao diện tối vẫn còn nhưng khách phải tự chọn. Bỏ hẳn chữ vẽ trên chụp đèn và phiến khắc WebGL, thay bằng ảnh chụp món thật có tên. Gõ tên vẫn thấy ngay kiểu chữ, độ dài và màu nhựa trên một mẫu phẳng. Mã trang nhẹ đi vì không còn bộ dựng hình. Thêm năm món có ảnh chụp thật đã in tên: thẻ quà khắc tên, thẻ quà viền hoa, thẻ tên thú cưng, hộp nam châm, bảng tên cửa nhà. Ảnh đầu trang chủ là thẻ quà khắc tên.
 - **Tiếng Anh (29/12/2026):** mọi trang có thêm bản tiếng Anh ở `/en`, mặc định vẫn là tiếng Việt, địa chỉ cũ giữ nguyên. Nút đổi ở đầu trang, trong thực đơn điện thoại và chân trang, mở đúng trang đang xem và giữ tên đã gõ. Lời nhắn gửi shop từ bản tiếng Anh cũng viết bằng tiếng Anh. Giá, số ngày, ảnh chỉ khai một lần ở bản tiếng Việt. Lý do chọn cách làm ở ADR-004.
 - **Giao diện sáng tối (29/12/2026):** thêm nút đổi trên đầu trang, mặc định là tối vì đó là bảng màu gốc của thương hiệu. Bản sáng dùng bảng Giấy ngà. Lựa chọn nhớ trên máy khách, đặt trước khi trang hiện nên không nháy màu. Các trang để đọc trước đây luôn nền ngà, nay theo giao diện khách chọn. Cảnh đèn, trang dịp nền đỏ và chân trang giữ nguyên ở cả hai. Màu viền đậm của bảng Giấy ngà sẫm hơn một chút cho đủ 3:1.

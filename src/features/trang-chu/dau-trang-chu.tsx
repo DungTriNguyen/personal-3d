@@ -32,7 +32,7 @@ export function DauTrangChu({ anh, mon }: { anh: AnhDayDu; mon: MonGon }) {
           anh={anh}
           sizes="(min-width: 1024px) 58vw, 100vw"
           uuTien
-          className="aspect-[5/4] size-full object-cover lg:aspect-auto"
+          className="aspect-[5/4] size-full object-cover max-lg:max-h-[max(240px,56svh)] lg:aspect-auto"
         />
         <NhanAnh loai={anh.loai} chu={chu} />
       </div>
