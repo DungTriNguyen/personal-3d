@@ -1,0 +1,20 @@
+import brand from "@brand/brand.json";
+
+/** Nơi duy nhất trong code đọc brand/brand.json. Đổi thương hiệu thì sửa ở brand/, không sửa từng trang. */
+export const thuongHieu = {
+  ten: brand.name,
+  cauHieu: brand.tagline,
+  /** Tên là chữ thường gặp nên tiêu đề trang chủ và ảnh chia sẻ luôn ghi kèm ngành hàng. */
+  nganhHang: "đèn và đồ in 3D khắc tên",
+} as const;
+
+/** Màu thanh trình duyệt trên điện thoại, bằng nền của bảng màu mặc định. */
+export const mauTrinhDuyet = brand.themes.dem.tokens.nen;
+
+const { large, small } = brand.fonts.engraving;
+
+/** Phông dùng để khắc: nét dày thêm bao nhiêu và chữ hoa thấp nhất bao nhiêu mm thì còn in được. */
+export const phongKhac = {
+  lon: { bien: "--f-d", dam: large.weight, themNet: large.addStrokeEm, hoaMm: large.minCapHeightMm },
+  nho: { bien: "--f-b", dam: small.weight, themNet: small.addStrokeEm, hoaMm: small.minCapHeightMm },
+} as const;

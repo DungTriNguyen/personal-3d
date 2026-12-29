@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import icon192 from "@brand/logo/bieu-tuong/icon-192.png";
+import tao180 from "@brand/logo/bieu-tuong/apple-touch-icon-180.png";
+import { getKho } from "@/data";
+import { ChanTrang, DauTrang } from "@/features/khung-trang";
+import { HopNhanTin, ThanhDay } from "@/features/nhan-tin";
+import { chu } from "@/shared/config/chu-giao-dien";
+import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
+import { diaChi } from "@/shared/lib/seo";
+import "./globals.css";
+
+const phongDe = localFont({
+  src: "../../brand/chu/web/viaodalibre-regular.woff2",
+  variable: "--f-d",
+  display: "swap",
+  weight: "400",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
+});
+const phongThan = localFont({
+  src: "../../brand/chu/web/commissioner.woff2",
+  variable: "--f-b",
+  display: "swap",
+  weight: "100 900",
+  fallback: ["Segoe UI", "sans-serif"],
+});
+
+/** Từng trang tự khai tiêu đề và luật lên Google qua pageMetadata, ở đây chỉ có phần dùng chung. */
+export const metadata: Metadata = {
+  metadataBase: new URL(diaChi("/")),
+  title: thuongHieu.ten,
+  applicationName: thuongHieu.ten,
+  icons: { icon: { url: icon192.src, sizes: "192x192", type: "image/png" }, apple: tao180.src },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = { themeColor: mauTrinhDuyet, colorScheme: "dark", viewportFit: "cover" };
+
+export default async function KhungWeb({ children }: { children: ReactNode }) {
+  const [mon, dip] = await Promise.all([getKho().dsMon(), getKho().dsDip()]);
+  return (
+    <html lang="vi" className={`${phongDe.variable} ${phongThan.variable}`}>
+      <body>
+        <a href="#noi-dung" className="nut nut-son absolute top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">
+          {chu.chung.boQua}
+        </a>
+        <DauTrang dip={dip} />
+        <main id="noi-dung" tabIndex={-1}>
+          {children}
+        </main>
+        <ChanTrang mon={mon} dip={dip} />
+        <ThanhDay />
+        <HopNhanTin />
+      </body>
+    </html>
+  );
+}
