@@ -120,7 +120,7 @@
       "large": {
         "family": "Viaoda Libre",
         "weight": 400,
-        "addStrokeEm": 0.028,
+        "addStrokeEm": 0.033,
         "minCapHeightMm": 15,
         "stackedMarkShiftEm": 0.02
       },

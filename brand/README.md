@@ -46,11 +46,11 @@ Không dùng thẳng phông Viaoda Libre để in. Nét mảnh nhất của nó 
 
 | Chỗ in | Phông | Cỡ nhỏ nhất |
 |---|---|---|
-| Chụp đèn, bảng tên, nắp hộp | Viaoda Libre, làm dày nét thêm 0,028 lần cỡ chữ | Chữ hoa cao 15 mm |
+| Chụp đèn, bảng tên, nắp hộp | Viaoda Libre, làm dày nét thêm 0,033 lần cỡ chữ | Chữ hoa cao 15 mm |
 | Móc khóa, chữ nhỏ | Commissioner 600, giữ nguyên nét | Chữ hoa cao 7 mm |
 | Dấu của shop ở đáy món | Biểu tượng | Rộng 10 mm |
 
-Khi làm dày nét, dấu trên và dấu mũ của các chữ ấ, ế, ố, ẵ gần chạm nhau, in ra là dính. Vì vậy phải nhích dấu trên lên khoảng 0,02 lần cỡ chữ. Giấy phép của phông cho phép sửa như thế.
+Khi làm dày nét, dấu trên và dấu mũ của các chữ ấ, ế, ố, ẵ gần chạm nhau, in ra là dính. Hai chữ cạnh nhau cũng vậy, có chỗ chỉ còn hở 0,04 mm. Vì vậy phải nhích dấu lên và giãn chữ ra cho tới khi chỗ nào cũng hở từ 0,6 mm. Giấy phép của phông cho phép sửa như thế.
 
 Các số này đo từ hình chữ trên máy, chưa in thử. In xong bảng thử ở mục 6.1 của kế hoạch thì sửa lại theo món thật.
 
