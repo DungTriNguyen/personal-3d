@@ -6,3 +6,6 @@
   X-Content-Type-Options: nosniff
 /og/*
   Cache-Control: public,max-age=86400
+# Trang đã có noindex từ next.config.ts, dòng này chặn cả ảnh ở địa chỉ xem thử.
+https://:worker.:taikhoan.workers.dev/*
+  X-Robots-Tag: noindex

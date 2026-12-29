@@ -25,6 +25,19 @@ npm run dev          # http://localhost:3000
 | `npm run e2e` | Kiểm bằng trình duyệt thật ở sáu cỡ màn hình, kiểm tiếp cận |
 | `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
 
+## Đưa lên Cloudflare
+
+Cloudflare tự build mỗi khi `main` có code mới. Hai biến dưới đây đặt ở Worker, **Settings → Build → Build variables and secrets**. Mục Variables and Secrets thường chỉ có tác dụng lúc web chạy, build không đọc được.
+
+| Biến | Lúc xem thử | Khi mở web thật |
+|---|---|---|
+| `SITE_URL` | `https://personal-3d.<tên tài khoản>.workers.dev` | `https://` cộng tên miền thật |
+| `DEPLOY_ENV` | `preview`, chặn Google | `production` |
+
+Hai biến được ghi cứng vào trang lúc build, nên đổi xong phải build lại. Để `SITE_URL` là `localhost` thì web vẫn mở được, nhưng gửi link qua Zalo hay Facebook sẽ không có ảnh.
+
+Địa chỉ `workers.dev` bật hay tắt theo `workers_dev` trong `wrangler.jsonc`. Bật tay trên Cloudflare thì lần đưa lên sau sẽ quay về giá trị trong tệp này.
+
 ## Thêm hoặc sửa món
 
 Không phải sửa code, chỉ sửa dữ liệu trong `src/content/`. Ghi thiếu hoặc ghi sai thì build dừng và báo đúng chỗ.

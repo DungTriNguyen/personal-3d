@@ -7,7 +7,9 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  "workers_dev": false,
+  // Địa chỉ xem thử https://personal-3d.<tên tài khoản>.workers.dev, đã chặn Google.
+  // Đổi thành false khi web chạy trên tên miền thật.
+  "workers_dev": true,
   "preview_urls": false,
   // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.
 }

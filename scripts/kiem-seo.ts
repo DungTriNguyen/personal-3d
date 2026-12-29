@@ -3,6 +3,7 @@
  * Chạy: npm run preview, rồi ở cửa sổ khác: npm run kiem-seo -- http://localhost:8787
  */
 import { existsSync } from "node:fs";
+import { get } from "node:http";
 import { getKho } from "@/data";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -121,6 +122,22 @@ const xem = await fetch(`${GOC}/xem/bang-ten-de-ban?ten=An`);
 if (!xem.headers.get("x-robots-tag")?.includes("noindex")) bao("/xem", "thiếu X-Robots-Tag: noindex");
 const khongCo = await fetch(`${GOC}/trang-khong-co`);
 if (khongCo.status !== 404) bao("/trang-khong-co", `trả về ${khongCo.status}, phải là 404`);
+
+/** Địa chỉ xem thử workers.dev phải chặn Google ở cả trang lẫn ảnh, tên miền thật thì không được chặn nhầm. */
+const nhanChan = (duong: string, host: string) =>
+  new Promise<string>((xong, hong) => {
+    get(GOC + duong, { headers: { host } }, (r) => {
+      r.resume();
+      xong(String(r.headers["x-robots-tag"] ?? ""));
+    }).on("error", hong);
+  });
+const anhTrang = the(trang.get("/")?.html ?? "", /<img [^>]*src="(\/[^"]*)"/g)[0];
+if (!anhTrang) bao("/", "không thấy ảnh nào để kiểm địa chỉ xem thử");
+for (const d of ["/", "/mon", ...(anhTrang ? [anhTrang] : [])]) {
+  if (!(await nhanChan(d, "personal-3d.vi-du.workers.dev")).includes("noindex"))
+    bao(d, "mở qua workers.dev mà không chặn Google");
+  if ((await nhanChan(d, "vi-du.vn")).includes("noindex")) bao(d, "mở qua tên miền thật mà bị chặn Google");
+}
 
 console.log(
   `Đã kiểm ${trang.size} trang, ${anhChiaSe.size} ảnh chia sẻ. Cho lên Google: ${choPhep.length}, sitemap: ${sitemap.length}.`,
