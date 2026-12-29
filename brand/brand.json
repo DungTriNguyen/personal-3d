@@ -1,7 +1,205 @@
 {
-    "name": "Ra Hình",
-    "letter": "r",
-    "ink": "#3a1a3a",
-    "accent": "#a4dc3f",
-    "ground": "#e6e7e4"
+  "id": "khac",
+  "status": "chosen",
+  "name": "Khắc",
+  "tagline": "Khắc tên bạn vào ánh sáng",
+  "positioning": "Đèn và đồ khắc tên, trang trọng",
+  "meaning": "Khắc là chạm chữ lên món đồ, cũng là một khắc muốn giữ lại. Dấu trăng của chữ ắ là đĩa đèn dầu, dấu sắc là ngọn lửa.",
+  "symbol": "Đĩa đèn dầu và một ngọn lửa, tách ra từ hai cái dấu của chữ ắ. Ít nét nên khắc được xuống đáy từng món.",
+  "colors": [
+    {
+      "name": "Đêm",
+      "use": "Nền trang, nền ảnh",
+      "hex": "#17100d",
+      "text": "#efe3cf"
+    },
+    {
+      "name": "Sơn son",
+      "use": "Nút bấm, bao bì, dịp lễ",
+      "hex": "#a4231a",
+      "text": "#fff4e4"
+    },
+    {
+      "name": "Giấy ngà",
+      "use": "Chữ trên nền tối",
+      "hex": "#efe3cf",
+      "text": "#221612"
+    },
+    {
+      "name": "Lửa",
+      "use": "Chỉ dùng cho ngọn lửa",
+      "hex": "#ffc65c",
+      "text": "#221612"
+    }
+  ],
+  "defaultTheme": "dem",
+  "themes": {
+    "dem": {
+      "label": "Đêm",
+      "scheme": "dark",
+      "tokens": {
+        "then": "#17100d",
+        "son": "#a4231a",
+        "son-dam": "#7c1d16",
+        "trung": "#efe3cf",
+        "lua": "#ffc65c",
+        "nen": "#17100d",
+        "o": "#211713",
+        "chu": "#efe3cf",
+        "phu": "#bda994",
+        "ke": "#3a2a23",
+        "ke-dam": "#6e5a4d",
+        "nhan": "#a4231a",
+        "tren-nhan": "#fff4e4",
+        "vien-focus": "#ffc65c",
+        "hop": "#211713",
+        "man": "rgba(8,4,3,.72)",
+        "f-d": "\"Viaoda Libre\",Georgia,serif",
+        "f-b": "Commissioner,\"Segoe UI\",sans-serif",
+        "bo-nut": "2px",
+        "bo-o": "2px",
+        "bo-hop": "3px",
+        "le": "clamp(20px,5vw,80px)"
+      }
+    },
+    "son": {
+      "label": "Sơn son",
+      "scheme": "dark",
+      "tokens": {
+        "nen": "#5e130d",
+        "o": "#6d1a13",
+        "chu": "#fbeedb",
+        "phu": "#e6bfa9",
+        "ke": "#7f2b22",
+        "ke-dam": "#b4685c",
+        "nhan": "#efe3cf",
+        "tren-nhan": "#43100b",
+        "hop": "#4d0f0a",
+        "vien-focus": "#ffd98f"
+      }
+    },
+    "nga": {
+      "label": "Giấy ngà",
+      "scheme": "light",
+      "tokens": {
+        "nen": "#efe3cf",
+        "o": "#f8f0e1",
+        "chu": "#221612",
+        "phu": "#6a5447",
+        "ke": "#d9c8ad",
+        "ke-dam": "#a08c78",
+        "nhan": "#a4231a",
+        "tren-nhan": "#fff4e4",
+        "hop": "#f8f0e1",
+        "vien-focus": "#7c1d16"
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "family": "Viaoda Libre",
+      "weight": 400,
+      "file": [
+        "viaodalibre-regular.woff2"
+      ]
+    },
+    "body": {
+      "family": "Commissioner",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "file": [
+        "commissioner.woff2"
+      ]
+    },
+    "engraving": {
+      "note": "Chữ in lên món đồ. Phông gốc quá mảnh để in, nên phải làm dày nét trước khi dựng khối.",
+      "minStrokeMm": 0.8,
+      "large": {
+        "family": "Viaoda Libre",
+        "weight": 400,
+        "addStrokeEm": 0.028,
+        "minCapHeightMm": 15,
+        "stackedMarkShiftEm": 0.02
+      },
+      "small": {
+        "family": "Commissioner",
+        "weight": 600,
+        "addStrokeEm": 0,
+        "minCapHeightMm": 7
+      },
+      "symbolMinWidthMm": 10
+    },
+    "license": "SIL Open Font License 1.1"
+  },
+  "logo": {
+    "main": {
+      "minWidthPx": 160,
+      "minWidthMm": 40,
+      "file": "logo/svg/logo-khac-<nen>.svg"
+    },
+    "small": {
+      "minWidthPx": 80,
+      "minWidthMm": 20,
+      "file": "logo/svg/logo-khac-ban-nho-<nen>.svg"
+    },
+    "tiny": {
+      "minWidthPx": 56,
+      "minWidthMm": 14,
+      "file": "logo/svg/logo-khac-ban-rat-nho-<nen>.svg"
+    }
+  },
+  "logoBackgrounds": {
+    "nen-toi": {
+      "text": "#efe3cf",
+      "accent": "#ffc65c",
+      "sample": "#17100d"
+    },
+    "nen-sang": {
+      "text": "#221612",
+      "accent": "#a4231a",
+      "sample": "#efe3cf"
+    },
+    "nen-son": {
+      "text": "#fff4e4",
+      "accent": "#ffc65c",
+      "sample": "#a4231a"
+    }
+  },
+  "voice": {
+    "rules": [
+      "Ít lời. Mỗi câu một ý, nói về món đồ, ánh sáng và cái tên.",
+      "Trang trọng mà gần: xưng shop, gọi bạn.",
+      "Nói rõ cách làm và giới hạn của món, không khen suông."
+    ],
+    "examples": {
+      "Đầu trang": "Khắc tên bạn vào ánh sáng",
+      "Tả món": "Tắt đèn, chụp đèn trơn như mọi chiếc khác. Bật lên, tên bạn hiện ra.",
+      "Dặn khách": "Bạn soát từng dấu, chỉnh cỡ chữ. Chưa ưng thì sửa tiếp.",
+      "Nút bấm": "Đặt chiếc đèn này"
+    },
+    "avoid": [
+      "sang trọng",
+      "đẳng cấp",
+      "siêu đẹp",
+      "giá sốc"
+    ]
+  },
+  "photography": "Nền tối, một nguồn sáng ấm. Với đèn, chụp hai tấm cùng một chỗ đặt máy: lúc tắt và lúc bật. Món không phải đèn thì đặt trên gỗ sẫm hoặc vải đỏ son, rọi một đèn từ bên trái.",
+  "packaging": [
+    "Hộp carton nâu đen, tem tròn đỏ son in biểu tượng.",
+    "Thẻ treo giấy ngà, một mặt logo, một mặt tên khách.",
+    "Đáy món khắc chìm biểu tượng."
+  ],
+  "nameCheck": {
+    "checkedOn": "2026-12-29",
+    "domainsTaken": [
+      "khac.vn",
+      "khac.com.vn",
+      "khac.com"
+    ],
+    "trademark": "Chưa thấy nhãn nào chỉ gồm chữ \"Khắc\". Có vài nhãn chứa chữ này: Khắc Duy (nhóm 30, 35), Khắc Trung (nhóm 12), Hữu Khắc (nhóm 6, 20), Khoảnh Khắc (nhóm 42, đã hết hạn)."
+  }
 }

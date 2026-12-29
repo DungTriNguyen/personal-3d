@@ -8,3 +8,5 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+# Các bộ nhận diện lưu riêng trên máy, không đưa lên repo công khai
+/nhan-dien/
