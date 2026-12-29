@@ -3,14 +3,15 @@
 import { useState, type FormEvent } from "react";
 import { CO_SAN, soanTinRieng, type YeuCauRieng } from "@/domain/tin-nhan";
 import { moNhanTin } from "@/features/nhan-tin";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 
 const TRONG: YeuCauRieng = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: null };
 
 /** Vài ô để khách khỏi quên thông tin. Web chỉ ghép thành lời nhắn, không gửi đi đâu. */
 export function FormRieng() {
   const [y, datY] = useState(TRONG);
-  const t = chu.lamRieng;
+  const nn = useNn();
+  const t = useChu().lamRieng;
   const o = (ten: Exclude<keyof YeuCauRieng, "coSan">) => ({
     name: ten,
     value: y[ten],
@@ -19,7 +20,7 @@ export function FormRieng() {
   });
   const gui = (e: FormEvent) => {
     e.preventDefault();
-    moNhanTin(soanTinRieng(y));
+    moNhanTin(soanTinRieng(y, nn));
   };
   const nhan = "grid content-start gap-2 text-[.95rem] font-semibold";
 

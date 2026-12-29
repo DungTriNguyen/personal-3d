@@ -4,7 +4,9 @@
  */
 import { existsSync } from "node:fs";
 import { get } from "node:http";
+import { duongTheo, laChuViet, NGON_NGU, tachNgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
+import { thuongHieu } from "@/shared/config/brand";
 import { DS_TRANG } from "@/shared/config/trang-thong-tin";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -25,18 +27,15 @@ const the = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => boMa
 const meta = (html: string, ten: string) =>
   the(html, new RegExp(`<meta (?:name|property)="${ten}" content="([^"]*)"`, "g"));
 
+/** Chỉ mở từ trang chủ: bản tiếng Anh cũng phải có link dẫn tới thì Google mới tìm ra. */
 type Trang = { duong: string; html: string; chan: boolean };
 const trang = new Map<string, Trang>();
 const hang = ["/"];
 const thay = new Set(hang);
 
-while (hang.length) {
-  const duong = hang.shift()!;
+async function mo(duong: string) {
   const r = await fetch(GOC + duong, { redirect: "manual" });
-  if (r.status !== 200) {
-    bao(duong, `trả về ${r.status}, có link trong web trỏ tới`);
-    continue;
-  }
+  if (r.status !== 200) return bao(duong, `trả về ${r.status}, có link trong web trỏ tới`);
   const html = await r.text();
   const robots = [...meta(html, "robots"), r.headers.get("x-robots-tag") ?? ""].join(",");
   trang.set(duong, { duong, html, chan: robots.includes("noindex") });
@@ -49,15 +48,44 @@ while (hang.length) {
     }
   }
 }
+while (hang.length) await Promise.all(hang.splice(0, 8).map(mo));
 
-for (const d of [
-  ...(await getKho().dsMon()).map((m) => `/mon/${m.slug}`),
-  ...(await getKho().dsDip()).map((x) => `/chu-de/${x.slug}`),
-  ...(await getKho().dsBai()).map((x) => `/goi-y/${x.slug}`),
-  ...(await getKho().dsChinhSach()).map((x) => `/chinh-sach/${x.slug}`),
+for (const goc of [
+  "/",
+  "/mon",
+  ...(await getKho("vi").dsMon()).map((m) => `/mon/${m.slug}`),
+  ...(await getKho("vi").dsDip()).map((x) => `/chu-de/${x.slug}`),
+  ...(await getKho("vi").dsBai()).map((x) => `/goi-y/${x.slug}`),
+  ...(await getKho("vi").dsChinhSach()).map((x) => `/chinh-sach/${x.slug}`),
   ...DS_TRANG.map((x) => `/${x}`),
 ])
-  if (!thay.has(d)) bao(d, "không trang nào dẫn tới, khách và Google không tìm ra");
+  for (const d of NGON_NGU.map((nn) => duongTheo(nn, goc)))
+    if (!thay.has(d)) bao(d, "không trang nào dẫn tới, khách và Google không tìm ra");
+
+/** Chữ khách thấy trên trang tiếng Anh, bỏ phần đã ghi rõ là tiếng Việt, tên thương hiệu, tên mẫu và câu chúc. */
+const duocGiu = [
+  thuongHieu.ten,
+  ...(await getKho("vi").dsMon()).map((m) => m.khac.goiY),
+  ...(await getKho("en").dsBai()).flatMap((x) => x.khac?.nhom.flatMap((n) => n.cau) ?? []),
+].sort((a, b) => b.length - a.length);
+const chuViet = (html: string) =>
+  duocGiu
+    .reduce(
+      (s, x) => s.replaceAll(x, ""),
+      boMa(html)
+        .replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
+        .replace(/<(\w+)[^>]* lang="vi"[^>]*>[\s\S]*?<\/\1>/g, "")
+        .replace(
+          /<[^>]*>/g,
+          (t) =>
+            [...t.matchAll(/ (?:alt|aria-label|title|placeholder|content)="([^"]*)"/g)]
+              .map((m) => `|${m[1]}`)
+              .join("") + "|",
+        ),
+    )
+    .split("|")
+    .map((x) => x.trim())
+    .filter(laChuViet);
 
 const trungLap = new Map<string, string>();
 const anhChiaSe = new Set<string>();
@@ -81,10 +109,20 @@ for (const { duong, html } of trang.values()) {
   const h1 = the(html, /<h1[\s>]([\s\S]*?)<\/h1>/g).length;
   if (h1 !== 1) bao(duong, `cần đúng một h1, đang có ${h1}`);
   const chuan = the(html, /<link rel="canonical" href="([^"]*)"/g);
+  const { nn, duong: duongGoc } = tachNgonNgu(duong);
   const dung = SITE + (duong === "/" ? "" : duong);
   if (chuan.length !== 1 || chuan[0]!.replace(/\/$/, "") !== dung)
     bao(duong, `địa chỉ chuẩn là ${chuan.join(", ")}, phải là ${dung}`);
-  if (!/<html lang="vi"/.test(html)) bao(duong, "thiếu lang=vi");
+  if (!html.includes(`<html lang="${nn}"`)) bao(duong, `thiếu lang=${nn}`);
+  const banKhac = new Map(
+    [...html.matchAll(/<link rel="alternate" hrefLang="([^"]*)" href="([^"]*)"/gi)].map((m) => [m[1]!, m[2]!]),
+  );
+  for (const [ma, x] of [...NGON_NGU.map((x) => [x, x] as const), ["x-default", "vi"] as const]) {
+    const can = (SITE + duongTheo(x, duongGoc)).replace(/\/$/, "");
+    if (banKhac.get(ma)?.replace(/\/$/, "") !== can) bao(duong, `hreflang ${ma} là ${banKhac.get(ma)}, phải là ${can}`);
+    if (!trang.has(duongTheo(x, duongGoc))) bao(duong, `chưa có bản ${x}`);
+  }
+  if (nn === "en") for (const x of new Set(chuViet(html))) bao(duong, `còn chữ tiếng Việt: ${x.slice(0, 80)}`);
   if (!meta(html, "viewport")[0]?.includes("width=device-width")) bao(duong, "thiếu viewport cho điện thoại");
   const og = meta(html, "og:image");
   if (!og.length) bao(duong, "thiếu ảnh chia sẻ");
@@ -122,12 +160,18 @@ if (/^Disallow: \S/m.test(robots)) bao("/robots.txt", "đang chặn trang, chặ
 if (THAT !== robots.includes("Sitemap:"))
   bao("/robots.txt", THAT ? "thiếu dòng Sitemap" : "bản preview không được ghi Sitemap");
 
-const xem = await fetch(`${GOC}/xem/bang-ten-de-ban?ten=An`);
-if (!xem.headers.get("x-robots-tag")?.includes("noindex")) bao("/xem", "thiếu X-Robots-Tag: noindex");
-if (!meta(await (await fetch(`${GOC}/danh-sach`)).text(), "robots")[0]?.includes("noindex"))
-  bao("/danh-sach", "danh sách riêng của từng khách mà cho lên Google");
-const khongCo = await fetch(`${GOC}/trang-khong-co`);
-if (khongCo.status !== 404) bao("/trang-khong-co", `trả về ${khongCo.status}, phải là 404`);
+for (const nn of NGON_NGU) {
+  const o = (d: string) => fetch(GOC + duongTheo(nn, d));
+  const xem = duongTheo(nn, "/xem");
+  if (!(await o("/xem/bang-ten-de-ban?ten=An")).headers.get("x-robots-tag")?.includes("noindex"))
+    bao(xem, "thiếu X-Robots-Tag: noindex");
+  if (!meta(await (await o("/danh-sach")).text(), "robots")[0]?.includes("noindex"))
+    bao(duongTheo(nn, "/danh-sach"), "danh sách riêng của từng khách mà cho lên Google");
+  for (const d of ["/trang-khong-co", "/mon/khong-co", "/chu-de/khong-co"]) {
+    const { status } = await o(d);
+    if (status !== 404) bao(duongTheo(nn, d), `trả về ${status}, phải là 404`);
+  }
+}
 
 /** Địa chỉ xem thử workers.dev phải chặn Google ở cả trang lẫn ảnh, tên miền thật thì không được chặn nhầm. */
 const nhanChan = (duong: string, host: string) =>

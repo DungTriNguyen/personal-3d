@@ -1,8 +1,21 @@
+import type { Rong } from "./chu-giao-dien";
+
 /**
- * Chữ của các trang chỉ máy chủ vẽ. Tách khỏi chu-giao-dien.ts để điện thoại không phải tải kèm.
+ * Chữ của các trang chỉ máy chủ vẽ, bản tiếng Việt. Bản tiếng Anh ở chu-trang.en.ts. Tách khỏi chu-giao-dien.ts để điện thoại không phải tải kèm.
  * Con số cam kết lấy từ dieu-khoan.json, truyền vào qua tham số.
  */
-export const chuTrang = {
+export const chuTrangVi = {
+  trangChu: {
+    moTa: "Hộp trang sức, chân nến, bình hoa, bảng tên, móc khóa in 3D khắc tên. Gõ tên là thấy ngay trên món, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
+  },
+  tatCaMon: {
+    tieuDe: "Đồ in 3D khắc tên theo yêu cầu",
+    moTa: "Tất cả món khắc tên được: bảng tên, hộp trang sức, chân nến, bình hoa, móc khóa, chữ Phúc. Mỗi món có giá, cỡ, số ngày làm và ô gõ tên để xem thử.",
+  },
+  xem: {
+    moTa: (ten: string) =>
+      `Bản xem thử ${ten.toLowerCase()} với tên, kiểu khắc và màu đã chọn. Mở link là thấy đúng bản này, có mã đối chiếu để nhắn shop.`,
+  },
   cachDat: {
     tieuDe: "Cách đặt một món khắc tên",
     moDau:
@@ -130,3 +143,5 @@ export const chuTrang = {
     ta: "Lưu trên máy này, không cần tài khoản. Gửi shop một lần cho cả danh sách.",
   },
 } as const;
+
+export type ChuTrang = Rong<typeof chuTrangVi>;

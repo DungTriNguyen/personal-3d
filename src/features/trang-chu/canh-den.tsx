@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
 import type { CanhDen as Canh } from "@/domain/mon";
 import { soanTinHoi } from "@/domain/tin-nhan";
 import { NutNhan } from "@/features/nhan-tin";
 import { ChupDen, datTen, useTen, type KieuChuDen } from "@/features/thu-chu";
-import { chu } from "@/shared/config/chu-giao-dien";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
+import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
+import { LienKet } from "@/shared/ui/lien-ket";
 
 type Props = {
   canh: { doc: Canh; ngang: Canh };
@@ -23,7 +23,8 @@ export function CanhDen({ canh, den, bangTen }: Props) {
   const ten = useTen();
   const [kieu, datKieu] = useState<KieuChuDen>("sam");
   const [tat, datTat] = useState(false);
-  const t = chu.trangChu;
+  const nn = useNn();
+  const t = useChu().trangChu;
 
   return (
     <section data-mau="dem" className="canh">
@@ -70,12 +71,12 @@ export function CanhDen({ canh, den, bangTen }: Props) {
             </button>
           </div>
           <div className="flex flex-col gap-x-6 gap-y-3 md:flex-row md:flex-wrap md:items-center">
-            <Link href={`/mon/${bangTen.slug}`} className="nut nut-son">
+            <LienKet href={`/mon/${bangTen.slug}`} className="nut nut-son">
               {t.khacLenBangTen}
-            </Link>
+            </LienKet>
             <p className="flex flex-wrap items-center gap-x-2 text-phu">
               {t.denDangThu}
-              <NutNhan loi={soanTinHoi(den)} className="min-h-11 underline underline-offset-4">
+              <NutNhan loi={soanTinHoi(den, nn)} className="min-h-11 underline underline-offset-4">
                 {t.baoKhiCoDen}
               </NutNhan>
             </p>

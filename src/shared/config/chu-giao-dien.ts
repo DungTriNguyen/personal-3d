@@ -1,8 +1,9 @@
 /**
- * Chữ của giao diện, gom một nơi để sửa lời hoặc thêm tiếng Anh sau này.
+ * Chữ của giao diện, bản tiếng Việt. Bản tiếng Anh ở chu-giao-dien.en.ts, thiếu câu nào là không build được.
  * Tên món, giá, lời tả nằm ở src/content/, không để ở đây.
+ * Máy chủ lấy chữ qua chuTheo(nn), trình duyệt lấy qua useChu().
  */
-export const chu = {
+export const chuVi = {
   chung: {
     boQua: "Tới nội dung chính",
     nhanShop: "Nhắn shop",
@@ -11,6 +12,7 @@ export const chu = {
     dong: "Đóng",
     moMenu: "Mở thực đơn",
     doiGiaoDien: { sang: "Đổi sang giao diện sáng", toi: "Đổi sang giao diện tối" },
+    doiNgonNgu: { nhan: "Ngôn ngữ", ten: "English", gon: "EN", ta: "Read this page in English" },
     menu: "Thực đơn",
     giupDo: "Đặt hàng",
     dieuHuong: "Chính",
@@ -116,6 +118,7 @@ export const chu = {
       "Ảnh do người vẽ mẫu chụp, bản in của họ nên chưa có phần khắc tên, màu cũng có thể khác. Shop sẽ thay bằng ảnh món shop in.",
     chuaNhan: "Mẫu này đang in thử, chưa nhận đặt.",
     denHuongDan: "Gõ chữ là chữ hiện trên chụp. Tắt đèn là chữ lặn.",
+    phienTa: (chu: string, kieu: string, chat: string) => `Chữ “${chu}”, ${kieu.toLowerCase()}, ${chat.toLowerCase()}`,
     phienHuongDan: "Hình dựng trên máy. Rê chuột qua chữ để rọi đèn. Món thật có vân lớp in.",
   },
   ghiCong: {
@@ -206,3 +209,12 @@ export const chu = {
     nhan: "Nhắn shop",
   },
 } as const;
+
+/** Đổi chữ cụ thể thành kiểu string, giữ nguyên tên khóa, số tham số và số phần tử. */
+export type Rong<T> = T extends string
+  ? string
+  : T extends (...a: infer A) => infer R
+    ? (...a: A) => Rong<R>
+    : { readonly [K in keyof T]: Rong<T[K]> };
+
+export type Chu = Rong<typeof chuVi>;

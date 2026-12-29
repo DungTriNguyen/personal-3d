@@ -21,7 +21,7 @@ const that = { demo: false, ngayInThu: "2027-01-10" };
 
 describe("dữ liệu đang dùng", () => {
   it("qua hết phần kiểm, và ẩn dịp chưa đủ 3 món", async () => {
-    expect((await getKho().dsDip()).length).toBeGreaterThanOrEqual(5);
+    expect((await getKho("vi").dsDip()).length).toBeGreaterThanOrEqual(5);
     const con2 = mon.filter((m) => m.dip.includes("den") && m.trangThai === "nhan-dat").slice(2);
     const it2 = taoKho({
       ...tho,
@@ -31,10 +31,10 @@ describe("dữ liệu đang dùng", () => {
     expect(await it2.dip("den")).toBeNull();
   });
   it("mẫu của người khác thì ghi đủ tác giả, link gốc và giấy phép cho bán, cho sửa", async () => {
-    for (const m of await getKho().dsMon()) expect(Boolean(m.thietKe)).toBe(m.quyenThietKe === "giay-phep-ban");
+    for (const m of await getKho("vi").dsMon()) expect(Boolean(m.thietKe)).toBe(m.quyenThietKe === "giay-phep-ban");
   });
   it("món có điện chưa có giấy thì chỉ ở trạng thái sắp có", async () => {
-    for (const m of await getKho().dsMon()) if (m.coDien && !m.hopQuy) expect(m.trangThai).toBe("sap-co");
+    for (const m of await getKho("vi").dsMon()) if (m.coDien && !m.hopQuy) expect(m.trangThai).toBe("sap-co");
   });
 });
 
@@ -76,7 +76,9 @@ describe("mẫu lấy theo giấy phép", () => {
 
 describe("bài viết và chính sách", () => {
   it("điền con số từ dieu-khoan.json, không để sót dấu ngoặc", async () => {
-    const chu = JSON.stringify(await Promise.all([getKho().dsChinhSach(), getKho().dsBai(), getKho().hoiDap()]));
+    const chu = JSON.stringify(
+      await Promise.all([getKho("vi").dsChinhSach(), getKho("vi").dsBai(), getKho("vi").hoiDap()]),
+    );
     expect(chu).not.toMatch(/\{\w+\}/);
     expect(chu).toContain(`cọc ${dieuKhoan.datCocPhanTram}%`);
     const sai = [{ ...hoiDap[0], dap: "Shop bảo hành {baoHanh} ngày cho mọi món." }];
@@ -98,6 +100,9 @@ describe("địa chỉ cũ", () => {
     writeFileSync(`${thuMuc}/mon.json`, JSON.stringify([{ slug: "moi", slugCu: ["cu"] }]));
     for (const t of ["chu-de", "goi-y", "chinh-sach"])
       writeFileSync(`${thuMuc}/${t}.json`, JSON.stringify([{ slug: "tet" }]));
-    expect(diaChiCu(thuMuc)).toEqual([{ source: "/mon/cu", destination: "/mon/moi", permanent: true }]);
+    expect(diaChiCu(thuMuc)).toEqual([
+      { source: "/mon/cu", destination: "/mon/moi", permanent: true },
+      { source: "/en/mon/cu", destination: "/en/mon/moi", permanent: true },
+    ]);
   });
 });

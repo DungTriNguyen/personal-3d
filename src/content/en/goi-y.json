@@ -1,0 +1,144 @@
+{
+  "tan-gia-nen-tang-gi": {
+    "ten": "What to give for a housewarming",
+    "tieuDe": "What to give for a housewarming",
+    "moDau": "Decide how much you want to spend first, then pick the item. This guide has four budgets, with items that fit each one and ideas for what to engrave.",
+    "seo": {
+      "tieuDe": "Housewarming gift ideas by budget",
+      "moTa": "Housewarming gifts under 100,000, 200,000 and 300,000 VND, plus larger group gifts. With ideas for the engraving and what to ask about before you buy."
+    },
+    "anhBia": {
+      "ta": "Box lid seen from above, triangle lattice with hexagons inside"
+    },
+    "muc": [
+      {
+        "de": "Two questions first",
+        "doan": [
+          "Do they already have everything? New homes tend to collect the same glasses, clocks and pictures. One tactful question saves you from adding another.",
+          "Is the home large or small? In a small flat, something for a table or a wall works better than something that stands on the floor."
+        ]
+      },
+      {
+        "de": "Under 100,000 VND: small, goes with another gift",
+        "doan": [
+          "A name keychain suits the new set of house keys. Make one for each person in the home, each with their own name."
+        ]
+      },
+      {
+        "de": "100,000 to 200,000 VND: for a table or a door",
+        "doan": [
+          "This is enough for something they see every day. The good fortune charm with the family name hangs on the door. The lotus and the honeycomb holder go on the dining table with an LED tealight. A name plate stands on the TV shelf or a desk at home."
+        ]
+      },
+      {
+        "de": "200,000 to 300,000 VND: something they will keep",
+        "doan": [
+          "The set of six coasters comes out whenever guests visit. The self-watering planter suits busy people and only needs a refill every few days. The heart vase carries a message and is ready to use with dried flowers."
+        ]
+      },
+      {
+        "de": "Over 300,000 VND: a group gift",
+        "doan": [
+          "If the whole office or a group of friends chips in, choose a large box. The Kumiko lid box is already divided for small things. The classic jewellery box has a large frame on the lid for the family name.",
+          "If you want something we do not list, such as a house number sign or a key rack in the right size, message us for a custom piece."
+        ],
+        "dan": {
+          "ten": "Tell us about the custom item you need"
+        }
+      },
+      {
+        "de": "What to engrave",
+        "y": [
+          "The family name: Nhà họ Trần, The Nguyen Family.",
+          "The couple's names: Lan & Huy.",
+          "The house number or the moving date: 12/5 or 20/1/2027.",
+          "A short wish, two to five words."
+        ],
+        "dan": {
+          "ten": "Short housewarming wishes, see them on the item"
+        }
+      },
+      {
+        "de": "Ask before you give these",
+        "doan": [
+          "Many Vietnamese families avoid knives and sharp objects as housewarming gifts. Some are wary of mirrors or clocks. Every family is different, so if you are unsure, ask someone close to them.",
+          "The same goes for items for the family altar. It is better to let them choose those themselves."
+        ]
+      },
+      {
+        "de": "How far ahead to order",
+        "doan": [
+          "The items above take 1 to 6 days to make, plus {giaoHangNgay} for delivery. Two weeks before the party is comfortable, even if you want changes to the approval image."
+        ],
+        "dan": {
+          "ten": "Order steps and lead time for each item"
+        }
+      }
+    ]
+  },
+  "loi-chuc-tan-gia": {
+    "ten": "Short housewarming wishes",
+    "tieuDe": "Short housewarming wishes that fit an engraving",
+    "moDau": "Engraved text has to be short, so the letters stay large enough to read from across the room. Pick a phrase below to see how it looks on the item.",
+    "seo": {
+      "tieuDe": "Short housewarming wishes to engrave",
+      "moTa": "Short housewarming wishes in English and Vietnamese for friends, family and colleagues. Pick one to see it on a box, a vase or a charm, plus longer card texts."
+    },
+    "anhBia": {
+      "ta": "Round red disc with the good fortune character in bronze, hanging from a ring"
+    },
+    "khac": {
+      "nhom": [
+        {
+          "ten": "Traditional Vietnamese blessings",
+          "cau": ["Gia đạo bình an", "An cư lạc nghiệp", "Tân gia đại cát", "Vạn sự như ý", "Phúc lộc đầy nhà"]
+        },
+        {
+          "ten": "Warm and simple",
+          "cau": ["Home sweet home", "Bless this home", "New home, new joy", "Good to be home", "Love lives here"]
+        },
+        {
+          "ten": "With the family's names",
+          "cau": ["The Tran Family", "Lan & Huy's Home", "The Nguyens", "Home of Gao and Mit"]
+        },
+        {
+          "ten": "Funny, for close friends",
+          "cau": ["Ask us for the wifi", "Guests do the dishes", "Dinner is at seven", "Invite us for dinner"]
+        }
+      ]
+    },
+    "thiep": [
+      "Congratulations on your new home! May it always have a light on, a warm meal and someone waiting.",
+      "Welcome to your new place. We wish the whole family good health, good work and many reasons to come home early.",
+      "Congratulations, you two. From now on you can put a nail in any wall you like.",
+      "Warmest wishes to you and your family in your new home. May it always be a peaceful and happy one.",
+      "Congratulations on a place of your own. Once the boxes are gone, remember to invite us over."
+    ],
+    "muc": [
+      {
+        "de": "How much text is right",
+        "doan": [
+          "On the good fortune charm, the name plate and the vase, a phrase of three or four short words keeps the style with thick and thin strokes. The box lid is narrower, so the same phrase switches to a compact style and stays easy to read. If it is even longer, the site tells you to shorten it.",
+          "What the Vietnamese blessings mean: \"Gia đạo bình an\" wishes the whole household peace, \"An cư lạc nghiệp\" means settle in and work will go well, \"Tân gia đại cát\" wishes great luck to a new home, \"Vạn sự như ý\" hopes everything turns out as you wish, and \"Phúc lộc đầy nhà\" wishes a house full of good fortune. Put longer wishes on the card and engrave only the name on the item."
+        ]
+      },
+      {
+        "de": "Should your own name be on it",
+        "doan": [
+          "Keep the hosts' name as the main text. If you want them to remember who gave it, we can add your name in small letters on the bottom or the back. Just mention it in the chat."
+        ]
+      },
+      {
+        "de": "Before you decide",
+        "y": [
+          "Type every accent the way the hosts spell their name, for example Thuý or Thúy.",
+          "Leave out the year if it should stay on display all year round.",
+          "Read it out loud once. If it sounds awkward, choose another one."
+        ],
+        "dan": {
+          "ten": "No idea what to give? See ideas by budget"
+        }
+      }
+    ]
+  }
+}

@@ -46,11 +46,11 @@ describe("trang nào được lên Google", () => {
 
 describe("thứ tự món ở trang dịp", () => {
   it("trang Tết mở đầu bằng chữ Phúc", async () => {
-    expect((await getKho().monCuaDip("tet"))[0]?.slug).toBe("chu-phuc-khac-ten");
+    expect((await getKho("vi").monCuaDip("tet"))[0]?.slug).toBe("chu-phuc-khac-ten");
   });
   it("món sắp có luôn đứng sau món nhận đặt", async () => {
-    for (const d of await getKho().dsDip()) {
-      const tt = (await getKho().monCuaDip(d.slug)).map((m) => m.trangThai);
+    for (const d of await getKho("vi").dsDip()) {
+      const tt = (await getKho("vi").monCuaDip(d.slug)).map((m) => m.trangThai);
       expect(tt).toEqual([...tt].sort());
     }
   });

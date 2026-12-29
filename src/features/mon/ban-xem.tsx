@@ -1,20 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { dinhDangTien, tamTinh } from "@/domain/gia";
+import { ghiGia, tamTinh } from "@/domain/gia";
 import { linkXem, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
+import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
 import { useVuaMon } from "@/features/thu-chu";
-import { chu as loi } from "@/shared/config/chu-giao-dien";
+import { useChu, useNn } from "@/shared/lib/ngon-ngu";
+import { LienKet } from "@/shared/ui/lien-ket";
 import { useLuaChon } from "./dung-chon";
 import { HinhMon } from "./hinh-mon";
 import type { MonGon } from "./mon-gon";
 
 /** Bản xem thử mở từ link: để shop đối chiếu, hoặc để khách gửi cho người khác xem. */
 export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
+  const nn = useNn();
+  const loi = useChu();
   const { chon } = useLuaChon(mon);
   const { phong } = useVuaMon(chon.chu, mon.khac);
   const [baoTin, datBaoTin] = useState("");
@@ -24,7 +27,7 @@ export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
     [loi.mon.kieu, loi.kieuKhac[chon.kieu].ten],
     [loi.mon.mau, mau.ten],
     [loi.mon.soLuong, String(chon.soLuong)],
-    [sapCo ? loi.chung.giaDuKien : loi.mon.tamTinh, `${mon.giaTu ? "từ " : ""}${dinhDangTien(tamTinh(mon, chon))}`],
+    [sapCo ? loi.chung.giaDuKien : loi.mon.tamTinh, ghiGia(tamTinh(mon, chon), mon.giaTu, nn)],
     [loi.mon.maDoi, maDoiChieu(mon.ma, chon)],
   ];
 
@@ -49,15 +52,17 @@ export function BanXem({ mon, anhCho }: { mon: MonGon; anhCho?: ReactNode }) {
             className="nut nut-son sm:col-span-2"
             onClick={() =>
               moNhanTin(
-                sapCo ? soanTinHoi(mon) : soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon.slug, chon)),
+                sapCo
+                  ? soanTinHoi(mon, nn)
+                  : soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn),
               )
             }
           >
             {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}
           </button>
-          <Link className="nut nut-vien" href={`/mon/${mon.slug}?${thamSo(chon)}`} prefetch={false}>
+          <LienKet className="nut nut-vien" href={`/mon/${mon.slug}?${thamSo(chon)}`} prefetch={false}>
             {loi.xem.sua}
-          </Link>
+          </LienKet>
           <button
             type="button"
             className="nut nut-vien"

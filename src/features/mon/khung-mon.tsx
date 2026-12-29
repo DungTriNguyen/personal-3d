@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
-import { dinhDangTien, kepSoLuong, tamTinh } from "@/domain/gia";
+import { dinhDangTien, ghiGia, kepSoLuong, tamTinh } from "@/domain/gia";
 import { linkXem } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
+import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
 import { useVuaMon } from "@/features/thu-chu";
-import { chu as loi } from "@/shared/config/chu-giao-dien";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
+import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonSo } from "@/shared/ui/chon-so";
 import { useLuaChon } from "./dung-chon";
 import { HinhMon } from "./hinh-mon";
@@ -30,6 +31,8 @@ type Props = {
  * nên lúc bàn phím mở vẫn thấy chữ đổi theo. Màn rộng thì chia hai cột.
  */
 export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
+  const nn = useNn();
+  const loi = useChu();
   const { chon, dat } = useLuaChon(mon);
   const kq = useVuaMon(chon.chu, mon.khac);
   const o = useRef<HTMLInputElement>(null);
@@ -38,7 +41,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
   const [nutKhuat, datNutKhuat] = useState(false);
   const sapCo = mon.trangThai === "sap-co";
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
-  const tong = `${mon.giaTu ? "từ " : ""}${dinhDangTien(tamTinh(mon, chon))}`;
+  const tong = ghiGia(tamTinh(mon, chon), mon.giaTu, nn);
 
   useEffect(() => {
     if (!nutDat.current) return;
@@ -49,9 +52,9 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
 
   const gui = (e?: FormEvent) => {
     e?.preventDefault();
-    if (sapCo) return moNhanTin(soanTinHoi(mon));
+    if (sapCo) return moNhanTin(soanTinHoi(mon, nn));
     if (kq.loi) return o.current?.focus();
-    moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + linkXem(mon.slug, chon)));
+    moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
   };
 
   const baoLoi =
@@ -101,7 +104,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than }: Props) {
                   <label key={k.id} className="o-chon">
                     <input type="radio" name="kieu" checked={chon.kieu === k.id} onChange={() => dat({ kieu: k.id })} />
                     <span>{loi.kieuKhac[k.id].ten}</span>
-                    {k.cong > 0 && <small className="text-phu tabular-nums">+{dinhDangTien(k.cong)}</small>}
+                    {k.cong > 0 && <small className="text-phu tabular-nums">+{dinhDangTien(k.cong, nn)}</small>}
                   </label>
                 ))}
               </div>

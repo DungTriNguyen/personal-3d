@@ -28,6 +28,9 @@ src/app → src/data → src/content/*.json
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `thu-chu` và `trang-chu` là phần riêng của thương hiệu, còn lại dùng chung được.
 - `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
+- **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
+- Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
+- Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
 - Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
 

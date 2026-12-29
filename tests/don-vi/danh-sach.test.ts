@@ -59,7 +59,7 @@ describe("danh sách món đã lưu", () => {
       [mon("hop", "P3-07", 240000), mon("khoa", "P3-08", 55000, true)],
     );
     expect(tongTien(ds)).toBe(535000);
-    const tin = soanTinDanhSach(ds, "https://vi-du.vn");
+    const tin = soanTinDanhSach(ds, "https://vi-du.vn", "vi");
     expect(tin).toContain("đặt 2 món");
     expect(tin).toContain("Chữ: Nhà An. Khắc chìm, đen, số lượng 2");
     expect(tin).toContain("Chữ: mình gửi sau");

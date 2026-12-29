@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import { duongTheo, NGON_NGU } from "../src/domain/ngon-ngu";
 
-/** Địa chỉ cũ ghi ở slugCu trong dữ liệu, chuyển hướng vĩnh viễn sang địa chỉ mới. */
+/** Địa chỉ cũ ghi ở slugCu trong dữ liệu, chuyển hướng vĩnh viễn sang địa chỉ mới, ở cả hai ngôn ngữ. */
 type CoSlug = { slug: string; slugCu?: string[] };
 
 export function diaChiCu(goc = "src/content"): { source: string; destination: string; permanent: true }[] {
@@ -18,5 +19,11 @@ export function diaChiCu(goc = "src/content"): { source: string; destination: st
     ...cua(doc("chu-de.json"), "/chu-de"),
     ...cua(doc("goi-y.json"), "/goi-y"),
     ...cua(doc("chinh-sach.json"), "/chinh-sach"),
-  ];
+  ].flatMap((x) =>
+    NGON_NGU.map((nn) => ({
+      ...x,
+      source: duongTheo(nn, x.source),
+      destination: duongTheo(nn, x.destination),
+    })),
+  );
 }

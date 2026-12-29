@@ -1,11 +1,12 @@
 "use client";
 
 import { SO_LUONG_TOI_DA } from "@/domain/gia";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "./bieu-tuong";
 
 /** Nút bớt, thêm số lượng. */
 export function ChonSo({ nhan, so, dat }: { nhan: string; so: number; dat: (n: number) => void }) {
+  const chu = useChu();
   return (
     <div role="group" aria-label={nhan} className="inline-flex items-center border-[1.5px] border-ke-dam">
       <button

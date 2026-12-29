@@ -6,15 +6,21 @@ import {
   trangCamKetLenGoogle,
   trangChungLenGoogle,
 } from "@/domain/len-google";
+import { MAC_DINH, NGON_NGU } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
-import { diaChi } from "@/shared/lib/seo";
+import { cacBan, diaChi } from "@/shared/lib/seo";
 import { trangLenGoogle } from "@/shared/lib/seo-trang";
 import { duongDanAnh } from "@/shared/ui/anh";
 
-/** Chỉ có trang được lên Google. Ngày cập nhật là ngày sửa thật ghi trong dữ liệu, không phải ngày build. */
+type Muc = { duong: string; lastModified?: string; images?: string[] };
+
+/**
+ * Chỉ có trang được lên Google, mỗi trang một dòng cho từng ngôn ngữ.
+ * Ngày cập nhật là ngày sửa thật ghi trong dữ liệu, không phải ngày build.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const kho = getKho();
+  const kho = getKho(MAC_DINH);
   const [mon, dip, bai, chinhSach, khoan] = await Promise.all([
     kho.dsMon(),
     kho.dsDip(),
@@ -30,16 +36,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .map((x) => x.capNhat)
     .sort()
     .at(-1);
-  return [
-    ...(trangChungLenGoogle(mon) ? ["/", "/mon"].map((d) => ({ url: diaChi(d), lastModified: moiNhat })) : []),
+  const ds: Muc[] = [
+    ...(trangChungLenGoogle(mon) ? ["/", "/mon"].map((d) => ({ duong: d, lastModified: moiNhat })) : []),
     ...that.map((m) => ({
-      url: diaChi(`/mon/${m.slug}`),
+      duong: `/mon/${m.slug}`,
       lastModified: m.capNhat,
       images: m.anh.map((a) => diaChi(duongDanAnh(a, 1200))),
     })),
-    ...dipThat.map((d) => ({ url: diaChi(`/chu-de/${d.slug}`), lastModified: d.capNhat })),
-    ...bai.filter(baiLenGoogle).map((b) => ({ url: diaChi(`/goi-y/${b.slug}`), lastModified: b.capNhat })),
-    ...trang.filter((t) => t.len).map(({ d }) => ({ url: diaChi(`/${d}`), lastModified: trangThongTin[d].capNhat })),
-    ...(camKet ? chinhSach.map((c) => ({ url: diaChi(`/chinh-sach/${c.slug}`), lastModified: c.capNhat })) : []),
+    ...dipThat.map((d) => ({ duong: `/chu-de/${d.slug}`, lastModified: d.capNhat })),
+    ...bai.filter(baiLenGoogle).map((b) => ({ duong: `/goi-y/${b.slug}`, lastModified: b.capNhat })),
+    ...trang.filter((t) => t.len).map(({ d }) => ({ duong: `/${d}`, lastModified: trangThongTin[d].capNhat })),
+    ...(camKet ? chinhSach.map((c) => ({ duong: `/chinh-sach/${c.slug}`, lastModified: c.capNhat })) : []),
   ];
+  return ds.flatMap(({ duong, ...con }) =>
+    NGON_NGU.map((nn) => ({ url: diaChi(duong, nn), ...con, alternates: { languages: cacBan(duong) } })),
+  );
 }

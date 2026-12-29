@@ -1,16 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { LinkDanhSach } from "@/features/danh-sach";
-import { chu } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { Logo } from "@/shared/ui/logo";
+import { LienKet } from "@/shared/ui/lien-ket";
+import { NutNgonNgu } from "./nut-ngon-ngu";
 
 export type Muc = { ten: string; href: string };
 
 /** Thực đơn toàn màn hình trên điện thoại. Chọn xong thì tự đóng. */
 export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
+  const chu = useChu();
   const hop = useRef<HTMLDialogElement>(null);
   const dong = () => hop.current?.close();
   return (
@@ -37,13 +39,13 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
         <ul className="bien">
           {mon.map((m) => (
             <li key={m.href}>
-              <Link
+              <LienKet
                 href={m.href}
                 onClick={dong}
                 className="block border-b border-ke py-3 font-d text-[1.9rem] leading-tight"
               >
                 {m.ten}
-              </Link>
+              </LienKet>
             </li>
           ))}
         </ul>
@@ -51,12 +53,13 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
           onClick={dong}
           className="mx-(--le) flex min-h-14 items-center border-b border-ke text-[1.15rem] font-semibold"
         />
+        <NutNgonNgu className="mx-(--le) flex min-h-14 items-center border-b border-ke text-[1.15rem] font-semibold" />
         <ul aria-label={chu.chung.giupDo} className="grid grid-cols-2 gap-x-6 bien py-6">
           {trang.map((m) => (
             <li key={m.href}>
-              <Link href={m.href} onClick={dong} className="flex min-h-12 items-center text-[1.1rem]">
+              <LienKet href={m.href} onClick={dong} className="flex min-h-12 items-center text-[1.1rem]">
                 {m.ten}
-              </Link>
+              </LienKet>
             </li>
           ))}
         </ul>

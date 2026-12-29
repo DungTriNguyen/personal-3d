@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
 import { thamSo } from "@/domain/lien-ket";
+import { laChuViet } from "@/domain/ngon-ngu";
 import type { MonGon } from "@/features/mon";
 import { PhienKhac, useVuaMon } from "@/features/thu-chu";
-import { chu as loi } from "@/shared/config/chu-giao-dien";
+import { useChu } from "@/shared/lib/ngon-ngu";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
+import { LienKet } from "@/shared/ui/lien-ket";
 
 type Props = { mon: MonGon[]; nhom: { ten: string; cau: string[] }[] };
 
@@ -17,6 +18,7 @@ export function ChonLoiChuc({ mon, nhom }: Props) {
   const [slug, datSlug] = useState(mon[0]!.slug);
   const m = mon.find((x) => x.slug === slug) ?? mon[0]!;
   const kq = useVuaMon(cau, m.khac);
+  const loi = useChu();
   const t = loi.loiChuc;
   const bao =
     kq.loi?.loai === "ky-tu"
@@ -39,12 +41,12 @@ export function ChonLoiChuc({ mon, nhom }: Props) {
             phong={kq.phong}
             className="aspect-[2/1] lg:aspect-[16/10]"
           />
-          <NhanAnh loai="xem-thu" />
+          <NhanAnh loai="xem-thu" chu={loi} />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 px-(--le) lg:px-0">
-          <Link href={`/mon/${m.slug}?${thamSo(chon)}`} prefetch={false} className="nut nut-son max-sm:w-full">
+          <LienKet href={`/mon/${m.slug}?${thamSo(chon)}`} prefetch={false} className="nut nut-son max-sm:w-full">
             {t.mo}
-          </Link>
+          </LienKet>
           <p role="status" className="min-h-[1.6em] flex-1 text-[.95rem] text-phu">
             {bao}
           </p>
@@ -70,7 +72,9 @@ export function ChonLoiChuc({ mon, nhom }: Props) {
               {n.cau.map((c) => (
                 <label key={c} className="dong-chon">
                   <input type="radio" name="cau" checked={cau === c} onChange={() => datCau(c)} />
-                  <span className="font-d text-[1.45rem] leading-tight">{c}</span>
+                  <span lang={laChuViet(c) ? "vi" : undefined} className="font-d text-[1.45rem] leading-tight">
+                    {c}
+                  </span>
                 </label>
               ))}
             </div>

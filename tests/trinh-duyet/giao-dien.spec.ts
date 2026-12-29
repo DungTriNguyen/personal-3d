@@ -19,8 +19,8 @@ test("đổi sang sáng thì nhớ cho trang sau và lần sau", async ({ page }
   await expect.poll(() => mauThanh(page)).toBe("#efe3cf");
   await expect(page.locator("header img:visible")).toHaveAttribute("src", /nen-sang/);
 
-  await page.locator("header a[href='/cach-dat']").click();
-  await expect(page).not.toHaveURL(/\/mon$/);
+  await page.locator("header nav a[href='/cach-dat']").click();
+  await expect(page).toHaveURL(/\/cach-dat$/);
   expect(await mauNen(page)).toBe(SANG);
 
   await page.reload();

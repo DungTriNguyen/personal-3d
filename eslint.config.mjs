@@ -39,6 +39,7 @@ export default defineConfig([
       "no-restricted-imports": [
         "error",
         {
+          paths: [{ name: "next/link", message: "Dùng LienKet ở shared/ui/lien-ket để giữ ngôn ngữ đang xem." }],
           patterns: [
             { group: ["@/features/*/*"], message: "Chỉ dùng tính năng qua index.ts." },
             { group: ["@/content/*"], message: "Chỉ tầng data được đọc content." },
@@ -54,7 +55,10 @@ export default defineConfig([
       ],
     },
   },
-  { files: ["src/data/**", "tests/**", "scripts/**"], rules: { "no-restricted-imports": "off" } },
+  {
+    files: ["src/data/**", "src/shared/ui/lien-ket.tsx", "tests/**", "scripts/**"],
+    rules: { "no-restricted-imports": "off" },
+  },
   {
     files: ["src/**/*.tsx"],
     rules: {
