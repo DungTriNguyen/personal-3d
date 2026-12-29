@@ -257,14 +257,14 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 | Địa chỉ không có | Trả đúng 404, có `noindex` |
 | Địa chỉ cũ của món | Chuyển hướng 308 sang địa chỉ mới |
 | Tiêu đề, mô tả, giá, dữ liệu có cấu trúc | Có sẵn trong HTML, không đợi JavaScript |
-| Thiếu `SITE_URL` | Build dừng và báo lỗi |
+| Thiếu `SITE_URL` | Build dừng và báo lỗi. Riêng bản dựng thử của nhánh trên Cloudflare dùng giá trị tạm và chặn Google |
 | JavaScript của một trang tối giản | 137 KB nén |
 | Cỡ Worker | Khoảng 4,5 MB. [Giới hạn của Cloudflare](https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/) là 64 MB |
 
 **Bảy điều phải giữ**, rút từ lần thử và từ Time Machine:
 
 1. Trang công khai đều dựng sẵn lúc build. Chưa bật Cache Components.
-2. `SITE_URL` kiểm trong `next.config.ts` rồi ghi cứng lúc build. Nếu kiểm trong code trang thì build vẫn xanh mà web chạy ra lỗi 500, lần thử đầu đã gặp.
+2. `SITE_URL` kiểm lúc `next.config.ts` chạy, luật ở `scripts/bien-build.ts`, rồi ghi cứng lúc build. Bản của `main` thiếu biến thì build dừng, chỉ nhánh dựng thử trên Cloudflare được dùng giá trị tạm. Nếu kiểm trong code trang thì build vẫn xanh mà web chạy ra lỗi 500, lần thử đầu đã gặp.
 3. Chỉ đưa lên bằng `opennextjs-cloudflare deploy`. Dùng thẳng `wrangler deploy` thì các trang dựng sẵn không được chép vào bộ nhớ đệm.
 4. Bản đầu không có `proxy.ts`. OpenNext chạy được file này nhưng tự ghi là còn thử nghiệm. Khi thêm tiếng Anh thì làm như Time Machine và thử kỹ trước.
 5. Trang `/xem` đọc tên khách ở trình duyệt, không ép `force-static`, vì ép thì React báo lỗi khi mở trang.
@@ -559,6 +559,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Bản xem thử trên mạng (29/12/2026):** web chạy ở địa chỉ `workers.dev`, chặn Google. Gộp vào `main` thì Cloudflare tự đưa web lên. Nhánh chưa gộp được dựng thử, và thiếu biến thì tự dùng giá trị tạm. Bản của `main` thiếu biến vẫn dừng.
 - **Giai đoạn 2, phần trang (29/12/2026):** thêm cách đặt, hỏi đáp, liên hệ, làm riêng, danh sách đã lưu, bốn trang chính sách và hai bài gợi ý. Danh sách chỉ nằm trên máy khách, nhiều nhất 12 món. Các mức cọc, báo lỗi, sửa hình, giao hàng và hủy đơn là **bản nháp**, trang ghi rõ như vậy và chưa cho lên Google tới khi chủ shop xác nhận (`demo` trong `dieu-khoan.json`). JavaScript cả trang khoảng 174 KB nén. Còn chờ chủ shop: xác nhận chính sách, ảnh món thật, link liên hệ, nội dung trang về chúng tôi.
 - **Giai đoạn 1, phần code (29/12/2026):** xong khung web, trang chủ, trang tất cả món, 9 trang món, 6 trang dịp, link xem thử, sitemap, robots, bộ kiểm SEO và kiểm trình duyệt. Đo trên máy, trang chủ bản điện thoại: JavaScript 165 KB nén, tổng tải lần đầu khoảng 440 KB, không xê dịch bố cục. Trang chỉ đọc dữ liệu ở tầng `app/`. Thêm `monDau` để chọn món đứng đầu từng dịp. Còn chờ chủ shop: bảng thử in thật, ảnh món thật, link liên hệ.
 - **Tệp in thử (29/12/2026):** có bốn tệp STL cho bảng thử chữ xuyên sáng và cách in ở `docs/in-thu.md`. Tấm chữ sáng thêm hai dòng còn 0,6 và 1,0 mm để so. Chưa in, nên các số ở mục 6.1 vẫn là dự kiến.

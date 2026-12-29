@@ -36,6 +36,8 @@ Cloudflare tự build mỗi khi `main` có code mới. Hai biến dưới đây 
 
 Hai biến được ghi cứng vào trang lúc build, nên đổi xong phải build lại. Để `SITE_URL` là `localhost` thì web vẫn mở được, nhưng gửi link qua Zalo hay Facebook sẽ không có ảnh.
 
+Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến riêng. Thiếu biến thì bản thử tự dùng giá trị tạm và chặn Google. Riêng `main` thiếu biến thì build dừng.
+
 Địa chỉ `workers.dev` bật hay tắt theo `workers_dev` trong `wrangler.jsonc`. Bật tay trên Cloudflare thì lần đưa lên sau sẽ quay về giá trị trong tệp này.
 
 ## Thêm hoặc sửa món
