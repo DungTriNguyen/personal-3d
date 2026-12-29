@@ -106,7 +106,7 @@ export default async function TrangChu() {
           <ol className="mb-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {t.cacBuoc.map((b, i) => (
               <li key={b.de}>
-                <span className="font-d text-[2.4rem] leading-none text-lua" aria-hidden="true">
+                <span className="font-d text-[2.4rem] leading-none text-diem" aria-hidden="true">
                   {i + 1}
                 </span>
                 <h3 className="mt-1.5 mb-1.5">{b.de}</h3>

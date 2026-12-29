@@ -8,6 +8,7 @@ import { ChanTrang, DauTrang } from "@/features/khung-trang";
 import { HopNhanTin, ThanhDay } from "@/features/nhan-tin";
 import { chu } from "@/shared/config/chu-giao-dien";
 import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
+import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { diaChi } from "@/shared/lib/seo";
 import "./globals.css";
 
@@ -36,13 +37,16 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: mauTrinhDuyet, colorScheme: "dark", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: mauTrinhDuyet.toi, colorScheme: "dark light", viewportFit: "cover" };
 
 export default async function KhungWeb({ children }: { children: ReactNode }) {
   const kho = getKho();
   const [mon, dip, bai, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsBai(), kho.dsChinhSach()]);
   return (
-    <html lang="vi" className={`${phongDe.variable} ${phongThan.variable}`}>
+    <html lang="vi" className={`${phongDe.variable} ${phongThan.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN }} />
+      </head>
       <body>
         <a href="#noi-dung" className="nut nut-son absolute top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">
           {chu.chung.boQua}

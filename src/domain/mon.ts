@@ -150,7 +150,8 @@ export const dipSchema = z
     seo: seoSchema,
     slugCu: z.array(slugSchema).default([]),
     capNhat: ngaySchema,
-    bangMau: z.enum(BANG_MAU).default("dem"),
+    /** Trang dịp có bảng màu riêng thì giữ nguyên ở cả giao diện sáng và tối. Không có thì theo giao diện. */
+    bangMau: z.enum(BANG_MAU).optional(),
     anhBia: anhSchema,
     /** Món muốn đứng đầu trang dịp, theo thứ tự. Món khác xếp sau. */
     monDau: z.array(slugSchema).default([]),

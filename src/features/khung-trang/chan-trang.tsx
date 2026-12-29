@@ -39,7 +39,10 @@ type Props = { mon: MonDayDu[]; dip: DipDayDu[]; bai: Trang[]; chinhSach: Trang[
 export function ChanTrang({ mon, dip, bai, chinhSach }: Props) {
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
-    <footer className="bg-[color-mix(in_srgb,var(--then)_78%,black)] bien pt-16 pb-28 text-trung lg:pt-24 lg:pb-8">
+    <footer
+      data-mau="dem"
+      className="bg-[color-mix(in_srgb,var(--then)_78%,black)] bien pt-16 pb-28 text-trung lg:pt-24 lg:pb-8"
+    >
       <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.25fr_1.2fr_.9fr_1.2fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <h2 className={DE}>{thuongHieu.ten}</h2>

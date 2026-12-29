@@ -10,6 +10,7 @@ export const chu = {
     tatCaMon: "Tất cả món",
     dong: "Đóng",
     moMenu: "Mở thực đơn",
+    doiGiaoDien: { sang: "Đổi sang giao diện sáng", toi: "Đổi sang giao diện tối" },
     menu: "Thực đơn",
     giupDo: "Đặt hàng",
     dieuHuong: "Chính",

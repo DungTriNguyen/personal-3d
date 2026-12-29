@@ -34,7 +34,9 @@ Màu, chữ, cỡ logo và lời lẽ viết sẵn trong `brand.json`. Code đ�
 | Giấy ngà | `#efe3cf` | Chữ trên nền tối |
 | Lửa | `#ffc65c` | Chỉ dùng cho ngọn lửa và ánh đèn |
 
-Web có ba bảng màu: Đêm là mặc định, Sơn son (`data-mau="son"`), Giấy ngà (`data-mau="nga"`). Nút đỏ son so với nền Đêm chỉ chênh 2,5:1, nên nút luôn phải có chữ, không dùng nút đỏ chỉ có biểu tượng.
+Web có ba bảng màu: Đêm là mặc định, Sơn son (`data-mau="son"`), Giấy ngà (`data-mau="nga"`). Khách bấm sang giao diện sáng thì cả trang dùng bảng Giấy ngà (`data-giao-dien="sang"` ở thẻ `html`), riêng cảnh đèn, trang dịp nền đỏ và chân trang giữ màu cũ.
+
+Lửa quá nhạt trên giấy ngà (1,2:1), nên số bước, gạch dưới mục đang chọn và viền ô đang gõ dùng `--diem`: bằng Lửa ở hai bảng tối, thành nâu đồng `#8f5410` ở bảng Giấy ngà. Nút đỏ son so với nền Đêm chỉ chênh 2,5:1, nên nút luôn phải có chữ, không dùng nút đỏ chỉ có biểu tượng.
 
 ## Chữ
 

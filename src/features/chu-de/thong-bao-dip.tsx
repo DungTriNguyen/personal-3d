@@ -13,6 +13,7 @@ export function ThongBaoDip({ ds }: { ds: Dip[] }) {
   const d = luc === null ? undefined : xepDip(ds, luc).find((x) => trangThaiDip(x, luc) === "dang-nhan");
   return (
     <section
+      data-mau="dem"
       aria-label={chu.chung.thongBaoTen}
       className="bg-son-dam px-3 text-center text-[.9rem] leading-6 text-tren-nhan"
     >

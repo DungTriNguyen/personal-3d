@@ -26,10 +26,10 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
       <dialog
         ref={hop}
         aria-label={chu.chung.menu}
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-then text-trung"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-nen text-chu"
       >
         <div className="flex h-(--cao-dau) items-center justify-between bien">
-          <Logo className="h-9 w-auto" />
+          <Logo theoGiaoDien className="h-9 w-auto" />
           <button type="button" className="nut-tron -mr-2.5" aria-label={chu.chung.dong} onClick={dong}>
             <BieuTuong ten="x" className="size-7" />
           </button>

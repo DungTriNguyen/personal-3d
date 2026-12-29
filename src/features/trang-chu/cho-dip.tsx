@@ -13,7 +13,7 @@ type Dip = Pick<DipDayDu, "slug" | "ten" | "cauTa" | "ngayLe" | "moTu" | "hanDat
 export function ChoDip({ ds }: { ds: Dip[] }) {
   const [ro, datRo] = useState(0);
   return (
-    <section className="bg-son-dam bien doan text-tren-nhan">
+    <section data-mau="dem" className="bg-son-dam bien doan text-tren-nhan">
       <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-[6vw]">
         <div>
           <h2 className="mb-6 text-[clamp(1.9rem,3vw,2.6rem)]">{chu.trangChu.choDip}</h2>

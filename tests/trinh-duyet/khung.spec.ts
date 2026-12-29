@@ -45,10 +45,16 @@ for (const rong of RONG) {
   });
 }
 
-for (const rong of [390, 1440]) {
+for (const [rong, giaoDien] of [
+  [390, "toi"],
+  [1440, "toi"],
+  [390, "sang"],
+  [1440, "sang"],
+] as const) {
   for (const duong of TRANG) {
-    test(`tiếp cận ${rong} px ${duong}`, async ({ page }) => {
+    test(`tiếp cận ${rong} px, giao diện ${giaoDien} ${duong}`, async ({ page }) => {
       await page.setViewportSize({ width: rong, height: 900 });
+      await page.addInitScript((gd) => localStorage.setItem("p3-giao-dien", gd), giaoDien);
       await page.goto(duong, { waitUntil: "networkidle" });
       const kq = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"])
