@@ -5,7 +5,7 @@
     "tieuDe": "Quà tân gia khắc tên gia chủ",
     "cauTa": "Nhà mới, có tên người ở trong nhà.",
     "moDau": [
-      "Quà tân gia hay bị trùng: bộ ly, bộ chén, tranh treo tường. Món khắc tên thì không trùng được, vì chỉ nhà đó có. Bạn gõ tên gia chủ, xem thử ngay trên món rồi nhắn shop.",
+      "Quà tân gia hay bị trùng: bộ ly, bộ chén, tranh treo tường. Món khắc tên thì không trùng được, vì chỉ nhà đó có. Bạn gõ tên gia chủ, xem kiểu chữ rồi nhắn shop.",
       "Chưa chắc gia chủ thích gì thì chọn món dùng được mỗi ngày: bộ lót ly, chậu cây tự tưới, hộp đựng đồ nhỏ. Màu nâu gỗ và trắng ngà dễ hợp với nhiều kiểu nhà."
     ],
     "goiY": [
@@ -20,7 +20,7 @@
     ],
     "seo": {
       "tieuDe": "Quà tân gia khắc tên gia chủ",
-      "moTa": "Quà tân gia khắc tên gia chủ, số nhà hoặc họ gia đình: hộp Kumiko, hoa sen để nến, bộ lót ly, chữ Phúc. Gõ tên xem thử trên món rồi nhắn shop."
+      "moTa": "Quà tân gia khắc tên gia chủ, số nhà hoặc họ gia đình: hộp Kumiko, hoa sen để nến, bộ lót ly, chữ Phúc. Gõ tên xem kiểu chữ rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
     "anhBia": {
@@ -55,7 +55,7 @@
       "moTa": "Chữ Phúc, lồng đèn đỏ, hộp nữ trang khắc họ hoặc tên gia đình cho Tết. Gõ tên xem thử, nhắn shop trước hạn để kịp giao trước Tết."
     },
     "capNhat": "2026-12-29",
-    "bangMau": "son",
+    "bangMau": "tet",
     "anhBia": {
       "tep": "den-long-tet-1",
       "ta": "Lồng đèn in 3D sáng đỏ cam giữa tán lá trong phòng tối",
@@ -84,7 +84,7 @@
     ],
     "seo": {
       "tieuDe": "Quà Valentine khắc tên hai người",
-      "moTa": "Quà Valentine khắc tên hai người: hộp tim, chân nến trái tim, móc khóa tên. Gõ tên xem thử ngay trên món, shop gửi hình duyệt trước khi in."
+      "moTa": "Quà Valentine khắc tên hai người: hộp tim, chân nến trái tim, móc khóa tên. Gõ tên xem kiểu chữ, shop gửi hình duyệt trước khi in."
     },
     "capNhat": "2026-12-29",
     "anhBia": {
@@ -201,7 +201,7 @@
     ],
     "seo": {
       "tieuDe": "Đèn và chân nến khắc tên, quà tặng in 3D",
-      "moTa": "Hoa sen để nến, chén nến tổ ong, chân nến trái tim, lồng đèn Tết khắc tên, dùng nến điện tử chạy pin. Gõ tên xem thử trên món rồi nhắn shop."
+      "moTa": "Hoa sen để nến, chén nến tổ ong, chân nến trái tim, lồng đèn Tết khắc tên, dùng nến điện tử chạy pin. Gõ tên xem kiểu chữ rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
     "anhBia": {

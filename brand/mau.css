@@ -1,51 +1,59 @@
-/* Màu của Khắc. Bảng mặc định: Đêm. Đổi bảng cho một phần trang bằng data-mau="son".
-   Giao diện sáng của cả trang đặt data-giao-dien="sang" ở thẻ html, dùng bảng Giấy ngà. */
-:root,
-[data-mau="dem"] {
-  --then: #17100d;
-  --son: #a4231a;
-  --son-dam: #7c1d16;
-  --trung: #efe3cf;
-  --lua: #ffc65c;
-  --nen: #17100d;
-  --o: #211713;
-  --chu: #efe3cf;
-  --phu: #bda994;
-  --ke: #3a2a23;
-  --ke-dam: #6e5a4d;
-  --nhan: #a4231a;
-  --tren-nhan: #fff4e4;
-  --diem: #ffc65c;
-  --vien-focus: #ffc65c;
-  --hop: #211713;
-  --man: rgba(8,4,3,.72);
+/* Màu của thương hiệu. Bảng mặc định: sáng. Giao diện tối đặt data-giao-dien="toi" ở thẻ html.
+   data-mau="dam" cho dải nền đậm (dòng báo trên cùng, chân trang). data-mau="tet" chỉ đổi màu nhấn. */
+:root {
+  --nen: #f7fbf9;
+  --o: #e3f0eb;
+  --chu: #15302a;
+  --phu: #48625b;
+  --ke: #cbded7;
+  --ke-dam: #6d8880;
+  --nhan: #17685a;
+  --tren-nhan: #ffffff;
+  --diem: #985500;
+  --hop: #ffffff;
+  --vien-focus: #17685a;
+  --man: rgba(10,34,28,.5);
 }
 
-[data-mau="son"] {
-  --nen: #5e130d;
-  --o: #6d1a13;
-  --chu: #fbeedb;
-  --phu: #e6bfa9;
-  --ke: #7f2b22;
-  --ke-dam: #b4685c;
-  --nhan: #efe3cf;
-  --tren-nhan: #43100b;
-  --diem: #ffc65c;
-  --hop: #4d0f0a;
-  --vien-focus: #ffd98f;
+[data-giao-dien="toi"] {
+  --nen: #12241f;
+  --o: #1a312a;
+  --chu: #e6f2ee;
+  --phu: #a9c0b8;
+  --ke: #2a463d;
+  --ke-dam: #65877b;
+  --nhan: #8fd3c1;
+  --tren-nhan: #12241f;
+  --diem: #f4c569;
+  --hop: #1a312a;
+  --vien-focus: #f4c569;
+  --man: rgba(5,14,11,.66);
 }
 
-[data-giao-dien="sang"],
-[data-mau="nga"] {
-  --nen: #efe3cf;
-  --o: #f8f0e1;
-  --chu: #221612;
-  --phu: #6a5447;
-  --ke: #d9c8ad;
-  --ke-dam: #8a7562;
-  --nhan: #a4231a;
-  --tren-nhan: #fff4e4;
-  --diem: #8f5410;
-  --hop: #f8f0e1;
-  --vien-focus: #7c1d16;
+[data-mau="dam"] {
+  --nen: #14493f;
+  --o: #1c5a4e;
+  --chu: #f1faf7;
+  --phu: #b7d6cd;
+  --ke: #2f6c5f;
+  --ke-dam: #78a99c;
+  --nhan: #f1faf7;
+  --tren-nhan: #14493f;
+  --diem: #f4c569;
+  --hop: #1c5a4e;
+  --vien-focus: #f4c569;
+  --man: rgba(5,14,11,.66);
+}
+
+[data-mau="tet"] {
+  --nhan: #b8261c;
+  --tren-nhan: #ffffff;
+  --diem: #b8261c;
+  --vien-focus: #b8261c;
+}
+[data-giao-dien="toi"] [data-mau="tet"] {
+  --nhan: #f59a8e;
+  --tren-nhan: #2a0f0c;
+  --diem: #f59a8e;
+  --vien-focus: #f59a8e;
 }

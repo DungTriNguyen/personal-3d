@@ -15,9 +15,9 @@ export function phongCanvas(phong: PhongKhac, co: number): string {
 }
 
 /**
- * Đợi phông tải xong rồi mới đo hoặc vẽ, không thì canvas dùng phông thay thế.
+ * Đợi phông tải xong rồi mới đo, không thì canvas dùng phông thay thế.
  * Chỉ gọi tên phông đầu: phông thay thế của Next.js trỏ tới phông có sẵn trên máy, máy không có (Android)
- * thì cả lượt tải bị báo lỗi. Mạng hỏng thì vẫn vẽ bằng phông thay thế, không để khung trống.
+ * thì cả lượt tải bị báo lỗi. Mạng hỏng thì vẫn đo bằng phông thay thế.
  */
 export function doiPhong(): Promise<unknown> {
   return Promise.allSettled(

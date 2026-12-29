@@ -5,19 +5,20 @@ import { DAI_TOI_DA } from "@/domain/chu-khac";
 import { thamSo } from "@/domain/lien-ket";
 import { laChuViet } from "@/domain/ngon-ngu";
 import type { MonGon } from "@/features/mon";
-import { PhienKhac, useVuaMon } from "@/features/thu-chu";
+import { TenMau, useVuaMon } from "@/features/thu-chu";
 import { useChu } from "@/shared/lib/ngon-ngu";
-import { NhanAnh } from "@/shared/ui/nhan-anh";
 import { LienKet } from "@/shared/ui/lien-ket";
 
 type Props = { mon: MonGon[]; nhom: { ten: string; cau: string[] }[] };
 
-/** Chọn một câu là thấy nó trên phiến khắc. Khung xem thử dính ở trên để cuộn danh sách vẫn nhìn được. */
+/** Chọn một câu là thấy mẫu chữ. Khung xem thử dính ở trên để cuộn danh sách vẫn nhìn được. */
 export function ChonLoiChuc({ mon, nhom }: Props) {
   const [cau, datCau] = useState(nhom[0]!.cau[0]!);
   const [slug, datSlug] = useState(mon[0]!.slug);
   const m = mon.find((x) => x.slug === slug) ?? mon[0]!;
   const kq = useVuaMon(cau, m.khac);
+  const hien = cau.trim() || m.khac.goiY;
+  const mauHien = useVuaMon(hien, m.khac);
   const loi = useChu();
   const t = loi.loiChuc;
   const bao =
@@ -33,16 +34,7 @@ export function ChonLoiChuc({ mon, nhom }: Props) {
   return (
     <div className="mt-10 grid gap-x-[5vw] gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div className="sticky top-(--cao-dau) z-10 -mx-(--le) self-start bg-nen pb-3 lg:top-[calc(var(--cao-dau)+20px)] lg:mx-0">
-        <div className="relative">
-          <PhienKhac
-            chu={cau.trim() || m.khac.goiY}
-            kieu={chon.kieu}
-            chat={m.mau[0]!.chat}
-            phong={kq.phong}
-            className="aspect-[2/1] lg:aspect-[16/10]"
-          />
-          <NhanAnh loai="xem-thu" chu={loi} />
-        </div>
+        <TenMau chu={hien} mau={m.mau[0]!} phong={mauHien.phong} rongEm={mauHien.rongEm} className="aspect-[5/2]" />
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 px-(--le) lg:px-0">
           <LienKet href={`/mon/${m.slug}?${thamSo(chon)}`} prefetch={false} className="nut nut-son max-sm:w-full">
             {t.mo}

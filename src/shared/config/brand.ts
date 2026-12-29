@@ -9,7 +9,7 @@ export const thuongHieu = {
 } as const;
 
 /** Màu thanh trình duyệt trên điện thoại, bằng nền của giao diện đang dùng. */
-export const mauTrinhDuyet = { toi: brand.themes.dem.tokens.nen, sang: brand.themes.nga.tokens.nen } as const;
+export const mauTrinhDuyet = { toi: brand.themes.toi.tokens.nen, sang: brand.themes.sang.tokens.nen } as const;
 
 const { large, small } = brand.fonts.engraving;
 

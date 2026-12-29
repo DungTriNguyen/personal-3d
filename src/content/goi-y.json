@@ -70,7 +70,7 @@
           "Một câu chúc ngắn, từ hai đến năm tiếng."
         ],
         "dan": {
-          "ten": "Lời chúc tân gia ngắn, chọn là thấy trên món",
+          "ten": "Lời chúc tân gia ngắn, chọn là thấy kiểu chữ",
           "duong": "/goi-y/loi-chuc-tan-gia"
         }
       },
@@ -100,7 +100,7 @@
     "dip": "tan-gia",
     "ten": "Lời chúc tân gia ngắn",
     "tieuDe": "Lời chúc tân gia ngắn, vừa để khắc",
-    "moDau": "Câu chúc khắc lên món quà phải ngắn thì nét mới to và đọc được từ xa. Chọn một câu dưới đây để thấy ngay nó trông thế nào trên món.",
+    "moDau": "Câu chúc khắc lên món quà phải ngắn thì nét mới to và đọc được từ xa. Chọn một câu dưới đây để thấy ngay nó trông thế nào.",
     "seo": {
       "tieuDe": "Lời chúc tân gia ngắn, vừa để khắc lên quà",
       "moTa": "Lời chúc tân gia ngắn cho bạn bè, người thân, đồng nghiệp. Chọn một câu là thấy nó trên hộp, bình hoa hoặc chữ Phúc, kèm mẫu lời chúc dài để viết thiệp."

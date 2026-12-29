@@ -13,7 +13,7 @@
 
 1. **Chỉ nhận ba giấy phép:** CC0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Ba loại này cho bán và cho sửa. Bản có NC cấm bán. Bản có ND cấm sửa, mà khắc thêm tên là sửa. Luật nằm ở `GIAY_PHEP` trong `src/domain/mon.ts`, sai thì build dừng.
 2. **Mỗi món ghi đủ:** tên mẫu gốc, tác giả, link, giấy phép, và cả mẫu mà tác giả đã dựa vào. Trang món và trang `/nguon-mau` hiện các thông tin này.
-3. **Dùng ảnh của tác giả, có nhãn "Ảnh tác giả".** Trang món nói rõ bản in trong ảnh chưa có phần khắc tên. Loại ảnh là `tac-gia`.
+3. **Dùng ảnh của tác giả, có nhãn "Ảnh tác giả".** Trang món nói rõ tên trong ảnh chỉ là ví dụ, có món chưa có phần khắc tên. Ưu tiên mẫu có ảnh chụp đã in tên. Loại ảnh là `tac-gia`.
 4. **Vẫn là `demo: true`.** Giá, chỗ khắc và số ngày làm là ước lượng. Món chỉ bỏ `demo` khi shop đã in thử và thay bằng ảnh của mình, còn ảnh `tac-gia` thì build dừng.
 
 ## Đã cân nhắc
@@ -26,7 +26,7 @@
 
 ## Hệ quả
 
-- Có 20 món thật để xem, chia đủ cho bảy dịp.
+- Có 25 món thật để xem, chia đủ cho bảy dịp.
 - Trước khi bán món nào phải mở lại link gốc xem giấy phép còn như cũ, tải tệp, in thử, chụp ảnh, tính lại giá.
 - Tệp đã chỉnh từ mẫu CC BY-SA mà đưa cho người khác thì phải giữ giấy phép đó.
 - Giấy phép Creative Commons không gồm quyền nhãn hiệu hay quyền hình ảnh nhân vật. Mẫu có nhân vật, logo thì vẫn không nhận dù giấy phép ghi được bán.

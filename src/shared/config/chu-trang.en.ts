@@ -3,11 +3,11 @@ import type { ChuTrang } from "./chu-trang";
 /** Bản tiếng Anh của chu-trang.ts. */
 export const chuTrangEn: ChuTrang = {
   trangChu: {
-    moTa: "Jewellery boxes, tealight holders, vases, name plates and keychains, 3D printed with a name. Type it, see it on the item, message us to order one.",
+    moTa: "Jewellery boxes, tealight holders, vases, name plates and keychains, 3D printed with a name. Type it, see the lettering, message us to order one.",
   },
   tatCaMon: {
     tieuDe: "Personalised 3D printed gifts",
-    moTa: "Every item we can put a name on: name plates, jewellery boxes, tealight holders, vases, keychains. Each has a price, size, lead time and live preview.",
+    moTa: "Every item we can put a name on: name plates, jewellery boxes, tealight holders, vases, keychains. Each has a price, size, lead time and a lettering preview.",
   },
   xem: {
     moTa: (ten) =>

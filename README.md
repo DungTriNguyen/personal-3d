@@ -1,8 +1,8 @@
 # personal-3d
 
-Website đèn và đồ in 3D khắc tên. Khách gõ tên, thấy tên hiện trên món, rồi nhắn tin cho shop để chốt. Thương hiệu: **Khắc**.
+Website đèn và đồ in 3D khắc tên. Khách xem ảnh món thật, gõ tên để soát kiểu chữ, rồi nhắn tin cho shop để chốt. Thương hiệu: **Khắc**.
 
-**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Có tiếng Việt (mặc định) và tiếng Anh ở `/en`, giao diện tối (mặc định) và sáng. Web đang chạy ở địa chỉ thử `workers.dev`, chặn Google. Món lấy từ mẫu có giấy phép cho bán nhưng shop chưa tự in và chụp, giá là dự kiến, chính sách là bản nháp.
+**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Có tiếng Việt (mặc định) và tiếng Anh ở `/en`, giao diện sáng (mặc định) và tối. Web đang chạy ở địa chỉ thử `workers.dev`, chặn Google. Món lấy từ mẫu có giấy phép cho bán nhưng shop chưa tự in và chụp, giá là dự kiến, chính sách là bản nháp.
 
 **Techstack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, chạy trên Cloudflare Workers qua OpenNext.
 

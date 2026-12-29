@@ -2,16 +2,28 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-const anhCanvas = (s: string) => `[...document.querySelectorAll('${s}')].map((c) => c.toDataURL().length).join()`;
-
-test("gõ tên ở trang chủ thì chữ trên đèn đổi, tên đi theo sang trang bảng tên", async ({ page }) => {
+test("gõ tên ở trang chủ thì mẫu chữ đổi, tên và màu đi theo sang trang món", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const truoc = await page.evaluate(anhCanvas(".phong-den canvas"));
-  await page.getByLabel("Gõ tên để thấy trên chụp đèn").fill("Bảo Châu");
-  await expect.poll(() => page.evaluate(anhCanvas(".phong-den canvas"))).not.toBe(truoc);
-  await page.getByRole("link", { name: "Khắc tên này lên bảng tên" }).click();
-  await expect(page).toHaveURL(/\/mon\/bang-ten-de-ban/);
-  await expect(page.getByLabel("Tên trên bảng")).toHaveValue("Bảo Châu");
+  await page.getByLabel("Gõ tên để xem kiểu chữ").fill("Bảo Châu");
+  await page.getByRole("radio", { name: "Nâu gỗ" }).check();
+  await expect(page.locator(".ten-mau")).toHaveText("Bảo Châu");
+  await page.getByRole("link", { name: "Xem thẻ quà khắc tên" }).click();
+  await expect(page).toHaveURL(/\/mon\/the-qua-khac-ten/);
+  await expect(page.getByLabel("Tên trên thẻ")).toHaveValue("Bảo Châu");
+  await expect(page.getByRole("radio", { name: "Nâu gỗ" })).toBeChecked();
+});
+
+test("mẫu chữ không tràn khung: tên ngắn, tên dài, chữ hoa rộng", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/mon/bang-ten-de-ban", { waitUntil: "networkidle" });
+  for (const ten of ["An", "Nguyễn Hoàng Bảo Ngọc", "MMMMWWWWMMMM", "Lê"]) {
+    await page.getByLabel("Tên trên bảng").fill(ten);
+    await expect(page.locator(".ten-mau span")).toHaveText(ten);
+    const [chu, khung] = await page.evaluate(() =>
+      [".ten-mau span", ".ten-mau"].map((s) => document.querySelector(s)!.getBoundingClientRect().width),
+    );
+    expect(chu!, ten).toBeLessThan(khung!);
+  }
 });
 
 test("chọn kiểu, số lượng thì giá và mã đổi, lời nhắn ghi đủ", async ({ page }) => {
@@ -34,22 +46,22 @@ test("chọn kiểu, số lượng thì giá và mã đổi, lời nhắn ghi đ
   await expect(page.locator("main")).toContainText("400.000đ");
 });
 
-for (const [duong, nhan, hinh] of [
-  ["/", "Gõ tên để thấy trên chụp đèn", ".phong-den canvas"],
-  ["/mon/bang-ten-de-ban", "Tên trên bảng", ".phien canvas"],
-  ["/mon/den-chup-gan", "Tên trên chụp đèn", ".phong-den canvas"],
+for (const [duong, nhan] of [
+  ["/", "Gõ tên để xem kiểu chữ"],
+  ["/mon/bang-ten-de-ban", "Tên trên bảng"],
+  ["/mon/den-chup-gan", "Tên trên chụp đèn"],
 ] as const)
-  test(`bàn phím đang mở ở ${duong} thì thấy cả chữ trên hình và ô đang gõ`, async ({ page }) => {
+  test(`bàn phím đang mở ở ${duong} thì thấy cả mẫu chữ và ô đang gõ`, async ({ page }) => {
     await page.goto(duong, { waitUntil: "networkidle" });
     // Bàn phím chiếm chừng 350 px, trình duyệt trong Zalo và Facebook co luôn khung trang lại.
     await page.setViewportSize({ width: 390, height: 494 });
     const o = page.getByLabel(nhan);
     await o.tap();
     await expect(page.locator(".thanh-day")).toBeHidden();
-    // Tâm của hình phải nằm dưới thanh đầu trang và trên ô gõ, đó là chỗ có chữ.
+    // Tâm của mẫu chữ phải nằm dưới thanh đầu trang và trên ô gõ, đó là chỗ có chữ.
     await expect
       .poll(async () => {
-        const h = (await page.locator(hinh).boundingBox())!;
+        const h = (await page.locator(".ten-mau").boundingBox())!;
         const g = (await o.boundingBox())!;
         const giua = h.y + h.height / 2;
         return giua > 80 && giua < g.y && g.y + g.height <= 494;
@@ -87,9 +99,9 @@ test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang tra
 
 test("lọc món theo dịp", async ({ page }) => {
   await page.goto("/mon", { waitUntil: "networkidle" });
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(21);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(26);
   await page.getByRole("button", { name: "Tết Đinh Mùi" }).click();
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(8);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(11);
 });
 
 test.describe("tắt JavaScript", () => {
@@ -99,6 +111,6 @@ test.describe("tắt JavaScript", () => {
     await expect(page.locator("main")).toContainText("180.000đ");
     await expect(page.locator("main")).toContainText("Chiều dài chỉnh theo tên");
     await page.goto("/mon");
-    await expect(page.locator(".luoi-mon a")).toHaveCount(21);
+    await expect(page.locator(".luoi-mon a")).toHaveCount(26);
   });
 });

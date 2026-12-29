@@ -2,8 +2,8 @@
 @import "../../brand/mau.css";
 
 /* Màu, phông lấy từ brand/. Lớp dưới đây chỉ gom những gì dùng lại nhiều nơi, còn lại viết bằng lớp Tailwind. */
-/* sang:… chỉ áp dụng khi khách chọn giao diện sáng */
-@custom-variant sang (&:where([data-giao-dien="sang"], [data-giao-dien="sang"] *));
+/* toi:… chỉ áp dụng khi khách chọn giao diện tối */
+@custom-variant toi (&:where([data-giao-dien="toi"], [data-giao-dien="toi"] *));
 
 @theme inline {
   --color-nen: var(--nen);
@@ -15,11 +15,6 @@
   --color-nhan: var(--nhan);
   --color-tren-nhan: var(--tren-nhan);
   --color-hop: var(--hop);
-  --color-then: var(--then);
-  --color-son: var(--son);
-  --color-son-dam: var(--son-dam);
-  --color-trung: var(--trung);
-  --color-lua: var(--lua);
   --color-diem: var(--diem);
   --font-d: var(--f-d);
   --font-b: var(--f-b);
@@ -29,15 +24,11 @@
   :root {
     --le: clamp(20px, 5vw, 80px);
     --cao-dau: 56px;
-    color-scheme: dark;
+    color-scheme: light;
     scroll-padding-top: calc(var(--cao-dau) + 16px);
   }
-  [data-giao-dien="sang"],
-  [data-mau="nga"] {
-    color-scheme: light;
-  }
-  [data-mau="dem"],
-  [data-mau="son"] {
+  [data-giao-dien="toi"],
+  [data-mau="dam"] {
     color-scheme: dark;
   }
   html {
@@ -119,16 +110,6 @@
   scrollbar-width: none;
 }
 
-/* Ảnh phủ kín khung mà đèn vẫn đứng đúng chỗ --dx, --dy. Khung cha phải là container cỡ. */
-@utility phu-khung {
-  --rong: max(100cqw, calc(100cqh * var(--tl)));
-  --cao: calc(var(--rong) / var(--tl));
-  position: absolute;
-  top: clamp(calc(100cqh - var(--cao)), calc(var(--dy) * 100cqh - var(--cy) * var(--cao)), 0px);
-  left: clamp(calc(100cqw - var(--rong)), calc(var(--dx) * 100cqw - var(--cx) * var(--rong)), 0px);
-  width: var(--rong);
-}
-
 @layer components {
   /* nút và ô nhập */
   .nut {
@@ -173,24 +154,6 @@
     flex: none;
     place-items: center;
   }
-  .nut-den {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 14px;
-    border: 1.5px solid var(--ke-dam);
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--then) 70%, transparent);
-    color: var(--trung);
-    font-weight: 500;
-    touch-action: manipulation;
-  }
-  .nut-den[aria-pressed="true"]:not(:has(svg)) {
-    border-color: var(--trung);
-    background: var(--trung);
-    color: var(--then);
-  }
   .nut-loc {
     min-height: 48px;
     flex: none;
@@ -208,7 +171,7 @@
     padding: 11px 14px;
     border: 1.5px solid var(--ke-dam);
     border-radius: 2px;
-    background: var(--o);
+    background: var(--hop);
     font-size: 1rem;
     font-weight: 400;
     caret-color: var(--diem);
@@ -234,8 +197,7 @@
     line-height: 1.3;
   }
   .o-chon input,
-  .o-mau input,
-  .o-chat input {
+  .o-mau input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -244,13 +206,11 @@
     opacity: 0;
     cursor: pointer;
   }
-  .o-chon:has(:checked),
-  .o-chat:has(:checked) {
+  .o-chon:has(:checked) {
     border-color: var(--chu);
     background: color-mix(in srgb, var(--chu) 10%, transparent);
   }
   .o-chon:has(:focus-visible),
-  .o-chat:has(:focus-visible),
   .o-mau:has(:focus-visible) {
     outline: 2px solid var(--vien-focus);
     outline-offset: 3px;
@@ -294,44 +254,9 @@
     border-radius: 50%;
   }
   .dong-chon input:checked {
-    border: 6px solid var(--diem);
+    border: 6px solid var(--nhan);
     background: var(--nen);
   }
-  .o-chat {
-    position: relative;
-    display: flex;
-    min-height: 46px;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px 6px 6px;
-    border: 1.5px solid var(--ke-dam);
-    border-radius: 2px;
-    font-size: 0.95rem;
-  }
-  .o-chat i {
-    width: 30px;
-    height: 30px;
-    border-bottom: 9px solid var(--duoi);
-    background: var(--tren);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--chu) 18%, transparent);
-  }
-  .o-chat i[data-chat="then"] {
-    --tren: color-mix(in srgb, var(--then) 80%, black);
-    --duoi: color-mix(in srgb, var(--lua) 78%, var(--son));
-  }
-  .o-chat i[data-chat="son"] {
-    --tren: var(--son);
-    --duoi: color-mix(in srgb, var(--lua) 78%, var(--son));
-  }
-  .o-chat i[data-chat="nga"] {
-    --tren: var(--trung);
-    --duoi: color-mix(in srgb, var(--trung) 62%, var(--then));
-  }
-  .o-chat i[data-chat="go"] {
-    --tren: color-mix(in srgb, var(--trung) 36%, var(--then));
-    --duoi: color-mix(in srgb, var(--trung) 12%, var(--then));
-  }
-
   /* thẻ món */
   .the-mon {
     display: grid;
@@ -365,8 +290,8 @@
     z-index: 1;
     padding: 2px 8px;
     border-radius: 2px;
-    background: color-mix(in srgb, var(--then) 82%, transparent);
-    color: var(--trung);
+    background: color-mix(in srgb, var(--nen) 88%, transparent);
+    color: var(--chu);
     font: 500 0.8125rem/1.5 var(--f-b);
   }
   .luoi-mon {
@@ -567,193 +492,48 @@
     }
   }
 
-  /* phiến khắc */
-  .phien {
-    position: relative;
+  /* mẫu chữ phẳng: cỡ chữ tính từ bề rộng đo được, nên tên dài tự nhỏ lại */
+  .ten-mau {
+    display: grid;
     overflow: hidden;
-    aspect-ratio: 16 / 11;
-    background: var(--o);
-    touch-action: pan-y;
-  }
-  @media (width >= 64rem) {
-    .phien {
-      aspect-ratio: 16 / 10;
-      border-radius: 4px;
-      cursor: crosshair;
-    }
-  }
-  .phien img,
-  .phien canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .phien canvas {
-    transition: opacity 0.35s;
-  }
-
-  /* đèn có chữ trên chụp */
-  .phong-den {
-    --tl: var(--tl-doc);
-    --cx: var(--cx-doc);
-    --cy: var(--cy-doc);
-    position: relative;
-    width: 100%;
-    aspect-ratio: var(--tl);
-  }
-  .phong-den img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .den-tat {
-    opacity: 0;
-    transition: opacity 0.45s;
-  }
-  .den-tat img {
-    opacity: inherit;
-    transition: inherit;
-  }
-  .phong-den[data-tat="true"] .den-tat {
-    opacity: 1;
-  }
-  .phong-den canvas {
-    position: absolute;
-    max-width: none;
-    mix-blend-mode: multiply;
-    transition: opacity 0.45s;
-  }
-  .phong-den[data-kieu="sang"] canvas {
-    mix-blend-mode: screen;
-  }
-  .phong-den[data-tat="true"] canvas {
-    opacity: 0.1;
-  }
-  .khung-den {
-    --dx: 0.5;
-    --dy: 0.47;
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1 / 1.02;
-    background: var(--then);
+    aspect-ratio: 7 / 2;
+    place-items: center;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chu) 14%, transparent);
     container-type: size;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
-  .khung-den .phong-den {
-    @apply phu-khung;
+  .ten-mau span {
+    font-size: min(calc(86cqw / var(--em)), 56cqh);
+    line-height: 1.5;
+    white-space: nowrap;
   }
 
-  /* cảnh đèn đầu trang chủ */
-  .canh {
-    position: relative;
+  /* đầu trang chủ */
+  .dau-trang-chu {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--then);
-    color: var(--trung);
   }
-  .canh .phong-den {
-    z-index: -1;
-    grid-area: 1 / 1;
+  .dau-trang-chu-chu {
+    padding: 22px var(--le) 0;
   }
-  .canh .phong-den::after {
-    position: absolute;
-    inset: 70% 0 0;
-    background: linear-gradient(transparent, var(--then) 96%);
-    content: "";
+  .dau-trang-chu h1 {
+    max-width: 13ch;
   }
-  .canh-chu {
-    display: grid;
-    grid-area: 1 / 1;
-    grid-template-rows: 123vw auto;
-    align-items: start;
-    padding: 0 var(--le) 32px;
-  }
-  .canh h1 {
-    max-width: 9ch;
-    padding-top: 8px;
-    font-size: clamp(2.45rem, 11.6vw, 5.4rem);
-    line-height: 1.1;
-  }
-  .canh-ta {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .o-ten {
-    display: block;
-    color: var(--phu);
-    font-size: 1rem;
-  }
-  .o-ten input {
-    display: block;
-    width: 100%;
-    max-width: 460px;
-    padding: 2px 0 8px;
-    border-bottom: 2px solid color-mix(in srgb, var(--phu) 70%, var(--then));
-    border-radius: 0;
-    background: none;
-    color: var(--trung);
-    font: 400 clamp(2rem, 3.4vw, 3rem) / 1.3 var(--f-d);
-    outline: none;
-  }
-  .o-ten input:focus {
-    border-color: var(--diem);
-  }
-  .o-ten input::placeholder {
-    color: color-mix(in srgb, var(--phu) 78%, var(--then));
-    opacity: 1;
-  }
-  @media (width >= 48rem) {
-    .canh {
-      --dx: 0.73;
-      --dy: 0.5;
-      height: min(calc(100svh - 104px), 860px);
-      min-height: 580px;
-      container-type: size;
+  @media (width >= 64rem) {
+    .dau-trang-chu {
+      height: min(calc(100svh - 100px), 820px);
+      min-height: 620px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }
-    .canh .phong-den-ngang {
-      --tl: var(--tl-ngang);
-      --cx: var(--cx-ngang);
-      --cy: var(--cy-ngang);
-      @apply phu-khung;
+    .dau-trang-chu > :first-child {
+      order: 2;
     }
-    .canh .phong-den::after {
-      content: none;
-    }
-    .canh-chu {
-      display: block;
-      width: min(48vw, 430px + var(--le));
+    .dau-trang-chu-chu {
       align-self: center;
-      padding: 0 0 0 var(--le);
-    }
-    .canh h1 {
-      max-width: none;
-      padding: 0;
-      font-size: clamp(2.7rem, 5.9vw, 5.75rem);
-    }
-    .canh-ta {
-      position: static;
-      width: auto;
-      height: auto;
-      max-width: 36ch;
-      margin: 18px 0 26px;
-      clip-path: none;
-      color: var(--phu);
-      font-size: 1.15rem;
-    }
-  }
-  @media (width >= 70rem) {
-    .canh {
-      --dx: 0.7;
-    }
-    .canh-chu {
-      width: min(43vw + var(--le), 600px + var(--le));
+      padding: 0 clamp(28px, 4vw, 72px) 0 var(--le);
     }
   }
 
@@ -803,7 +583,7 @@
     line-height: 1.16;
   }
   .dong-dip-phu {
-    color: color-mix(in srgb, var(--trung) 86%, var(--son));
+    color: var(--phu);
   }
   @media (width >= 48rem) {
     .dong-dip {
@@ -858,9 +638,6 @@
   .khung-mon-dau {
     order: 2;
   }
-  .khung-mon-thu {
-    order: 3;
-  }
   .khung-mon-chon {
     display: grid;
     order: 4;
@@ -886,38 +663,22 @@
       display: grid;
       gap: 26px;
     }
-    .khung-mon-hinh:has(.khung-mon-anh) .phien {
-      aspect-ratio: 16 / 7.6;
-    }
-    /* Ảnh đầu, khung thử, rồi mới tới các ảnh sau, để lúc gõ tên vẫn thấy khung thử */
-    .khung-mon-hinh:has(.bo-anh > :nth-child(2)) {
-      position: static;
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .khung-mon-anh:has(.bo-anh),
+    /* Từ hai ảnh trở lên: ảnh đầu lớn, các ảnh sau xếp hai cột ở dưới */
     .bo-anh {
-      display: contents;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
     }
     .bo-anh > *,
     .bo-anh[data-so="1"] > * {
       width: auto;
-      order: 3;
     }
     .bo-anh > :first-child,
-    .bo-anh[data-so="2"] > :nth-child(2),
-    .khung-mon-thu {
+    .bo-anh[data-so="2"] > :nth-child(2) {
       grid-column: 1 / -1;
-    }
-    .bo-anh > :first-child {
-      aspect-ratio: auto;
-      height: min(46vh, 520px);
-      order: 1;
-    }
-    .khung-mon-thu {
-      order: 2;
-    }
-    .khung-mon .khung-den {
-      max-height: calc(100svh - 170px);
     }
     .khung-mon-chon {
       padding-block: 24px;

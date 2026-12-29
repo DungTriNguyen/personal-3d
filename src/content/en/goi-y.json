@@ -55,7 +55,7 @@
           "A short wish, two to five words."
         ],
         "dan": {
-          "ten": "Short housewarming wishes, see them on the item"
+          "ten": "Short housewarming wishes, see the lettering"
         }
       },
       {
@@ -79,7 +79,7 @@
   "loi-chuc-tan-gia": {
     "ten": "Short housewarming wishes",
     "tieuDe": "Short housewarming wishes that fit an engraving",
-    "moDau": "Engraved text has to be short, so the letters stay large enough to read from across the room. Pick a phrase below to see how it looks on the item.",
+    "moDau": "Engraved text has to be short, so the letters stay large enough to read from across the room. Pick a phrase below to see how it looks.",
     "seo": {
       "tieuDe": "Short housewarming wishes to engrave",
       "moTa": "Short housewarming wishes in English and Vietnamese for friends, family and colleagues. Pick one to see it on a box, a vase or a charm, plus longer card texts."

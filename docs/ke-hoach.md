@@ -12,8 +12,8 @@ File này là **bản kế hoạch duy nhất**. Mọi thay đổi sửa vào đ
 
 ## 0. Tóm tắt
 
-- **Bán gì:** đèn và đồ để bàn in 3D có khắc tên. Khách gõ tên, thấy tên hiện trên chụp đèn, rồi nhắn Zalo hoặc Messenger để chốt.
-- **Lời hứa:** "Khắc tên bạn vào ánh sáng". Đèn nào cũng có ảnh thật lúc tắt và lúc bật. Khách duyệt hình trước khi shop in.
+- **Bán gì:** quà và đồ để bàn in 3D có khắc tên, đèn bán sau. Khách xem ảnh món thật, gõ tên để soát kiểu chữ, rồi nhắn Zalo hoặc Messenger để chốt.
+- **Lời hứa:** món nào cũng có ảnh thật, đèn thì có ảnh lúc tắt và lúc bật. Khách duyệt hình trước khi shop in.
 - **Vì sao khác:** nhiều nơi ở Việt Nam đã bán đèn in 3D, vài nơi nhận khắc tên. Trong các web đã mở ngày 28 và 29/12/2026, chưa web nào cho khách gõ tên rồi xem tên đó trên đèn lúc tắt và lúc bật.
 - **Hai việc phải xong trước khi bán đèn:** in thử để biết chữ có hiện đúng khi bật không (mục 6.1), và hỏi rõ quy định hợp quy của đèn LED (mục 8.1).
 - **Hàng xếp theo dịp:** Tết, Valentine, 8/3, tân gia, sinh nhật, bàn làm việc. Mở dịp mới là thêm dữ liệu, không sửa code.
@@ -55,7 +55,7 @@ Không sửa code của bốn dự án trên.
 ### 1.1 Luồng mua
 
 ```
-Gõ tên, thấy tên trên chụp đèn → tắt, bật đèn để xem → chọn món, kiểu khắc, màu
+Xem ảnh món thật → gõ tên, thấy kiểu chữ và màu → chọn món, kiểu khắc
 → "Nhắn shop" (web chép sẵn nội dung, link và mã đối chiếu)
 → shop vẽ, gửi hình duyệt và ngày giao → khách soát từng dấu, đặt cọc
 → in, chà mép, thử đèn → shop gửi ảnh hoặc video món thật → giao
@@ -102,22 +102,26 @@ Ba điểm yếu cần xử lý:
 
 Đây là tra nhanh, **không thay ý kiến pháp lý**. Trước khi in bao bì nên nhờ đơn vị sở hữu trí tuệ tra lại.
 
-### 2.2 Phong cách "phòng tối, một ngọn đèn" ✅
+### 2.2 Phong cách "ảnh thật, nền sáng" ✅
 
-- Nền tối, một nguồn sáng ấm, ảnh thật lớn. Thứ sáng nhất trên trang luôn là ngọn đèn, không phải nút hay chữ.
-- Đỏ son cho nút và dịp lễ. Màu lửa chỉ dành cho ngọn lửa và ánh đèn.
+Chủ shop chê bản đen đỏ "trông ma mị" và hình chữ khắc dựng máy "quá xấu" (29/12/2026), nên đổi:
+
+- Nền sáng, ảnh chụp món thật thật lớn. Ưu tiên ảnh đọc được tên trên món.
+- Một màu chính cho nút, link và dải đậm. Màu khác để ảnh món mang vào.
 - Góc gần vuông, 2 đến 3 px. Đường kẻ mảnh, ít khung.
-- Tránh: chữ phát sáng, nền chuyển màu, hoa văn rồng phượng, chữ viết tay, hình dựng giả làm ảnh sản phẩm.
+- Tránh: nền đen cạnh đỏ, chữ phát sáng, nền chuyển màu, hoa văn rồng phượng, chữ viết tay, **hình món hoặc chữ khắc dựng trên máy**.
 
 ### 2.3 Màu ✅
 
-| Bảng | Dùng ở đâu 💡 | Nền | Chữ chính | Chữ phụ | Nút |
-|---|---|---|---|---|---|
-| **Đêm** | Mặc định | `#17100d` | `#efe3cf` (14,8:1) | `#bda994` (8,3:1) | `#a4231a`, chữ `#fff4e4` (6,8:1) |
-| **Sơn son** | Tết và các dịp lễ | `#5e130d` | `#fbeedb` (11,7:1) | `#e6bfa9` (7,9:1) | `#efe3cf`, chữ `#43100b` (12,6:1) |
-| **Giấy ngà** | Giao diện sáng của cả trang | `#efe3cf` | `#221612` (13,9:1) | `#6a5447` (5,6:1) | `#a4231a`, chữ `#fff4e4` (6,8:1) |
+Chủ shop chọn **Men ngọc** ngày 29/12/2026, trong ba bảng dựng trên trang chủ thật.
 
-Số trong ngoặc là độ tương phản, mức cần đạt là 4,5:1. Cảnh đèn ở đầu trang luôn giữ nền tối vì ảnh chụp trong phòng tối.
+| Bảng | Dùng ở đâu | Nền | Chữ chính | Chữ phụ | Nút |
+|---|---|---|---|---|---|
+| **Sáng** | Mặc định | `#f7fbf9` | `#15302a` (13,5:1) | `#48625b` (5,6:1) | `#17685a`, chữ trắng (6,6:1) |
+| **Tối** | Khách bấm nút đổi | `#12241f` | `#e6f2ee` (14,1:1) | `#a9c0b8` (7,2:1) | `#8fd3c1`, chữ `#12241f` (9,4:1) |
+| **Dải đậm** | Dòng báo trên cùng, chân trang | `#14493f` | `#f1faf7` (9,6:1) | `#b7d6cd` (5,2:1) | |
+
+Số trong ngoặc là độ tương phản, mức cần đạt là 4,5:1. Trang Tết giữ nền chung, chỉ đổi màu nhấn sang đỏ tươi `#b8261c`.
 
 ### 2.4 Chữ và logo ✅
 
@@ -189,8 +193,8 @@ Web có tiếng Việt và tiếng Anh, mặc định là tiếng Việt. Bản 
 
 Theo web mẫu chủ shop đã xem:
 
-1. **Cảnh đèn:** ô gõ tên, chữ hiện trên chụp đèn thật. Nút chữ sẫm, chữ sáng, tắt đèn. Giá và số ngày làm nằm cạnh nút đặt.
-2. **Ba kiểu khắc:** khắc chìm, khắc nổi, xuyên sáng, trên một phiến rọi đèn theo tay. Có bốn chất liệu để đổi.
+1. **Đầu trang:** ảnh lớn món thật có khắc tên, ô gõ tên với mẫu chữ đổi theo, chọn màu nhựa, nút sang trang món.
+2. **Chữ được làm thế nào:** khắc nổi, khắc chìm, xuyên sáng, mỗi kiểu một ảnh chụp món thật.
 3. **Món đang nhận đặt**, ảnh lớn.
 4. **Khắc cho dịp nào?** Sáu dịp, có số ngày còn lại và hạn đặt.
 5. **Từ cái tên tới món đồ:** bốn bước, ảnh thật.
@@ -202,14 +206,13 @@ Không có mục đánh giá cho tới khi có đánh giá thật.
 
 ### 4.2 Trang món
 
-Ảnh thật (đèn có nút tắt bật), tên, đoạn tả viết riêng cho món đó, giá, số ngày làm, ô gõ tên, kiểu khắc, màu, kích thước cạnh vật quen thuộc, nút nhắn shop, nhựa và cách giữ, giới hạn về nóng và va đập, món cùng dịp. Món có điện ghi thêm nguồn, công suất và số giấy hợp quy.
+Ảnh thật, tên, đoạn tả viết riêng cho món đó, giá, số ngày làm, ô gõ tên, kiểu khắc, màu, kích thước cạnh vật quen thuộc, nút nhắn shop, nhựa và cách giữ, giới hạn về nóng và va đập, món cùng dịp. Món có điện ghi thêm nguồn, công suất và số giấy hợp quy.
 
 ### 4.3 Công cụ gõ tên
 
 | Phần | Cách làm |
 |---|---|
-| Tên trên chụp đèn | Hai ảnh thật chụp cùng một chỗ đặt máy, một lúc tắt, một lúc bật. Chữ vẽ bằng canvas, uốn cong quanh chụp rồi nhân màu lên ảnh đang bật. Tắt đèn thì chữ mất theo |
-| Phiến ba kiểu khắc | WebGL viết tay, khoảng 100 dòng, không cần thư viện 3D. Máy không chạy được WebGL thì hiện chữ phẳng |
+| Mẫu chữ | Tên khách hiện phẳng trên nền màu nhựa, đúng phông sẽ khắc, tự nhỏ lại khi tên dài. Không giả vật liệu, bóng đổ hay nét lõm: món trông ra sao thì xem ảnh chụp |
 | Giới hạn | Tính từ bề rộng thật của chữ trên từng mẫu, sao cho nét mảnh nhất dày từ 0,8 mm. Quá dài thì báo ngay dưới ô nhập. Web mẫu đang chặn ở 14 ký tự 🧪 |
 | Kiểu khắc | Mỗi món chỉ hiện kiểu làm được |
 | Lưu | Nằm trên link và trong máy khách. Web không lưu tên khách lên máy chủ |
@@ -294,8 +297,8 @@ personal-3d/
 │  ├─ app/             địa chỉ trang, mỗi file vài dòng. (vi) và (en) cùng gọi _trang/
 │  │                   kèm sitemap.ts, robots.ts, llms.txt/, global-not-found.tsx
 │  ├─ features/
-│  │  ├─ trang-chu/    cảnh đèn, bố cục trang chủ              (riêng của Khắc)
-│  │  ├─ thu-chu/      chữ trên chụp đèn, phiến ba kiểu khắc   (riêng của Khắc)
+│  │  ├─ trang-chu/    ảnh đầu trang, ba kiểu chữ              (riêng của Khắc)
+│  │  ├─ thu-chu/      ô gõ tên, đo chữ, mẫu chữ phẳng         (riêng của Khắc)
 │  │  ├─ khung-trang/  mon/  chu-de/  nhan-tin/                (phần chung)
 │  │  └─ danh-sach/  lam-rieng/  goi-y/                        (phần chung)
 │  ├─ shared/
@@ -314,10 +317,10 @@ personal-3d/
 
 | Nhóm | Trường chính |
 |---|---|
-| **Dịp, nhóm** | slug, tên, câu mở, bảng màu (`dem`, `son`, `nga`), ảnh bìa, ngày lễ, ngày mở, ngày đóng, hạn đặt, thứ tự |
+| **Dịp, nhóm** | slug, tên, câu mở, màu nhấn riêng (`tet`), ảnh bìa, ngày lễ, ngày mở, ngày đóng, hạn đặt, thứ tự |
 | **Món** | slug, mã `P3-01`, tên, các dịp, giá, các kiểu và giá cộng thêm, kích thước, số ngày làm, nhựa, lưu ý, ảnh thật, ngày in thử, `demo` |
 | **Khắc chữ** | kiểu khắc cho phép, bề rộng và chiều cao vùng chữ tính bằng mm, phông, vị trí chữ |
-| **Đèn** | ảnh lúc tắt, ảnh lúc bật, tâm và bán kính chụp đèn trong ảnh, nguồn điện, công suất tối đa |
+| **Đèn** | ảnh lúc tắt, ảnh lúc bật, nguồn điện, công suất tối đa |
 | **Hợp quy** | số giấy, nơi cấp, ngày hết hạn. Bắt buộc với món có điện, thiếu thì build dừng |
 | **Quyền thiết kế** | tự vẽ, hoặc mẫu theo giấy phép CC0, CC BY, CC BY-SA. Mẫu theo giấy phép phải ghi tên mẫu, tác giả, link gốc ([ADR-003](adr/003-mau-in-theo-giay-phep.md)) |
 | **Màu nhựa** | tên, mã màu hiển thị, ảnh cuộn thật, còn hàng |
@@ -426,7 +429,7 @@ Không tốn công vào những thứ không còn tác dụng: Google đã [bỏ
 
 ## 6. Hàng mở web 💡
 
-**Đang có trên web (29/12/2026):** 20 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 21 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
+**Đang có trên web (29/12/2026):** 25 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 26 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
 
 **Để một món thành hàng bán được:** mở lại link gốc xem giấy phép, tải tệp, in thử có khắc tên, chụp ảnh, tính lại giá theo giờ in và nhựa, thay ảnh rồi bỏ `demo`. Nên làm trước 8 đến 9 món dưới đây. Bảng này là đề xuất ban đầu, món 3 và món 4 đã thôi, hoa sen để nến và hộp nắp Kumiko thay vào.
 
@@ -459,7 +462,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 ### 6.2 Ảnh cần chụp
 
 - **Đèn:** một tấm lúc tắt, một tấm lúc bật, máy đặt trên chân, không nhúc nhích, khóa nét và khóa sáng. Thêm video 10 giây lúc bật đèn, trên tay, cận bề mặt, hộp quà.
-- **Món khác:** đặt trên gỗ sẫm hoặc vải đỏ son, một đèn rọi từ bên trái. Chính diện, trên tay, trong phòng, cận nét chữ, hộp quà.
+- **Món khác:** ánh sáng ban ngày cạnh cửa sổ, trên mặt gỗ hoặc nền sáng, chữ khắc đọc rõ. Không chụp nền đen. Chính diện, trên tay, trong phòng, cận nét chữ, hộp quà.
 - Ảnh trên web là ảnh của tác giả mẫu và ảnh Unsplash, **phải thay hết** bằng ảnh món của shop trước khi mở bán. Nguồn ghi ở `docs/nguon-anh.md`.
 
 ---
@@ -477,7 +480,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | **4. Quản trị** | sau 8/3 | D1, R2, trang tự thêm món và dịp | Tự thêm một dịp | Thêm hàng không cần sửa code hay file |
 | **5. Mở rộng** | theo số liệu | Trang 20/10, 20/11 và Tết 2028 làm trước dịp hai đến ba tháng, tìm quà, đơn số lượng, thanh toán | Chọn theo nhu cầu thật | Có số trước và sau |
 
-**Nếu tới 20/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Cảnh đầu trang chuyển sang bảng tên và phiến khắc, đèn mở bán sau.
+**Nếu tới 20/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Đầu trang vốn đã là món không có điện, đèn mở bán sau.
 
 **Nếu chưa mở sớm được** vì chưa có ảnh thật hoặc tên miền thì bỏ bước đó, các mốc khác giữ nguyên.
 
@@ -539,7 +542,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 |---|---|---|---|
 | 1 | Kế hoạch này đã ổn chưa, cần sửa gì? | ✅ Đã duyệt ngày 29/12/2026 | |
 | 2 | Tự in hay đặt xưởng, máy gì, khổ bao nhiêu, in được mấy màu? | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
-| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 20 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
+| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 25 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
 | 5 | Chọn tên miền ghép nào? Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
 | 6 | Link Zalo, Facebook, Instagram, Telegram? | Nút chép tin, ghi "đang cập nhật" | Mở web |
@@ -563,6 +566,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Đổi màu và ảnh (29/12/2026):** chủ shop thấy đen đỏ trông ma mị và chữ khắc dựng máy xấu. Web chuyển sang nền sáng, màu chính là men ngọc, giao diện tối vẫn còn nhưng khách phải tự chọn. Bỏ hẳn chữ vẽ trên chụp đèn và phiến khắc WebGL, thay bằng ảnh chụp món thật có tên. Gõ tên vẫn thấy ngay kiểu chữ, độ dài và màu nhựa trên một mẫu phẳng. Mã trang nhẹ đi vì không còn bộ dựng hình. Thêm năm món có ảnh chụp thật đã in tên: thẻ quà khắc tên, thẻ quà viền hoa, thẻ tên thú cưng, hộp nam châm, bảng tên cửa nhà. Ảnh đầu trang chủ là thẻ quà khắc tên.
 - **Tiếng Anh (29/12/2026):** mọi trang có thêm bản tiếng Anh ở `/en`, mặc định vẫn là tiếng Việt, địa chỉ cũ giữ nguyên. Nút đổi ở đầu trang, trong thực đơn điện thoại và chân trang, mở đúng trang đang xem và giữ tên đã gõ. Lời nhắn gửi shop từ bản tiếng Anh cũng viết bằng tiếng Anh. Giá, số ngày, ảnh chỉ khai một lần ở bản tiếng Việt. Lý do chọn cách làm ở ADR-004.
 - **Giao diện sáng tối (29/12/2026):** thêm nút đổi trên đầu trang, mặc định là tối vì đó là bảng màu gốc của thương hiệu. Bản sáng dùng bảng Giấy ngà. Lựa chọn nhớ trên máy khách, đặt trước khi trang hiện nên không nháy màu. Các trang để đọc trước đây luôn nền ngà, nay theo giao diện khách chọn. Cảnh đèn, trang dịp nền đỏ và chân trang giữ nguyên ở cả hai. Màu viền đậm của bảng Giấy ngà sẫm hơn một chút cho đủ 3:1.
 - **Món thật (29/12/2026):** thay hàng mẫu bằng 20 món in từ mẫu trên Printables, chỉ nhận giấy phép cho bán và cho sửa. Mỗi món ghi tác giả, link gốc, giấy phép, và có trang `/nguon-mau` gom lại. Ảnh là ảnh bản in của tác giả, có nhãn, chưa có phần khắc tên. Trang dịp "Đèn" thành "Đèn và nến" vì đã đủ món. Địa chỉ `/mon/khoi-ten-de-ban` và `/mon/den-dau-giuong` chuyển hướng sang món gần nhất. Giá vẫn là ước lượng nên web vẫn chặn Google.

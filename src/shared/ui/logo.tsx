@@ -6,7 +6,7 @@ import { thuongHieu } from "@/shared/config/brand";
 type SvgTinh = { src: string; width: number; height: number };
 type Props = {
   ban?: "chinh" | "nho";
-  /** Đứng trên nền đổi theo giao diện sáng tối. Không có thì logo dành cho nền tối. */
+  /** Đứng trên nền đổi theo giao diện sáng tối. Không có thì logo dành cho nền đậm. */
   theoGiaoDien?: boolean;
   className?: string;
 };
@@ -17,8 +17,8 @@ export function Logo({ ban = "nho", theoGiaoDien, className = "" }: Props) {
   if (!theoGiaoDien) return <Hinh f={toi} className={className} />;
   return (
     <>
-      <Hinh f={toi} className={`${className} sang:hidden`} />
-      <Hinh f={nhoSang as SvgTinh} className={`${className} hidden sang:block`} lazy />
+      <Hinh f={nhoSang as SvgTinh} className={`${className} toi:hidden`} />
+      <Hinh f={toi} className={`${className} hidden toi:block`} lazy />
     </>
   );
 }

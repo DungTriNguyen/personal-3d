@@ -39,7 +39,7 @@ export const metadataChung: Metadata = {
 };
 
 export const viewportChung: Viewport = {
-  themeColor: mauTrinhDuyet.toi,
+  themeColor: mauTrinhDuyet.sang,
   colorScheme: "dark light",
   viewportFit: "cover",
 };

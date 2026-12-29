@@ -8,11 +8,9 @@ import { gonMon, KhungMon, LuoiMon } from "@/features/mon";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { duongDanLd, monLd, pageMetadata } from "@/shared/lib/seo";
-import { Anh } from "@/shared/ui/anh";
 import { BoAnh } from "@/shared/ui/bo-anh";
 import { DuongDan } from "@/shared/ui/duong-dan";
 import { GhiCong } from "@/shared/ui/ghi-cong";
-import { NhanAnh } from "@/shared/ui/nhan-anh";
 
 /** Địa chỉ giống nhau ở mọi ngôn ngữ. */
 export const thamSo = async () => (await getKho(MAC_DINH).dsMon()).map(({ slug }) => ({ slug }));
@@ -43,8 +41,6 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
     { ten: chu.chung.tatCaMon, href: "/mon" },
     { ten: mon.ten, href: `/mon/${mon.slug}` },
   ];
-  const [anhDau, ...anhKhac] = mon.anh;
-  const chupThat = anhDau!.loai !== "xem-thu" && !mon.den?.canh;
   const soLieu: [string, string][] = [
     [t.kichThuoc, mon.kichThuoc],
     [t.chatLieu, mon.nhua],
@@ -72,8 +68,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
             <p className="mt-3 max-w-[52ch] text-[1.1rem]">{mon.cauTa}</p>
           </>
         }
-        anhThat={chupThat && <BoAnh ds={mon.anh} nn={nn} />}
-        anhCho={!chupThat && <Anh anh={anhDau!} sizes="(min-width: 1024px) 56vw, 100vw" uuTien />}
+        anh={<BoAnh ds={mon.anh} nn={nn} />}
         than={
           <>
             <div className="grid max-w-[62ch] gap-4">
@@ -87,13 +82,6 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
                 </p>
               )}
             </div>
-            {!chupThat &&
-              anhKhac.map((a) => (
-                <div key={a.tep} className="relative mt-6">
-                  <Anh anh={a} sizes="(min-width: 1024px) 38vw, 100vw" className="w-full" />
-                  <NhanAnh loai={a.loai} chu={chu} />
-                </div>
-              ))}
             <dl className="so-lieu mt-6">
               {soLieu.map(([k, v]) => (
                 <div key={k}>
