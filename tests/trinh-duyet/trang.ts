@@ -12,6 +12,7 @@ export const TRANG = [
   "/cach-dat",
   "/hoi-dap",
   "/lien-he",
+  "/ve-chung-toi",
   "/lam-rieng",
   "/chinh-sach/doi-tra",
   "/goi-y/tan-gia-nen-tang-gi",
@@ -28,6 +29,7 @@ export const TRANG = [
   "/en/hoi-dap",
   "/en/lam-rieng",
   "/en/lien-he",
+  "/en/ve-chung-toi",
   "/en/goi-y/loi-chuc-tan-gia",
 ];
-export const RONG = [360, 390, 430, 768, 1024, 1440];
+export const RONG = [320, 360, 390, 430, 768, 1024, 1440, 1920];

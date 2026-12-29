@@ -1,4 +1,5 @@
 import type { Rong } from "./chu-giao-dien";
+import { thuongHieu } from "./brand";
 
 /**
  * Chữ của các trang chỉ máy chủ vẽ, bản tiếng Việt. Bản tiếng Anh ở chu-trang.en.ts. Tách khỏi chu-giao-dien.ts để điện thoại không phải tải kèm.
@@ -118,6 +119,56 @@ export const chuTrangVi = {
     thiepTa: "Câu dài thì để trên thiệp. Bạn chép rồi sửa tên lại cho hợp.",
     khacDe: "Bài khác",
     mua: (dip: string) => `Xem món hợp ${dip.toLowerCase()}`,
+  },
+  veChungToi: {
+    tieuDe: `Về ${thuongHieu.ten}`,
+    moDau: `${thuongHieu.ten} làm đồ in 3D có tên người nhận: thẻ quà, bảng tên, móc khóa, hộp, đồ để nến. Mỗi món làm cho đúng một người, nên shop chỉ in sau khi bạn đã xem hình và đồng ý.`,
+    tenDe: `Vì sao tên là ${thuongHieu.ten}`,
+    lamDe: "Chữ được làm ra sao",
+    lam: [
+      {
+        de: "Dựng chữ vào khối",
+        ta: "Shop dựng tên của bạn ngay trong hình 3D của món, chỉnh nét và dấu tiếng Việt cho đủ dày để in được.",
+      },
+      {
+        de: "Gửi hình cho bạn soát",
+        ta: "Bạn xem đúng chữ, đúng dấu, đúng màu. Chưa ổn thì shop sửa, bạn đồng ý rồi máy mới chạy.",
+      },
+      {
+        de: "In chữ cùng lúc với món",
+        ta: "Máy đắp nhựa từng lớp mỏng, chữ nằm liền trong món. Đây là in 3D, không phải chạm tay hay khắc laser.",
+      },
+      {
+        de: "Chà mép, chụp ảnh, gửi đi",
+        ta: "Shop chụp món vừa làm cho bạn xem trước khi đóng gói.",
+      },
+    ],
+    anhIn: "Đầu in đang chạy lớp nhựa màu cam đầu tiên",
+    mauDe: "Mẫu lấy từ đâu",
+    mau: [
+      "Phần lớn món trên web dựa trên mẫu của các tác giả chia sẻ trên mạng, loại giấy phép cho in bán và cho chỉnh sửa. Shop làm phần chữ theo từng đơn.",
+      "Trang món nào cũng ghi tên tác giả, link gốc và giấy phép. Shop không nhận in nhân vật, logo hay mẫu của người khác khi chưa được phép.",
+    ],
+    mauNut: "Xem nguồn từng mẫu và ảnh",
+    giuDe: "Shop giữ những điều này",
+    giu: [
+      "Ghi giá ngay trên trang món, không bắt bạn nhắn tin mới biết giá.",
+      "Nói trước điểm yếu của món: nhựa mềm khi nóng, chữ nhỏ quá thì không rõ, đồ dán keo cần nhẹ tay.",
+      "Chỉ dùng tên và ảnh bạn gửi để làm món. Muốn đăng ảnh món của bạn thì shop hỏi trước.",
+      "Không đăng đánh giá hay số đã bán khi chưa có thật.",
+    ],
+    khongDe: "Shop chưa làm",
+    khong: [
+      "Đồ đựng thức ăn và đồ chơi cho trẻ nhỏ.",
+      "Đèn cắm điện. Mẫu đèn trên web chưa nhận đặt.",
+      "Đồ chịu lực lớn hoặc chịu nóng, như phụ tùng xe, đế nồi.",
+    ],
+    nayDe: "Web đang ở bước nào",
+    nay: "Web còn là bản xem thử. Ảnh món là ảnh bản in của tác giả mẫu, có ghi nhãn trên từng ảnh. Giá, cỡ và số ngày làm là dự kiến. Shop thay bằng ảnh và số thật sau khi in từng món.",
+    hoiDe: "Bạn cần món nào",
+    hoi: "Chọn một món rồi gõ tên để xem kiểu chữ. Chưa thấy món mình cần thì gửi shop một tấm ảnh hoặc hình phác tay.",
+    nutMon: "Xem các món",
+    nutRieng: "Kể món bạn cần",
   },
   nguonMau: {
     tieuDe: "Nguồn mẫu và ảnh",

@@ -28,7 +28,7 @@ export function DauTrang({ nn, dip }: { nn: NgonNgu; dip: DipDayDu[] }) {
       <ThongBaoDip
         ds={dip.map(({ slug, ten, thuTu, ngayLe, moTu, hanDat }) => ({ slug, ten, thuTu, ngayLe, moTu, hanDat }))}
       />
-      <header className="sticky top-0 z-30 flex h-(--cao-dau) items-center gap-2 bg-nen bien text-chu lg:gap-[clamp(16px,3vw,44px)]">
+      <header className="sticky top-0 z-30 flex h-(--cao-dau) items-center gap-1 bg-nen bien text-chu min-[360px]:gap-2 lg:gap-[clamp(16px,3vw,44px)]">
         <LienKet
           href="/"
           aria-label={`${thuongHieu.ten}, ${chu.chung.trangChu.toLowerCase()}`}
@@ -48,7 +48,9 @@ export function DauTrang({ nn, dip }: { nn: NgonNgu; dip: DipDayDu[] }) {
           <NutNgonNgu gon className="nut-tron hidden text-[.95rem] font-semibold lg:inline-grid" />
           <NutGiaoDien className="nut-tron" />
         </div>
-        <NutNhan className="nut nut-son min-h-11 px-4 py-2">{chu.chung.nhanShop}</NutNhan>
+        <NutNhan className="nut nut-son min-h-11 px-3 py-2 whitespace-nowrap min-[360px]:px-4">
+          {chu.chung.nhanShop}
+        </NutNhan>
         <ThucDon mon={mon} trang={trang} />
       </header>
     </>

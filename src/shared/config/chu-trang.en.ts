@@ -1,4 +1,5 @@
 import type { ChuTrang } from "./chu-trang";
+import { thuongHieu } from "./brand";
 
 /** Bản tiếng Anh của chu-trang.ts. */
 export const chuTrangEn: ChuTrang = {
@@ -127,6 +128,56 @@ export const chuTrangEn: ChuTrang = {
     thiepTa: "Long text belongs on the card. Copy one and change the names.",
     khacDe: "Other guides",
     mua: () => "See the gifts for this occasion",
+  },
+  veChungToi: {
+    tieuDe: `About ${thuongHieu.ten}`,
+    moDau: `${thuongHieu.ten} makes 3D printed things with a person's name on them: gift tags, name plates, keychains, boxes and candle holders. Each piece is for one person, so we only print after you have seen the drawing and said yes.`,
+    tenDe: `Why the name ${thuongHieu.ten}`,
+    lamDe: "How the letters are made",
+    lam: [
+      {
+        de: "We build the name into the model",
+        ta: "Your name goes straight into the 3D model of the item. We adjust the strokes and Vietnamese accents so they are thick enough to print.",
+      },
+      {
+        de: "You check the drawing",
+        ta: "Look at the spelling, the accents and the colour. If something is off we fix it, and the printer starts only after you agree.",
+      },
+      {
+        de: "Letters print with the item",
+        ta: "The printer lays down thin layers of plastic, so the letters are part of the piece. This is 3D printing, not hand carving or laser engraving.",
+      },
+      {
+        de: "Tidy the edges, take a photo, send it",
+        ta: "We photograph the finished piece for you to see before we pack it.",
+      },
+    ],
+    anhIn: "Print head laying down the first layer of orange plastic",
+    mauDe: "Where the designs come from",
+    mau: [
+      "Most items here are based on designs shared online under licences that allow selling prints and making changes. We set the lettering for each order.",
+      "Every item page names the designer, the original link and the licence. We do not print characters, logos or other people's designs without permission.",
+    ],
+    mauNut: "See the credit for each design and photo",
+    giuDe: "What we stick to",
+    giu: [
+      "Prices are on the item page. You do not have to message us to find out.",
+      "We tell you the weak points first: plastic softens in heat, tiny letters are hard to read, glued parts need a gentle hand.",
+      "Names and photos you send are used only to make your item. If we want to post a picture of it, we ask first.",
+      "No reviews or sales numbers until there are real ones.",
+    ],
+    khongDe: "What we do not make yet",
+    khong: [
+      "Food containers and toys for small children.",
+      "Plug-in lamps. The lamp shown here is not open for orders.",
+      "Parts that carry heavy loads or heat, such as car parts or pot stands.",
+    ],
+    nayDe: "Where the site is now",
+    nay: "This site is still a preview. Item photos show the designers' own prints and are labelled as such. Prices, sizes and lead times are estimates. We replace them with our own photos and figures as we print each item.",
+    hoiDe: "What do you need",
+    hoi: "Pick an item and type a name to see the lettering. If nothing fits, send us a photo or a sketch.",
+    nutMon: "See all items",
+    nutRieng: "Tell us what you need",
   },
   nguonMau: {
     tieuDe: "Design and photo credits",
