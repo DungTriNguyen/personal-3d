@@ -2,8 +2,16 @@ import type { MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { TheMon } from "./the-mon";
 
+interface Props {
+  ds: MonDayDu[];
+  nn: NgonNgu;
+  cap?: "h2" | "h3";
+  /** Lưới chính ở đầu trang: tải trước ảnh món đầu. Lưới gợi ý cuối trang thì không. */
+  dauTrang?: boolean;
+}
+
 /** Lưới món. Món đầu được ô rộng khi số món lẻ, nên hàng cuối không bị hở. */
-export function LuoiMon({ ds, nn, cap }: { ds: MonDayDu[]; nn: NgonNgu; cap?: "h2" | "h3" }) {
+export function LuoiMon({ ds, nn, cap, dauTrang = false }: Props) {
   const bonCot = ds.length % 4 === 0;
   const rongDt = ds.length % 2 === 1;
   const rongMt = !bonCot && ds.length % 3 === 2;
@@ -18,7 +26,7 @@ export function LuoiMon({ ds, nn, cap }: { ds: MonDayDu[]; nn: NgonNgu; cap?: "h
               mon={m}
               nn={nn}
               cap={cap}
-              uuTien={i === 0}
+              uuTien={dauTrang && i === 0}
               className={mt ? "lg:grid-rows-[1fr_auto]" : ""}
               khung={`${dt ? "aspect-[16/11]" : "aspect-square"} ${mt ? "lg:aspect-auto lg:min-h-full" : "lg:aspect-square"}`}
               sizes={`${mt ? "(min-width: 1024px) 62vw" : bonCot ? "(min-width: 1024px) 23vw" : "(min-width: 1024px) 30vw"}, ${dt ? "100vw" : "50vw"}`}

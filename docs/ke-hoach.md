@@ -377,12 +377,14 @@ Lượt tìm trung bình mỗi tháng ở Việt Nam, từ 12/2025 đến 11/202
 | `/chu-de/tan-gia` | quà tân gia | quà tặng tân gia, quà mừng tân gia | Quà tân gia khắc tên gia chủ \| Khắc |
 | `/goi-y/tan-gia-nen-tang-gi` | tân gia nên tặng gì | | Tân gia nên tặng gì? Chọn theo ngân sách \| Khắc |
 | `/goi-y/loi-chuc-tan-gia` | lời chúc tân gia | | Lời chúc tân gia ngắn, vừa để khắc lên quà \| Khắc |
-| `/chu-de/8-3` | quà 8/3 | cho vợ, cho mẹ, cho cô giáo | Quà 8/3 khắc tên cho vợ, mẹ, cô giáo \| Khắc |
+| `/chu-de/8-3` | bình hoa khắc tên | hoa tulip in 3D, tặng 8/3 | Tulip, bình hoa khắc tên người nhận dịp 8/3 \| Khắc |
+| `/chu-de/valentine` | hộp tim khắc tên | khắc tên hai người, Valentine | Hộp tim khắc tên hai người tặng Valentine \| Khắc |
+| `/chu-de/sinh-nhat` | đánh dấu sách khắc tên | món khắc tên tặng sinh nhật | Móc khóa, đánh dấu sách khắc tên tặng sinh nhật \| Khắc |
 | `/chu-de/tet` | chữ Phúc trang trí Tết | chữ Phúc | Chữ Phúc khắc tên gia đình trang trí Tết \| Khắc |
 | `/mon/moc-khoa-ten` | móc khóa khắc tên | móc khóa chữ cái, móc khóa tên | Móc khóa khắc tên, móc khóa chữ cái \| Khắc |
 | `/lam-rieng` | in 3D theo yêu cầu | móc khóa theo yêu cầu | In 3D theo yêu cầu, có khắc tên \| Khắc |
 
-Mỗi từ khóa chính chỉ giao cho một trang, để các trang không tranh nhau. Trang 20/10 và 20/11 làm sau khi mở web, trước dịp hai đến ba tháng. "Khắc" là chữ thường gặp, nên trang chủ và ảnh chia sẻ luôn ghi kèm ngành hàng.
+Mỗi từ khóa chính chỉ giao cho một trang, để các trang không tranh nhau. Ba trang 8/3, Valentine, sinh nhật chỉ nói món lẻ khắc tên, không nhắm từ khóa quà chung như "quà 8/3" và không bán hộp quà gói sẵn (chủ shop chọn 29/12/2026). Trang 20/10 và 20/11 làm sau khi mở web, trước dịp hai đến ba tháng. "Khắc" là chữ thường gặp, nên trang chủ và ảnh chia sẻ luôn ghi kèm ngành hàng.
 
 #### Kỹ thuật, có từ ngày đầu
 
@@ -566,6 +568,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Ba trang dịp chỉ nói món lẻ (29/12/2026):** chủ shop chọn giữ trang 8/3, Valentine, sinh nhật và đổi nội dung, không bán hộp quà gói sẵn. Tiêu đề và mô tả nêu tên món cụ thể thay cho từ khóa quà chung. Địa chỉ trang, món và mốc mở web trước 28/2/2027 giữ nguyên. Ảnh gợi ý cùng dịp ở trang món không còn tải trước.
 - **Trang về chúng tôi và kiểm tra web (29/12/2026):** thêm `/ve-chung-toi` và `/en/ve-chung-toi`, chỉ viết điều web và chính sách đã có, không tự đặt chuyện về người làm hay số năm. Câu chuyện của tên nằm trong `brand/brand.json`. Đo bằng Lighthouse trên máy thử, giả lập điện thoại: trang chủ từ 94 lên 99 điểm, trang tất cả món từ 94 lên 99 (ảnh chính hiện sau 2,9 xuống 1,5 giây), trang dịp Tết từ 94 lên 99 (3,0 xuống 1,6 giây), nhờ tải trước ảnh món đầu tiên. Bảo mật: thêm hai tiêu đề bảo vệ, nâng một thư viện phụ, `npm audit` từ 4 cảnh báo về 0. Hiển thị: nút nhắn shop không còn xuống dòng ở 320 px, ảnh đầu trang không chiếm hết màn hình khi xoay ngang.
 - **Đổi màu và ảnh (29/12/2026):** chủ shop thấy đen đỏ trông ma mị và chữ khắc dựng máy xấu. Web chuyển sang nền sáng, màu chính là men ngọc, giao diện tối vẫn còn nhưng khách phải tự chọn. Bỏ hẳn chữ vẽ trên chụp đèn và phiến khắc WebGL, thay bằng ảnh chụp món thật có tên. Gõ tên vẫn thấy ngay kiểu chữ, độ dài và màu nhựa trên một mẫu phẳng. Mã trang nhẹ đi vì không còn bộ dựng hình. Thêm năm món có ảnh chụp thật đã in tên: thẻ quà khắc tên, thẻ quà viền hoa, thẻ tên thú cưng, hộp nam châm, bảng tên cửa nhà. Ảnh đầu trang chủ là thẻ quà khắc tên.
 - **Tiếng Anh (29/12/2026):** mọi trang có thêm bản tiếng Anh ở `/en`, mặc định vẫn là tiếng Việt, địa chỉ cũ giữ nguyên. Nút đổi ở đầu trang, trong thực đơn điện thoại và chân trang, mở đúng trang đang xem và giữ tên đã gõ. Lời nhắn gửi shop từ bản tiếng Anh cũng viết bằng tiếng Anh. Giá, số ngày, ảnh chỉ khai một lần ở bản tiếng Việt. Lý do chọn cách làm ở ADR-004.

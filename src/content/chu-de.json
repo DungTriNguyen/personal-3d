@@ -70,10 +70,10 @@
   {
     "slug": "valentine",
     "ten": "Valentine",
-    "tieuDe": "Quà Valentine khắc tên hai người",
+    "tieuDe": "Hộp tim, móc khóa khắc tên hai người",
     "cauTa": "Chủ nhật 14/2.",
     "moDau": [
-      "Hộp tim thì tiệm quà nào cũng bán. Khắc hai cái tên lên nắp thì chỉ còn một chiếc như vậy. Bạn gõ thử hai tên vào khung của từng món để xem dài ngắn ra sao.",
+      "Trang này gom các món lẻ khắc được hai cái tên để tặng Valentine: hộp tim, chân nến trái tim, móc khóa. Shop làm từng món theo tên, không bán hộp quà gói sẵn. Bạn gõ thử hai tên vào khung của từng món để xem dài ngắn ra sao.",
       "Năm nay 14/2 rơi vào tuần sau Tết, xưởng và bên giao hàng nghỉ mấy ngày. Bạn nên nhắn trước Tết để chắc tay."
     ],
     "goiY": [
@@ -83,8 +83,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Quà Valentine khắc tên hai người",
-      "moTa": "Quà Valentine khắc tên hai người: hộp tim, chân nến trái tim, móc khóa tên. Gõ tên xem kiểu chữ, shop gửi hình duyệt trước khi in."
+      "tieuDe": "Hộp tim khắc tên hai người tặng Valentine",
+      "moTa": "Hộp tim, chân nến trái tim, móc khóa khắc tên hai người, đặt từng món cho Valentine. Gõ tên xem kiểu chữ, shop gửi hình duyệt trước khi in."
     },
     "capNhat": "2026-12-29",
     "anhBia": {
@@ -101,10 +101,10 @@
   {
     "slug": "8-3",
     "ten": "Mùng 8 tháng 3",
-    "tieuDe": "Quà 8/3 khắc tên cho vợ, mẹ, cô giáo",
+    "tieuDe": "Tulip, bình hoa, bảng tên khắc tên tặng 8/3",
     "cauTa": "Thứ hai 8/3.",
     "moDau": [
-      "Hoa tươi ba ngày là tàn. Cành tulip in 3D thì còn nguyên, bình hoa trái tim có khắc lời nhắn thì sang năm cắm bó khác vào.",
+      "Hoa tươi ba ngày là tàn. Cành tulip in 3D thì còn nguyên, bình hoa trái tim có khắc lời nhắn thì sang năm cắm bó khác vào. Shop nhận từng món lẻ có tên, không bán hộp quà gói sẵn.",
       "Tặng cô giáo hay chị trưởng phòng, bảng tên để bàn là món dùng hằng ngày. Bạn nhớ hỏi kỹ cách viết tên có dấu trước khi nhắn shop."
     ],
     "goiY": [
@@ -118,8 +118,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Quà 8/3 khắc tên cho vợ, mẹ, cô giáo",
-      "moTa": "Quà 8/3 khắc tên người nhận: hoa tulip, bình hoa có lời nhắn, hộp nữ trang, bảng tên cho cô giáo. Gõ tên xem thử, nhắn shop trước hạn để kịp ngày."
+      "tieuDe": "Tulip, bình hoa khắc tên người nhận dịp 8/3",
+      "moTa": "Cành tulip, bình hoa có lời nhắn, hộp nữ trang, bảng tên để bàn khắc tên người nhận dịp 8/3. Đặt từng món, gõ tên xem thử trước khi nhắn shop."
     },
     "capNhat": "2026-12-29",
     "anhBia": {
@@ -136,10 +136,10 @@
   {
     "slug": "sinh-nhat",
     "ten": "Sinh nhật",
-    "tieuDe": "Quà sinh nhật khắc tên",
+    "tieuDe": "Món nhỏ khắc tên tặng sinh nhật",
     "cauTa": "Có tên người được tặng.",
     "moDau": [
-      "Món có tên thì người nhận biết ngay là bạn đã chuẩn bị trước, không phải tiện đường ghé mua. Móc khóa, giá điện thoại và thẻ đánh dấu sách làm nhanh nhất nếu sinh nhật đã gần kề.",
+      "Đây là các món lẻ khắc tên người nhận, đặt từ một món, không phải hộp quà gói sẵn. Móc khóa, giá điện thoại và thẻ đánh dấu sách làm nhanh nhất nếu sinh nhật đã gần kề.",
       "Muốn khắc thêm ngày sinh thì gõ chung một dòng để xem có vừa không. Khung xem thử báo ngay khi chữ quá dài."
     ],
     "goiY": [
@@ -149,8 +149,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Quà sinh nhật khắc tên người nhận",
-      "moTa": "Quà sinh nhật khắc tên: móc khóa tên, đánh dấu sách mèo, chặn sách tinh thể, hộp tim. Gõ tên xem thử, chọn màu, nhắn shop để hỏi ngày kịp giao."
+      "tieuDe": "Móc khóa, đánh dấu sách khắc tên tặng sinh nhật",
+      "moTa": "Móc khóa tên, đánh dấu sách mèo, chặn sách tinh thể, hộp tim khắc tên tặng sinh nhật. Đặt từng món, gõ tên xem thử, nhắn shop hỏi ngày kịp giao."
     },
     "capNhat": "2026-12-29",
     "anhBia": {

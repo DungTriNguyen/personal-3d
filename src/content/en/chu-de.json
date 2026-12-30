@@ -53,10 +53,10 @@
   },
   "valentine": {
     "ten": "Valentine's Day",
-    "tieuDe": "Valentine's gifts with both your names",
+    "tieuDe": "Heart boxes and keychains with both your names",
     "cauTa": "Sunday 14 February.",
     "moDau": [
-      "Every gift shop sells heart boxes. Engrave two names on the lid and there is only one like it. Type both names into any item to see how they fit.",
+      "These are single items that take two names for Valentine's Day: heart boxes, a heart tealight holder, keychains. We make each one to order and do not sell ready-packed gift sets. Type both names into any item to see how they fit.",
       "This year 14 February comes the week after Tet, when the workshop and the couriers take a few days off. Message us before Tet to be safe."
     ],
     "goiY": [
@@ -66,8 +66,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Personalised Valentine's gifts for two",
-      "moTa": "Valentine's gifts engraved with two names: heart box, heart tealight holder, name keychain. Preview the names live, approve the image, then we print."
+      "tieuDe": "Heart boxes with two names for Valentine's Day",
+      "moTa": "Heart box, heart tealight holder or keychain with two names, made one at a time for Valentine's Day. Preview the names, approve the image, then we print."
     },
     "anhBia": {
       "ta": "Lattice heart tealight holder glowing yellow in a dark room"
@@ -75,10 +75,10 @@
   },
   "8-3": {
     "ten": "Women's Day",
-    "tieuDe": "Women's Day gifts for wives, mums and teachers",
+    "tieuDe": "Tulips, vases and name plates for Women's Day",
     "cauTa": "Monday 8 March.",
     "moDau": [
-      "Fresh flowers last three days. A printed tulip stays as it is, and a heart vase with a message on it takes a new bunch next year.",
+      "Fresh flowers last three days. A printed tulip stays as it is, and a heart vase with a message on it takes a new bunch next year. We make single items with a name on them, not ready-packed gift sets.",
       "For a teacher or a manager, a desk name plate gets used every day. Check how they spell their name, accents included, before you message us."
     ],
     "goiY": [
@@ -92,8 +92,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Personalised Women's Day gifts, 8 March",
-      "moTa": "Women's Day gifts with her name: tulip, vase with a message, jewellery box, desk name plate for a teacher. Preview the name and order before the cutoff."
+      "tieuDe": "Tulips and vases with her name for 8 March",
+      "moTa": "A tulip, a vase with a message, a jewellery box or a desk name plate with her name for Women's Day. Order single items and preview the name first."
     },
     "anhBia": {
       "ta": "A red tulip with green leaves held against a grey wall"
@@ -101,10 +101,10 @@
   },
   "sinh-nhat": {
     "ten": "Birthday",
-    "tieuDe": "Birthday gifts with a name on them",
+    "tieuDe": "Small birthday items with a name on them",
     "cauTa": "With the name of the person you give it to.",
     "moDau": [
-      "A gift with a name on it shows you planned ahead and did not grab it on the way. Keychains, phone stands and bookmarks are the quickest to make if the birthday is close.",
+      "These are single items with the person's name, from one piece up, not ready-packed gift sets. Keychains, phone stands and bookmarks are the quickest to make if the birthday is close.",
       "To add the birth date, type it on the same line and see if it fits. The preview tells you straight away when the text is too long."
     ],
     "goiY": [
@@ -114,8 +114,8 @@
       }
     ],
     "seo": {
-      "tieuDe": "Personalised birthday gifts, 3D printed",
-      "moTa": "Birthday gifts with a name: keychain, cat bookmark, crystal bookends, heart box. Preview the name, pick a colour, and ask us when it can arrive."
+      "tieuDe": "Name keychains and bookmarks for birthdays",
+      "moTa": "Name keychain, cat bookmark, crystal bookends or heart box with a birthday name on it. Order single items, preview the name, and ask when it can arrive."
     },
     "anhBia": {
       "ta": "Eight two-colour name keychains with metal rings on black leather"
