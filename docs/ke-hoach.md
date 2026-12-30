@@ -49,7 +49,7 @@ Không sửa code của bốn dự án trên.
 | Giá | Đèn 390.000 đến 590.000đ, món khắc tên 49.000 đến 300.000đ 🧪 |
 | Kênh chốt | Zalo, Messenger là chính. Instagram, Telegram là phụ 💡 (link ❓) |
 | Giỏ hàng, thanh toán | Không có ở bản đầu ✅ |
-| Tự in hay đặt xưởng | ❓ |
+| Tự in hay đặt xưởng | Đặt xưởng hoặc cá nhân có máy in để thử trước ✅ |
 | Không đưa lên web, repo, Drive | Giá vốn, lợi nhuận, nhà cung cấp, thông tin khách |
 
 ### 1.1 Luồng mua
@@ -543,7 +543,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 | # | Câu hỏi | Nếu chưa trả lời, làm theo | Cần trước |
 |---|---|---|---|
 | 1 | Kế hoạch này đã ổn chưa, cần sửa gì? | ✅ Đã duyệt ngày 29/12/2026 | |
-| 2 | Tự in hay đặt xưởng, máy gì, khổ bao nhiêu, in được mấy màu? | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
+| 2 | ~~Tự in hay đặt xưởng?~~ Đã chốt 30/12: đặt ngoài để thử trước. Còn lại: chọn nơi in lâu dài sau đợt thử | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
 | 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 25 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
 | 5 | Chọn tên miền ghép nào? (29/12: chưa có) Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
@@ -568,6 +568,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Đặt ngoài in thử (30/12/2026):** chủ shop chọn đặt xưởng hoặc hợp tác với người có máy in để thử trước, chưa tự in. Đợt một gồm thẻ quà, móc khóa, bảng tên cửa nhà và mặt tên chữ Phúc, đều hai màu và đổi màu một lần theo độ cao để máy một màu cũng in được. Tên nơi in và báo giá không ghi ở đây.
 - **Bỏ việc hỏi Bộ Công Thương (30/12/2026):** chủ shop đã đọc luật, web chỉ dẫn khách sang kênh chat nên không phải thông báo. Đối chiếu lại định nghĩa thì đúng vậy. Ranh giới cần giữ ghi ở mục 8.
 - **Ba trang dịp chỉ nói món lẻ (29/12/2026):** chủ shop chọn giữ trang 8/3, Valentine, sinh nhật và đổi nội dung, không bán hộp quà gói sẵn. Tiêu đề và mô tả nêu tên món cụ thể thay cho từ khóa quà chung. Địa chỉ trang, món và mốc mở web trước 28/2/2027 giữ nguyên. Ảnh gợi ý cùng dịp ở trang món không còn tải trước.
 - **Trang về chúng tôi và kiểm tra web (29/12/2026):** thêm `/ve-chung-toi` và `/en/ve-chung-toi`, chỉ viết điều web và chính sách đã có, không tự đặt chuyện về người làm hay số năm. Câu chuyện của tên nằm trong `brand/brand.json`. Đo bằng Lighthouse trên máy thử, giả lập điện thoại: trang chủ từ 94 lên 99 điểm, trang tất cả món từ 94 lên 99 (ảnh chính hiện sau 2,9 xuống 1,5 giây), trang dịp Tết từ 94 lên 99 (3,0 xuống 1,6 giây), nhờ tải trước ảnh món đầu tiên. Bảo mật: thêm hai tiêu đề bảo vệ, nâng một thư viện phụ, `npm audit` từ 4 cảnh báo về 0. Hiển thị: nút nhắn shop không còn xuống dòng ở 320 px, ảnh đầu trang không chiếm hết màn hình khi xoay ngang.
