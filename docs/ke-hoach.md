@@ -476,7 +476,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | **0. Chốt** | đến 5/1/2027 | Nhận diện ✅, kế hoạch, file in bảng thử | Duyệt kế hoạch, trả lời mục 9, gửi sáu câu ở mục 8.1, chọn tên miền | Có câu trả lời cho câu 1, 2, 3 |
 | **1. Nền và ba trang** | 6/1 đến 16/1 | Khung code theo Time Machine, SEO nền có từ ngày đầu, trang chủ, trang dịp, trang món với công cụ gõ tên | In bảng thử, một chụp đèn và **một bảng tên**, chụp ảnh | Tên trên đèn thật giống hình xem thử, bài kiểm tra SEO đều đạt |
 | **Bán thử Tết** | nhận đơn đến 25/1 | Ảnh và lời giới thiệu cho 2 đến 3 món **không có điện** | Bán qua tin nhắn | Biết khách hỏi gì, mua gì |
-| **Mở sớm cho Google** 💡 | khoảng 25/1 đến 30/1 | Đưa lên năm trang đã xong, có ảnh thật, chưa bán đèn: trang chủ, bảng tên, bài "tân gia nên tặng gì", cách đặt, liên hệ. Gửi sitemap | Đồng ý đưa lên, tên miền, link Zalo, hỏi thủ tục | Google đã đọc được các trang này |
+| **Mở sớm cho Google** 💡 | khoảng 25/1 đến 30/1 | Đưa lên năm trang đã xong, có ảnh thật, chưa bán đèn: trang chủ, bảng tên, bài "tân gia nên tặng gì", cách đặt, liên hệ. Gửi sitemap | Đồng ý đưa lên, tên miền, link Zalo | Google đã đọc được các trang này |
 | **2. Đủ trang** | 18/1 đến 20/2, nghỉ Tết | Các trang còn lại, trang tân gia và 8/3, bài lời chúc tân gia, danh sách, nhắn tin, kiểm thử | In và chụp 8 món | Không còn món mẫu, không còn ảnh mượn |
 | **3. Mở web** | 21/2 đến 28/2 | Đưa bản đủ lên Cloudflare, đo tốc độ, soát danh sách SEO ở mục 5.6 | Link liên hệ, chính sách | Chạy trên tên miền, kịp đơn 8/3 |
 | **4. Quản trị** | sau 8/3 | D1, R2, trang tự thêm món và dịp | Tự thêm một dịp | Thêm hàng không cần sửa code hay file |
@@ -497,7 +497,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | Cao | Đèn LED phải hợp quy trước khi bán | Mục 8.1 |
 | Cao | Tên không hiện rõ, hoặc hiện cả lúc tắt | In bảng thử ở mục 6.1 trước khi hứa với khách |
 | Cao | Chưa có món thật và ảnh thật | In ngay ở giai đoạn 1, không đợi web xong |
-| Cao | Nút "Nhắn shop" có thể bị xem là đặt hàng trực tuyến theo [Nghị định 248/2026](https://thuvienphapluat.vn/van-ban/Thuong-mai/Nghi-dinh-248-2026-ND-CP-huong-dan-Luat-Thuong-mai-dien-tu-713280.aspx) | Hỏi Bộ Công Thương trước khi mở web, tính cả lần mở sớm |
+| Thấp | Web thành nền tảng phải thông báo nếu cho đặt hàng ngay trên web. Theo Luật Thương mại điện tử 122/2025/QH15 (khoản 8 Điều 3, khoản 1 Điều 14), nghĩa vụ này gắn với chức năng giao kết hợp đồng ngay trên nền tảng ([bài tóm tắt](https://luatphongdang.vn/website-nao-phai-dang-ky-voi-bo-cong-thuong/)) | Chủ shop đã đọc luật và chốt không cần đăng ký (30/12/2026). Web chỉ mở kênh chat, không nhận đơn, không xác nhận đơn, không thu tiền. Thêm giỏ hàng hay thanh toán ở giai đoạn 5 thì phải làm thông báo trước |
 | Vừa | Chụp đèn nóng, biến dạng | Chỉ LED, dưới 9 W, thử bật liền 8 giờ |
 | Vừa | Dấu tiếng Việt mảnh hoặc dính nhau | Bản phông dày nét, tách dấu, thử với bộ tên khó |
 | Vừa | Ảnh nền tối nhìn bẩn trên màn hình kém | Xem trên điện thoại rẻ tiền, giữ chi tiết ở vùng tối, chữ không đè lên chỗ sáng |
@@ -568,6 +568,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Bỏ việc hỏi Bộ Công Thương (30/12/2026):** chủ shop đã đọc luật, web chỉ dẫn khách sang kênh chat nên không phải thông báo. Đối chiếu lại định nghĩa thì đúng vậy. Ranh giới cần giữ ghi ở mục 8.
 - **Ba trang dịp chỉ nói món lẻ (29/12/2026):** chủ shop chọn giữ trang 8/3, Valentine, sinh nhật và đổi nội dung, không bán hộp quà gói sẵn. Tiêu đề và mô tả nêu tên món cụ thể thay cho từ khóa quà chung. Địa chỉ trang, món và mốc mở web trước 28/2/2027 giữ nguyên. Ảnh gợi ý cùng dịp ở trang món không còn tải trước.
 - **Trang về chúng tôi và kiểm tra web (29/12/2026):** thêm `/ve-chung-toi` và `/en/ve-chung-toi`, chỉ viết điều web và chính sách đã có, không tự đặt chuyện về người làm hay số năm. Câu chuyện của tên nằm trong `brand/brand.json`. Đo bằng Lighthouse trên máy thử, giả lập điện thoại: trang chủ từ 94 lên 99 điểm, trang tất cả món từ 94 lên 99 (ảnh chính hiện sau 2,9 xuống 1,5 giây), trang dịp Tết từ 94 lên 99 (3,0 xuống 1,6 giây), nhờ tải trước ảnh món đầu tiên. Bảo mật: thêm hai tiêu đề bảo vệ, nâng một thư viện phụ, `npm audit` từ 4 cảnh báo về 0. Hiển thị: nút nhắn shop không còn xuống dòng ở 320 px, ảnh đầu trang không chiếm hết màn hình khi xoay ngang.
 - **Đổi màu và ảnh (29/12/2026):** chủ shop thấy đen đỏ trông ma mị và chữ khắc dựng máy xấu. Web chuyển sang nền sáng, màu chính là men ngọc, giao diện tối vẫn còn nhưng khách phải tự chọn. Bỏ hẳn chữ vẽ trên chụp đèn và phiến khắc WebGL, thay bằng ảnh chụp món thật có tên. Gõ tên vẫn thấy ngay kiểu chữ, độ dài và màu nhựa trên một mẫu phẳng. Mã trang nhẹ đi vì không còn bộ dựng hình. Thêm năm món có ảnh chụp thật đã in tên: thẻ quà khắc tên, thẻ quà viền hoa, thẻ tên thú cưng, hộp nam châm, bảng tên cửa nhà. Ảnh đầu trang chủ là thẻ quà khắc tên.
