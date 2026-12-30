@@ -110,7 +110,7 @@ export const chuEn: Chu = {
     luuY: "Good to know",
     giaoHang: "Delivery and reprints",
     giaoHangTa: (giao, loi) =>
-      `We deliver anywhere in Vietnam, ${giao} after it is finished. You know the delivery fee before you pay. Tell us within ${loi} days if it is broken, misspelled or the wrong colour and we reprint it. Personalised items cannot be returned for a change of mind.`,
+      `We deliver anywhere in Vietnam, ${giao} after it is finished. You know the delivery fee before you pay. If it is broken, misspelled or the wrong colour, tell us within ${loi} days and choose a reprint or a refund. Personalised items cannot be returned for a change of mind.`,
     kichThuoc: "Size",
     chatLieu: "Material",
     thoiGian: "Time to make",

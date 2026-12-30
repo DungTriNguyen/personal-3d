@@ -5,13 +5,14 @@
     "moDau": "This site does not take payments. You agree on the item, the price and the delivery date with us in the chat, then pay by bank transfer.",
     "seo": {
       "tieuDe": "Order and payment policy",
-      "moTa": "How we confirm a personalised order: approve the image first, {datCocPhanTram}% deposit, {suaHinhLan} free rounds of changes, and when you can still cancel."
+      "moTa": "How we confirm a personalised order: approve the image first, {datCocPhanTram}% deposit, {suaHinhLan} free rounds of changes, full deposit back before printing."
     },
     "muc": [
       {
         "de": "When an order is confirmed",
         "doan": [
-          "An order is confirmed once three things are done: you approved the image, we gave you the price and delivery date, and you paid the deposit. Until then you can change or drop it at any time."
+          "An order is confirmed once three things are done: you approved the image, we gave you the price and delivery date, and you paid the deposit. Until then you can change or drop it at any time.",
+          "We answer messages within {traLoiGio} hours."
         ]
       },
       {
@@ -25,17 +26,20 @@
         ]
       },
       {
-        "de": "Deposit",
-        "doan": [
-          "Personalised items need a {datCocPhanTram}% deposit before printing. The rest is paid the way we agreed when the order was confirmed."
+        "de": "Two payments",
+        "y": [
+          "A {datCocPhanTram}% deposit after you approve the image. The machine starts once we receive it.",
+          "The rest, plus delivery, after you have seen a photo of the real item and before we ship it.",
+          "Both are bank transfers. We send the account number in the same chat you are already using and never call to ask for money."
         ]
       },
       {
         "de": "Changes and cancellations",
         "y": [
-          "The approval image can be changed {suaHinhLan} times at no extra cost.",
-          "If you cancel before the machine starts, we return the deposit.",
-          "Once the machine has started we cannot cancel, because the item already carries your name."
+          "The approval image can be changed {suaHinhLan} times at no extra cost. After that we tell you the fee before making more changes.",
+          "If you cancel before the machine starts, you get the whole deposit back.",
+          "Once the machine has started, an item with a name cannot be cancelled, because we cannot sell it to anyone else.",
+          "If we miss the agreed date, you may cancel and get back everything you paid."
         ]
       }
     ]
@@ -46,13 +50,13 @@
     "moDau": "We ship anywhere in Vietnam by courier. Before it goes out, you get a photo of your finished item.",
     "seo": {
       "tieuDe": "Delivery policy, anywhere in Vietnam",
-      "moTa": "Personalised items delivered across Vietnam, {giaoHangNgay} after they are finished. You know the fee before you pay and see a photo before we ship."
+      "moTa": "Personalised items delivered across Vietnam, {giaoHangNgay} after they are finished. You know the fee before you pay. Lost parcels are reprinted or refunded."
     },
     "muc": [
       {
         "de": "How long it takes",
         "doan": [
-          "Each item shows how long it takes to make, counted from when you approve the image and pay the deposit. Once it ships, it usually arrives in {giaoHangNgay}. Remote areas and the days before a holiday can take longer."
+          "Each item shows how long it takes to make, counted from when you approve the image and pay the deposit. Once it ships, it usually arrives in {giaoHangNgay}. Islands, remote areas and the days before a holiday can take longer, and we tell you beforehand."
         ],
         "dan": {
           "ten": "Lead time for each item"
@@ -61,15 +65,21 @@
       {
         "de": "Delivery fee",
         "doan": [
-          "The fee depends on where it goes and the size of the box. We give you the exact amount before you pay."
+          "The fee depends on where it goes and the size of the box. We give you the exact amount before you pay, and the tracking code as soon as it ships."
         ]
       },
       {
         "de": "When it arrives",
         "y": [
           "If the box is crushed or wet, take a photo before you open it.",
-          "Film a short clip while opening it. If something is broken, it makes things easier for both of us.",
+          "A short clip of you opening it helps if something is wrong. Without one, we still look at your photos.",
           "If nobody is home, tell us so we can arrange another day. Do not let the parcel sit in the sun."
+        ]
+      },
+      {
+        "de": "Lost or damaged on the way",
+        "doan": [
+          "If it is past the expected date and nothing has arrived, message us and we take it up with the courier. If the parcel is lost or broken on the way, we reprint it or refund you in full, whichever you choose. You do not have to chase the courier."
         ]
       },
       {
@@ -81,12 +91,12 @@
     ]
   },
   "doi-tra": {
-    "ten": "Returns and reprints",
-    "tieuDe": "Returns and reprints",
-    "moDau": "If the fault is ours or the courier's, we cover it. An item engraved exactly as you approved cannot be returned for a change of mind.",
+    "ten": "Returns and warranty",
+    "tieuDe": "Returns and warranty",
+    "moDau": "If the fault is ours or the courier's, we cover it, including shipping both ways. An item engraved exactly as you approved cannot be returned for a change of mind.",
     "seo": {
-      "tieuDe": "Returns and reprints policy",
-      "moTa": "Broken, misspelled or wrong colour compared with the image you approved: tell us within {baoLoiNgay} days and we reprint or refund, and pay the shipping."
+      "tieuDe": "Returns and warranty policy",
+      "moTa": "Broken, misspelled or wrong colour: tell us within {baoLoiNgay} days and we reprint or refund, and pay the shipping. {baoHanhNgay}-day warranty on print faults."
     },
     "muc": [
       {
@@ -99,23 +109,43 @@
       },
       {
         "de": "How to report a problem",
+        "y": [
+          "Message us within {baoLoiNgay} days of delivery with photos of the problem and your reference code.",
+          "We answer within {traLoiGio} hours. You choose a reprint or a refund.",
+          "We pay the shipping both ways.",
+          "If you choose a refund, we transfer it within {hoanTienNgay} working days."
+        ]
+      },
+      {
+        "de": "{baoHanhNgay}-day warranty",
         "doan": [
-          "Message us within {baoLoiNgay} days of delivery with photos of the problem and your reference code. You choose a reprint or a refund. We pay the shipping both ways."
+          "Within {baoHanhNgay} days of delivery, if layers split, a glued joint opens or a magnet falls out in normal use, we repair or reprint the item for free."
+        ]
+      },
+      {
+        "de": "Items without a name",
+        "doan": [
+          "An item ordered without any text, unused and undamaged, can be returned within {baoLoiNgay} days if you change your mind. You pay to send it back and we refund the item price once it arrives."
         ]
       },
       {
         "de": "We cannot take it back when",
         "y": [
-          "You change your mind after the machine has started.",
+          "You change your mind after the machine has started on an item with a name.",
           "The mistake was already in the image you approved. Please check every accent before you say yes.",
-          "It warped or melted in a hot car, near a stove, or because a real candle was lit inside."
+          "It warped or melted in a hot car, near a stove, or because a real candle was lit inside.",
+          "It broke from a fall, a heavy load, or drilling and cutting after delivery."
         ]
       },
       {
         "de": "What is normal for a 3D print",
         "doan": [
-          "Fine layer lines, small dots where a layer starts and a slight colour difference between two spools of plastic are part of this way of making things. They do not count as faults."
+          "Fine layer lines, small dots where a layer starts and a slight colour difference between two spools, or between a screen and the real item, are part of this way of making things. They do not count as faults."
         ]
+      },
+      {
+        "de": "Your legal rights",
+        "doan": ["None of this replaces the rights you have under Vietnam's consumer protection law."]
       }
     ]
   },

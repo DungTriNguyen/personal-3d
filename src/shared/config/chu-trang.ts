@@ -35,10 +35,13 @@ export const chuTrangVi = {
         de: "Soát hình duyệt",
         ta: `Shop gửi hình, giá và ngày giao. Bạn soát từng dấu. Sửa ${sua} lần không tính thêm tiền.`,
       },
-      { de: "Đặt cọc", ta: `Món có tên riêng thì cọc ${coc}%. Nhận cọc xong máy mới chạy.` },
+      {
+        de: "Đặt cọc",
+        ta: `Cọc ${coc}% sau khi duyệt hình. Nhận cọc xong máy mới chạy, chưa chạy mà bạn đổi ý thì shop trả lại đủ.`,
+      },
       {
         de: "Xem ảnh món thật",
-        ta: "Làm xong shop chụp món của bạn gửi xem trước, có gì chưa ổn thì nói ngay lúc này.",
+        ta: "Làm xong shop chụp món của bạn gửi xem. Ưng rồi bạn mới trả phần còn lại.",
       },
       { de: "Nhận hàng", ta: `Shop gửi đi, thường ${giao} là tới. Phí giao đã báo từ lúc chốt đơn.` },
     ],

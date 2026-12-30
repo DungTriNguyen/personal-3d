@@ -34,11 +34,11 @@ export const chuTrangEn: ChuTrang = {
       },
       {
         de: "Pay the deposit",
-        ta: `Personalised items need a ${coc}% deposit. The machine starts once we receive it.`,
+        ta: `A ${coc}% deposit after you approve the image. The machine starts once we receive it, and until then you can still cancel for a full refund.`,
       },
       {
         de: "See a photo of the real item",
-        ta: "When it is done we photograph your item and send you the picture. If something looks off, tell us then.",
+        ta: "When it is done we send you a photo of your item. You pay the rest only once you are happy with it.",
       },
       {
         de: "Receive it",

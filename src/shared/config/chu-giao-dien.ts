@@ -98,7 +98,7 @@ export const chuVi = {
     luuY: "Cần biết trước",
     giaoHang: "Giao hàng và in lại",
     giaoHangTa: (giao: string, loi: number) =>
-      `Giao toàn quốc, ${giao} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền. Báo trong ${loi} ngày nếu món gãy, sai chữ hoặc sai màu, shop in lại. Món có tên riêng không đổi vì đổi ý.`,
+      `Giao toàn quốc, ${giao} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền. Món gãy, sai chữ hoặc sai màu thì báo trong ${loi} ngày, bạn chọn in lại hoặc hoàn tiền. Món có tên riêng không đổi vì đổi ý.`,
     kichThuoc: "Kích thước",
     chatLieu: "Chất liệu",
     thoiGian: "Thời gian làm",
