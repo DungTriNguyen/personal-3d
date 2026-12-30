@@ -33,7 +33,7 @@
   },
   "Có phải đặt cọc không?": {
     "hoi": "Is there a deposit?",
-    "dap": "Personalised items need a {datCocPhanTram}% deposit before printing, because once a name is on it we cannot sell it to anyone else."
+    "dap": "A {datCocPhanTram}% deposit after you approve the image, because once a name is on it we cannot sell it to anyone else. You pay the rest after seeing a photo of the real item. Change your mind before printing and you get the whole deposit back."
   },
   "Đặt nhiều cái cho cả lớp, cả công ty thì sao?": {
     "hoi": "Can I order for a whole class or company?",
@@ -69,11 +69,19 @@
   },
   "Món bị gãy hay sai chữ thì làm sao?": {
     "hoi": "What if it arrives broken or misspelled?",
-    "dap": "Send us a photo within {baoLoiNgay} days of delivery. If the fault is ours or the courier's, we remake the item or refund you, and we pay the shipping."
+    "dap": "Send us a photo within {baoLoiNgay} days of delivery. If the fault is ours or the courier's, you choose a reprint or a refund, and we pay the shipping both ways."
+  },
+  "Có bảo hành không?": {
+    "hoi": "Is there a warranty?",
+    "dap": "Yes, {baoHanhNgay} days on print faults: split layers, an open glued joint or a loose magnet in normal use. We repair or reprint it for free."
+  },
+  "Hàng thất lạc trên đường thì ai chịu?": {
+    "hoi": "Who pays if the parcel gets lost?",
+    "dap": "We do. We deal with the courier, and you choose a reprint or a full refund."
   },
   "Đổi ý sau khi in xong có trả lại được không?": {
     "hoi": "Can I return it if I change my mind?",
-    "dap": "Not once it carries a name. That is why we always send an approval image first, and only print after you agree."
+    "dap": "Not once it carries a name, which is why we always send an approval image first. An unused item ordered without text can come back within {baoLoiNgay} days, and you pay the return shipping."
   },
   "Tên và ảnh mình gửi có bị đăng lên mạng không?": {
     "hoi": "Will you post my name or photos online?",

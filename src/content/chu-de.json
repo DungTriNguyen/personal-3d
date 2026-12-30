@@ -22,13 +22,13 @@
       "tieuDe": "Quà tân gia khắc tên gia chủ",
       "moTa": "Quà tân gia khắc tên gia chủ, số nhà hoặc họ gia đình: hộp Kumiko, hoa sen để nến, bộ lót ly, chữ Phúc. Gõ tên xem kiểu chữ rồi nhắn shop."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "hop-khac-ten-1",
       "ta": "Hộp vuông màu trắng, nắp lưới hoa văn Kumiko màu đen, đặt trên bàn gỗ sẫm",
       "loai": "tac-gia"
     },
-    "monDau": ["hop-khac-ten", "hoa-sen-de-nen", "lot-ly-luc-giac", "chau-cay-tu-tuoi"],
+    "monDau": ["so-nha", "lot-ly-that-nut", "bo-khay-da-cuoi", "bang-ten-cua-nha", "hop-khac-ten"],
     "thuTu": 1
   },
   {
@@ -54,14 +54,15 @@
       "tieuDe": "Chữ Phúc và quà Tết khắc tên gia đình",
       "moTa": "Chữ Phúc, lồng đèn đỏ, hộp nữ trang khắc họ hoặc tên gia đình cho Tết. Gõ tên xem thử, nhắn shop trước hạn để kịp giao trước Tết."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "bangMau": "tet",
     "anhBia": {
-      "tep": "den-long-tet-1",
-      "ta": "Lồng đèn in 3D sáng đỏ cam giữa tán lá trong phòng tối",
-      "loai": "tac-gia"
+      "tep": "chu-phuc-khac-ten-1",
+      "ta": "Đĩa tròn đỏ có chữ Phúc vàng đồng, treo bằng khoen",
+      "loai": "tac-gia",
+      "viTri": "85% 50%"
     },
-    "monDau": ["chu-phuc-khac-ten", "den-long-tet", "hop-nu-trang-co-dien", "hop-khac-ten"],
+    "monDau": ["chu-phuc-khac-ten", "de-cam-tram", "binh-hoa-xoan", "lot-ly-that-nut", "hop-khac-ten"],
     "ngayLe": "2027-02-06",
     "moTu": "2026-12-20",
     "hanDat": "2027-01-25",
@@ -86,13 +87,13 @@
       "tieuDe": "Hộp tim khắc tên hai người tặng Valentine",
       "moTa": "Hộp tim, chân nến trái tim, móc khóa khắc tên hai người, đặt từng món cho Valentine. Gõ tên xem kiểu chữ, shop gửi hình duyệt trước khi in."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "chan-nen-trai-tim-1",
       "ta": "Chân nến trái tim đục lưới sáng vàng trong phòng tối",
       "loai": "tac-gia"
     },
-    "monDau": ["hop-tim-van-song", "chan-nen-trai-tim", "hop-tim-hoa-hong", "hoa-sen-de-nen"],
+    "monDau": ["moc-khoa-doi-meo", "khung-anh-lay-lien", "chan-nen-trai-tim", "hop-tim-van-song", "khay-nhan-chu-voi"],
     "ngayLe": "2027-02-14",
     "moTu": "2027-01-05",
     "hanDat": "2027-02-04",
@@ -121,13 +122,13 @@
       "tieuDe": "Tulip, bình hoa khắc tên người nhận dịp 8/3",
       "moTa": "Cành tulip, bình hoa có lời nhắn, hộp nữ trang, bảng tên để bàn khắc tên người nhận dịp 8/3. Đặt từng món, gõ tên xem thử trước khi nhắn shop."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "hoa-tulip-1",
       "ta": "Một cành tulip đỏ có lá xanh, cầm trên tay trước tường xám",
       "loai": "tac-gia"
     },
-    "monDau": ["binh-hoa-khac-loi-nhan", "hoa-tulip", "hop-nu-trang-co-dien", "hop-khac-ten"],
+    "monDau": ["khay-nhan-chu-voi", "gia-dong-ho-trang-suc", "binh-hoa-xoan", "hoa-tulip", "gia-treo-trang-suc"],
     "ngayLe": "2027-03-08",
     "moTu": "2027-01-20",
     "hanDat": "2027-02-28",
@@ -139,7 +140,7 @@
     "tieuDe": "Món nhỏ khắc tên tặng sinh nhật",
     "cauTa": "Có tên người được tặng.",
     "moDau": [
-      "Đây là các món lẻ khắc tên người nhận, đặt từ một món, không phải hộp quà gói sẵn. Móc khóa, giá điện thoại và thẻ đánh dấu sách làm nhanh nhất nếu sinh nhật đã gần kề.",
+      "Đây là các món lẻ khắc tên người nhận, đặt từ một món, không phải hộp quà gói sẵn. Móc khóa, đánh dấu sách và que cắm bánh làm nhanh nhất nếu sinh nhật đã gần kề.",
       "Muốn khắc thêm ngày sinh thì gõ chung một dòng để xem có vừa không. Khung xem thử báo ngay khi chữ quá dài."
     ],
     "goiY": [
@@ -149,17 +150,49 @@
       }
     ],
     "seo": {
-      "tieuDe": "Móc khóa, đánh dấu sách khắc tên tặng sinh nhật",
-      "moTa": "Móc khóa tên, đánh dấu sách mèo, chặn sách tinh thể, hộp tim khắc tên tặng sinh nhật. Đặt từng món, gõ tên xem thử, nhắn shop hỏi ngày kịp giao."
+      "tieuDe": "Móc khóa, clicker, que cắm bánh khắc tên sinh nhật",
+      "moTa": "Móc khóa tên, clicker phím bấm, que cắm bánh, đánh dấu sách khắc tên tặng sinh nhật. Đặt từng món, gõ tên xem thử, nhắn shop hỏi ngày kịp giao."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "moc-khoa-ten-1",
       "ta": "Tám móc khóa tên hai màu có khoen kim loại, xếp trên nền da đen",
       "loai": "tac-gia"
     },
-    "monDau": ["moc-khoa-ten", "danh-dau-sach-meo", "chan-sach-tinh-the", "hop-tim-van-song"],
+    "monDau": ["moc-khoa-ten", "cam-banh-khac-chu", "clicker-ghep-ten", "danh-dau-sach-ten", "gia-tai-nghe"],
     "thuTu": 5
+  },
+  {
+    "slug": "cuoi",
+    "ten": "Đám cưới",
+    "tieuDe": "Đồ cưới khắc tên hai người",
+    "cauTa": "Số bàn, que cắm bánh, quà phù dâu.",
+    "moDau": [
+      "Số bàn tiệc, que cắm bánh, thẻ tên và quà cho dàn phù dâu phù rể, món nào cũng khắc đúng tên hai bạn và ngày cưới. Đặt từ một món, đặt nhiều thì shop báo giá cho cả bộ.",
+      "Bạn gửi shop màu chủ đạo của tiệc, shop chọn nhựa gần nhất rồi gửi ảnh mẫu trước khi in cả loạt."
+    ],
+    "goiY": [
+      {
+        "de": "Nên đặt trước bao lâu",
+        "ta": "Đồ dùng trong tiệc nên chốt trước ngày cưới ít nhất ba tuần, để còn thời gian in thử một món, sửa rồi mới in cả bộ."
+      },
+      {
+        "de": "Danh sách tên khách, tên bàn",
+        "ta": "Gửi trong khung chat, mỗi dòng một tên có đủ dấu. Shop gửi lại hình của từng món để hai bạn soát."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Đồ cưới in 3D: số bàn tiệc, que cắm bánh khắc tên",
+      "moTa": "Số bàn tiệc cưới, que cắm bánh, chân nến, hộp quà phù rể khắc tên cô dâu chú rể và ngày cưới. Đặt từ một món, duyệt hình trước khi in cả bộ."
+    },
+    "capNhat": "2026-12-30",
+    "anhBia": {
+      "tep": "so-ban-tiec-1",
+      "ta": "Tấm số bàn dáng vòm màu trắng, số 1 ánh vàng nổi, đứng trên đế vàng",
+      "loai": "tac-gia"
+    },
+    "monDau": ["so-ban-tiec", "cam-banh-khac-chu", "hop-nam-cham-khac-ten", "khay-nhan-chu-voi", "moc-khoa-doi-meo"],
+    "thuTu": 6
   },
   {
     "slug": "ban-lam-viec",
@@ -180,15 +213,15 @@
       "tieuDe": "Đồ để bàn làm việc khắc tên",
       "moTa": "Bảng tên để bàn, ống bút tổ ong, giá điện thoại, chặn sách khắc tên cho bàn làm việc, quầy lễ tân, bàn giáo viên. Gõ tên xem thử, đặt từ một món."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "bang-ten-de-ban-1",
       "ta": "Bảng tên gập màu đen, chữ trắng SIGNALIST, đặt trên nền đá hoa",
       "loai": "tac-gia",
       "viTri": "30% 60%"
     },
-    "thuTu": 6,
-    "monDau": ["bang-ten-de-ban", "ong-but-to-ong", "gia-dien-thoai", "chan-sach-tinh-the"]
+    "thuTu": 7,
+    "monDau": ["bang-ten-de-ban", "gia-tai-nghe", "clicker-ghep-ten", "ong-but-to-ong", "bo-khay-da-cuoi"]
   },
   {
     "slug": "den",
@@ -203,13 +236,13 @@
       "tieuDe": "Đèn và chân nến khắc tên, quà tặng in 3D",
       "moTa": "Hoa sen để nến, chén nến tổ ong, chân nến trái tim, lồng đèn Tết khắc tên, dùng nến điện tử chạy pin. Gõ tên xem kiểu chữ rồi nhắn shop."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "anhBia": {
       "tep": "hoa-sen-de-nen-1",
       "ta": "Hoa sen in 3D màu trắng, nến điện tử sáng vàng giữa các cánh hoa",
       "loai": "tac-gia"
     },
-    "thuTu": 7,
+    "thuTu": 8,
     "goiY": [
       {
         "de": "Vì sao không đốt nến thật",
@@ -220,6 +253,6 @@
         "ta": "Hoa văn hắt bóng rõ nhất khi phòng tối và tường sáng màu, đặt món cách tường chừng một gang tay."
       }
     ],
-    "monDau": ["hoa-sen-de-nen", "chen-nen-khac-ten", "chan-nen-trai-tim", "den-long-tet"]
+    "monDau": ["hoa-sen-de-nen", "chan-nen-bo-ba", "chen-nen-khac-ten", "chan-nen-trai-tim"]
   }
 ]

@@ -1,88 +1,33 @@
 {
-  "hoa-sen-de-nen": {
-    "ten": "Lotus tealight holder",
-    "cauTa": "Drop in an LED tealight and the light comes through every petal. The name sits on the lowest leaf.",
+  "the-qua-khac-ten": {
+    "ten": "Name gift tag",
+    "cauTa": "A white tag with the recipient's name. Tie it to the box, then keep it.",
     "moTa": [
-      "The inner petals close, the outer ones open. Switch the candle on and the inner layer glows while the outer petals fall into shadow.",
-      "It fits a 37 mm battery tealight, the common kind. The designer calls it a tulip. We think it looks more like a lotus, so that is the name we use."
+      "Paper tags go in the bin with the wrapping. This one is solid, with letters in a second colour, so it can hang on a tree or a bag, or sit in a frame afterwards.",
+      "Giving to the whole family? Order one tag each. Send us the list of names in the chat and we make them in one batch so the colours match."
     ],
-    "deLamGi": "Bedside, tea table, a quiet corner at home. A housewarming gift, or a gift for your mum.",
-    "cachLam": "Printed in thin 0.16 mm layers with a fine rough surface, like a real petal. Supports are removed by hand.",
-    "luuY": ["LED tealights only, never a real flame", "Tealight not included", "Thin petals, dust with a soft brush"],
+    "deLamGi": "Gift boxes, Tet hampers, wedding favours. Also works as a place card at the table.",
+    "cachLam": "The base prints first, then we switch to the second colour for the letters. The hole for the string is already in the tag.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "The page tells you while you type if a name is too long",
+      "Price is per tag, string not included"
+    ],
     "seo": {
-      "tieuDe": "Lotus tealight holder with an engraved name",
-      "moTa": "3D printed lotus that holds a 37 mm LED tealight and glows through its petals. Add a name on the leaf, preview it here, approve before we print."
+      "tieuDe": "Personalised name gift tag",
+      "moTa": "Name gift tag for gift boxes, Tet hampers or place cards. Type a name to see the lettering, order from one tag, send a list for more."
     },
-    "kichThuoc": "Fits a 37 mm tealight, can be scaled up",
-    "nhua": "Milk white PLA",
+    "kichThuoc": "About 100 x 45 mm, 3 mm thick",
+    "nhua": "PLA",
     "khac": {
-      "nhan": "Name on the leaf"
+      "nhan": "Name on the tag"
     },
     "anh": [
       {
-        "ta": "White 3D printed lotus with an LED candle glowing between its petals"
+        "ta": "Four white gift tags with names in black script on a round slice of wood"
       },
       {
-        "ta": "The lotus seen from the front, inner petals glowing against a dark background"
-      }
-    ]
-  },
-  "hop-khac-ten": {
-    "ten": "Kumiko lid jewellery box",
-    "cauTa": "A 20 cm square box with a lattice lid in the Japanese kumiko style. The name goes on the front.",
-    "moTa": [
-      "The lid uses the goma pattern from kumiko woodwork: a grid of triangles with a hexagon inside each cell. A clear 1.5 mm acrylic pane sits under it, so you see what is inside and dust stays out.",
-      "The inside is divided for rings, earrings, necklaces and a watch. Frame and lattice are separate parts, so you can mix two colours, like the white and black in the photo."
-    ],
-    "deLamGi": "Jewellery, watches, keepsakes. A gift for a new home, a wedding, or your mum.",
-    "cachLam": "Body, lid and lattice are printed separately. The lattice drops into the lid frame and is glued, the acrylic pane goes underneath. The lid turns on a hinge.",
-    "luuY": ["Plastic hinge, open it gently", "Not watertight", "Keep indoors, away from direct sun"],
-    "seo": {
-      "tieuDe": "Personalised jewellery box, kumiko lattice lid",
-      "moTa": "20 cm square jewellery box with a kumiko lattice lid, clear pane and divided tray. Name on the front, live preview, and you approve before we print."
-    },
-    "kichThuoc": "Box 20 × 20 cm, lid 20.5 × 20.5 cm, lattice 18 × 18 cm",
-    "nhua": "Matte PLA, 1.5 mm clear acrylic",
-    "khac": {
-      "nhan": "Name on the front"
-    },
-    "anh": [
-      {
-        "ta": "White square box with a black kumiko lattice lid on a dark wooden table"
-      },
-      {
-        "ta": "The lid from above, triangles with hexagons inside"
-      },
-      {
-        "ta": "Inside of the white box, divided into large and small compartments, with a lift-out tray"
-      }
-    ]
-  },
-  "chen-nen-khac-ten": {
-    "ten": "Honeycomb tealight holder",
-    "cauTa": "Hexagon cut-outs all around. Put an LED tealight inside and the honeycomb lands on your table.",
-    "moTa": [
-      "It fits the common 38 to 40 mm tealight. The darker the room, the clearer the pattern.",
-      "The name sits on a solid band between the hexagons. The designer's photo uses a real candle. PLA starts to soften at about 60°C, so we recommend LED tealights only."
-    ],
-    "deLamGi": "Dining table, shelf, bedside, a small party. As a housewarming gift, add a few LED tealights.",
-    "cachLam": "Printed upright in one go from base to rim, with a thicker top ring for stiffness. No supports, so the walls stay clean.",
-    "luuY": ["LED tealights only, never a real flame inside", "Tealight not included", "Not for food"],
-    "seo": {
-      "tieuDe": "Personalised honeycomb tealight holder",
-      "moTa": "Honeycomb tealight holder with your name, fits 38 to 40 mm LED tealights and throws hexagon shadows. Preview the name live, order from one piece."
-    },
-    "kichThuoc": "Fits a 38 to 40 mm tealight",
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the wall"
-    },
-    "anh": [
-      {
-        "ta": "Honeycomb holder glowing yellow, hexagon shadows spreading on the wall"
-      },
-      {
-        "ta": "The same holder in moss green, unlit"
+        "ta": "Three white tags with handwritten notes in a picture frame with a grey backing"
       }
     ]
   },
@@ -118,68 +63,150 @@
       }
     ]
   },
-  "chan-nen-trai-tim": {
-    "ten": "Heart tealight holder",
-    "cauTa": "Two open lattice hearts with room for an LED tealight between them. It glows on both sides.",
+  "hop-nam-cham-khac-ten": {
+    "ten": "Magnetic name box",
+    "cauTa": "A black box with one name on each lid. Hidden magnets close it with a click.",
     "moTa": [
-      "Two cut-out hearts stand side by side with space for one tealight. Switch it on and the lattice throws its shadow on the table and the wall.",
-      "The parts click together with pins, no glue. The designer's photo uses a real candle. Ours is for LED tealights only."
+      "The designer made these for the groomsmen at their own wedding, one named box each. It holds a watch, a tie, a necklace or a folded envelope.",
+      "The lid is flat, so the name sits neatly in the middle. For several boxes, send us the list of names and we make them in one batch so the colours match."
     ],
-    "deLamGi": "Dinner table, bedside, living room shelf. A Valentine, wedding or housewarming gift.",
-    "cachLam": "Each face is printed flat so the lattice stays sharp, then assembled with pins once it has cooled.",
+    "deLamGi": "Gifts for groomsmen, bridesmaids or a colleague who is leaving. Small things on a desk.",
+    "cachLam": "We pause the print to set eight magnets inside the walls, then print over them. The letters on the lid are a second colour of plastic.",
     "luuY": [
-      "LED tealights only, never a real flame",
-      "Tealight not included",
-      "Small pins, do not take it apart too often"
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "There are strong magnets inside, keep away from small children and people with a pacemaker",
+      "Price is per box, contents not included"
     ],
     "seo": {
-      "tieuDe": "Personalised heart tealight holder",
-      "moTa": "Double-sided lattice heart for an LED tealight, with two names engraved on the side. Type them in, see the preview, then message us to order."
+      "tieuDe": "Magnetic gift box with a name on the lid",
+      "moTa": "Magnetic gift box with a name on every lid, for groomsmen, bridesmaids or colleagues. Type a name to see the lettering, send a list for more."
     },
-    "kichThuoc": "Holds one round tealight",
-    "nhua": "Matte PLA",
+    "kichThuoc": "About 170 x 90 x 50 mm",
+    "nhua": "PLA",
     "khac": {
-      "nhan": "Name on the side"
+      "nhan": "Name on the lid"
     },
     "anh": [
       {
-        "ta": "Lattice heart glowing yellow in a dark room"
+        "ta": "Five black boxes with white names on the lids on a wooden table"
       },
       {
-        "ta": "The white lattice heart, unlit"
+        "ta": "Open black box with a white lining and a small leather case inside"
       }
     ]
   },
-  "den-long-tet": {
-    "ten": "Tet lantern with your name",
-    "cauTa": "A small lantern that screws together, no glue. Add an LED tealight and the whole body glows red.",
+  "gia-tai-nghe": {
+    "ten": "Bow headphone stand",
+    "cauTa": "One curved strip holds the headphones, with a flat base to coil the cable on. The name sits on the base.",
     "moTa": [
-      "The body is only two layers of plastic thick, so light passes through easily. Top and base screw on, so changing the tealight takes a moment.",
-      "Choose from five shapes, from round to cylinder. Hang a row by the door or set them among your plants, as in the photo. The name is printed thicker, so it reads darker when lit."
+      "The wide top keeps the headband from creasing. From the side it is a single curve that takes hardly any desk.",
+      "A name or a gamer tag, either works. Two people sharing a room get one each and nothing gets mixed up."
     ],
-    "deLamGi": "By the door, on the peach or apricot branches, among plants at Tet. Good for Mid-Autumn too.",
-    "cachLam": "The body is a two-layer shell with no top or bottom. Cap and base are printed separately with a screw thread.",
+    "deLamGi": "A desk, a gaming corner or a small studio. For a boyfriend, a brother or a colleague.",
+    "cachLam": "Printed on its side so the layers run along the curve, which makes it harder to snap.",
     "luuY": [
-      "Battery tealights only, never a real flame",
-      "You get the lantern shell, without tealight or cord",
-      "Thin walls, do not squeeze"
+      "Fits most over-ear headphones, tell us if yours are over 500 g",
+      "Headphones in the photo are not included"
     ],
     "seo": {
-      "tieuDe": "Personalised 3D printed Tet lantern",
-      "moTa": "Small 3D printed Tet lantern that screws together and glows red with an LED tealight. Add your family name, preview it live, order from one piece."
+      "tieuDe": "Headphone stand with a name or gamer tag",
+      "moTa": "3D printed bow-shaped headphone stand with a flat base for the cable, engraved with a name or gamer tag. For gamers and people at a desk all day."
     },
-    "kichThuoc": "Fits one LED tealight, exact size on the approval image",
-    "nhua": "Two-layer thin PLA",
+    "kichThuoc": "Exact size on the approval image",
+    "nhua": "PLA",
     "khac": {
-      "nhan": "Name on the body",
-      "goiY": "Tran family"
+      "nhan": "Name on the base"
     },
     "anh": [
       {
-        "ta": "3D printed lantern glowing orange red among leaves in a dark room"
+        "ta": "Three curved stands holding over-ear headphones with cables coiled on the bases"
       },
       {
-        "ta": "Three lanterns in different shapes glowing red between plant pots"
+        "ta": "Two empty stands from the side showing the curve and flat base"
+      }
+    ]
+  },
+  "khay-nhan-chu-voi": {
+    "ten": "Elephant ring dish",
+    "cauTa": "A little elephant sits in the dish and holds your rings on its raised trunk. The name follows the rim.",
+    "moTa": [
+      "Slip your rings over the trunk while you cook or wash up, several at a time. The round dish keeps earrings and a bracelet.",
+      "Printed fine, and in ivory it looks a little like unglazed pottery. Small enough for the sink or the bedside."
+    ],
+    "deLamGi": "By the sink, the bed or the mirror. A wedding or bridal gift, or for Women's Day.",
+    "cachLam": "Printed in fine 0.16 mm layers for a smooth body, with no supports and no cut marks.",
+    "luuY": ["Ring in the photo not included", "Wipe with a damp cloth, not dishwasher safe"],
+    "seo": {
+      "tieuDe": "Elephant ring dish with an engraved name",
+      "moTa": "3D printed ring dish with a little elephant whose trunk holds your rings, a round tray for earrings and a name on the rim. Approve before we print."
+    },
+    "kichThuoc": "Exact size on the approval image",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the rim"
+    },
+    "anh": [
+      {
+        "ta": "White elephant ring dish with a ring on its trunk, on a woven mat"
+      },
+      {
+        "ta": "The elephant dish from the side, showing the round rim"
+      }
+    ]
+  },
+  "danh-dau-sach-ten": {
+    "ten": "Name bookmark",
+    "cauTa": "The whole bookmark is the name. Hook it on the page and pick up where you left off.",
+    "moTa": [
+      "The letters join into one thin strip, with a hook at the first letter that catches the cover so it stays put in your bag.",
+      "It is as thin as card stock, so the book still closes flat. Longer names work too, the letters just get a little shorter."
+    ],
+    "deLamGi": "For book lovers, reading clubs and teachers. Slip it inside a book you are giving.",
+    "cachLam": "Printed flat and thin, with the edges eased so they do not scratch the paper.",
+    "luuY": ["One name each, up to about 12 letters", "Do not fold it, thin plastic can snap"],
+    "seo": {
+      "tieuDe": "Custom name bookmark, 3D printed and thin",
+      "moTa": "A bookmark that is the name itself, thin as card stock, with a hook for the page edge. Type a name to preview it and order just one."
+    },
+    "kichThuoc": "Length follows the name, about 1 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Cut-out name"
+    },
+    "anh": [
+      {
+        "ta": "Red cut-out word bookmark lying across an open book"
+      },
+      {
+        "ta": "Close-up of the bookmark hooked over the edge of the book"
+      }
+    ]
+  },
+  "lot-ly-that-nut": {
+    "ten": "Knotwork coaster set",
+    "cauTa": "Five coasters with a woven knot pattern in a matching round holder.",
+    "moTa": [
+      "The raised two-tone pattern lets you feel each strand pass over and under. The plastic is mixed with wood powder, so it is warm and slightly rough instead of glossy.",
+      "Felt underneath protects the table. A name or a moving-in date goes around the holder."
+    ],
+    "deLamGi": "Tea table, dining table or a small café. For a new home, or a house that always has guests.",
+    "cachLam": "Printed in two colours with the top layer following the pattern, then backed with felt.",
+    "luuY": ["One set is 5 coasters and 1 holder", "Fine for tea and coffee, not for hot pans"],
+    "seo": {
+      "tieuDe": "Knotwork coaster set with engraved holder",
+      "moTa": "Five 3D printed wood-blend coasters, 9 cm across, with a raised knot pattern and a round holder that carries a name. A housewarming gift for daily use."
+    },
+    "kichThuoc": "Coasters 9 cm across, just over 4 mm thick with felt",
+    "nhua": "Wood-blend PLA",
+    "khac": {
+      "nhan": "Name around the holder"
+    },
+    "anh": [
+      {
+        "ta": "Stack of wood brown knotwork coasters in a round holder"
+      },
+      {
+        "ta": "Five coasters laid out beside the empty holder, showing the two-tone pattern"
       }
     ]
   },
@@ -215,6 +242,587 @@
       }
     ]
   },
+  "clicker-ghep-ten": {
+    "ten": "Name clicker with keyboard switches",
+    "cauTa": "Every letter is a real clicky key. As many letters as the name, as many keys.",
+    "moTa": [
+      "Inside are the same switches used in mechanical keyboards, so each key springs back with a clear click. The letters are a different colour from the keycaps and read well from a distance.",
+      "One end has a hole for a ring, so it hangs from a bag or keys. A good small gift for the person at the next desk."
+    ],
+    "deLamGi": "Something for restless hands in meetings, a bag charm, a birthday gift for office people and gamers.",
+    "cachLam": "The body and keys are printed separately, then we fit a keyboard switch in each cell and test every key.",
+    "luuY": [
+      "The from price is for 3 letters, we quote longer names",
+      "Vietnamese accents fit inside the keycap",
+      "Contains small parts, not a children's toy"
+    ],
+    "seo": {
+      "tieuDe": "Custom name clicker keychain with real switches",
+      "moTa": "3D printed clicker keychain spelling a name, one mechanical keyboard switch per letter. Vietnamese accents welcome, approve the image before we print."
+    },
+    "kichThuoc": "One key per letter, length follows the name",
+    "nhua": "PETG with mechanical keyboard switches",
+    "khac": {
+      "nhan": "Letters on the keys"
+    },
+    "anh": [
+      {
+        "ta": "Close-up of the clicker with red L and C keys and an open cell showing the keyboard switch"
+      }
+    ]
+  },
+  "hoa-sen-de-nen": {
+    "ten": "Lotus tealight holder",
+    "cauTa": "Drop in an LED tealight and the light comes through every petal. The name sits on the lowest leaf.",
+    "moTa": [
+      "The inner petals close, the outer ones open. Switch the candle on and the inner layer glows while the outer petals fall into shadow.",
+      "It fits a 37 mm battery tealight, the common kind. The designer calls it a tulip. We think it looks more like a lotus, so that is the name we use."
+    ],
+    "deLamGi": "Bedside, tea table, a quiet corner at home. A housewarming gift, or a gift for your mum.",
+    "cachLam": "Printed in thin 0.16 mm layers with a fine rough surface, like a real petal. Supports are removed by hand.",
+    "luuY": ["LED tealights only, never a real flame", "Tealight not included", "Thin petals, dust with a soft brush"],
+    "seo": {
+      "tieuDe": "Lotus tealight holder with an engraved name",
+      "moTa": "3D printed lotus that holds a 37 mm LED tealight and glows through its petals. Add a name on the leaf, preview it here, approve before we print."
+    },
+    "kichThuoc": "Fits a 37 mm tealight, can be scaled up",
+    "nhua": "Milk white PLA",
+    "khac": {
+      "nhan": "Name on the leaf"
+    },
+    "anh": [
+      {
+        "ta": "White 3D printed lotus with an LED candle glowing between its petals"
+      },
+      {
+        "ta": "The lotus seen from the front, inner petals glowing against a dark background"
+      }
+    ]
+  },
+  "gia-dong-ho-trang-suc": {
+    "ten": "Watch and jewellery stand",
+    "cauTa": "A bar for four ladies' watches, with a tray below for rings and earrings.",
+    "moTa": [
+      "Metal or leather straps slip over the triangular bar, and the dials tilt towards you so you can pick at a glance.",
+      "The base is a shallow rounded tray for the rings and earrings you take off at night. The name goes on its front edge."
+    ],
+    "deLamGi": "Dressing table or bedside. For a wife, a mum, or anyone whose watches end up all over the house.",
+    "cachLam": "Printed in two halves and joined, with the seam hidden at the back.",
+    "luuY": [
+      "Sized for small ladies' watches, ask us to scale it up for men's",
+      "Watches and jewellery in the photo are not included"
+    ],
+    "seo": {
+      "tieuDe": "Watch stand with ring tray and engraved name",
+      "moTa": "3D printed stand for four ladies' watches with a tray for rings and earrings and a name on the front edge. Can be scaled up for larger watches."
+    },
+    "kichThuoc": "Holds four ladies' watches, exact size on the approval image",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the tray edge"
+    },
+    "anh": [
+      {
+        "ta": "Blue stand holding four ladies' watches with two rings in the tray, on a wooden table"
+      },
+      {
+        "ta": "The empty stand showing the triangular bar and rounded tray"
+      }
+    ]
+  },
+  "cam-banh-khac-chu": {
+    "ten": "Custom cake topper",
+    "cauTa": "A name, an age or your own line on top of the cake, in two colours that read from across the room.",
+    "moTa": [
+      "The letters have a border in another colour, so they stand out on any icing. Up to three lines, such as a name, “turns” and an age.",
+      "Only the bamboo sticks touch the cake, the plastic stays above it. Keep it as a souvenir after the party."
+    ],
+    "deLamGi": "Birthdays, first birthdays, weddings, anniversaries and shop openings.",
+    "cachLam": "Printed flat in two colours with bamboo sticks at the back, so the plastic does not touch the cake.",
+    "luuY": [
+      "The from price is one line, about 12 cm wide",
+      "Tell us the party date in your first message",
+      "Keep away from lit candles"
+    ],
+    "seo": {
+      "tieuDe": "Custom cake topper with a name or age",
+      "moTa": "3D printed cake topper with a name, an age or your own line, in two colours and up to three lines. Only bamboo sticks touch the cake. Order just one."
+    },
+    "kichThuoc": "About 12 to 18 cm wide, depending on the text",
+    "nhua": "PLA with bamboo sticks",
+    "khac": {
+      "nhan": "Text on the topper"
+    },
+    "anh": [
+      {
+        "ta": "Three-line black topper with a white border above small cakes, blue tiles behind"
+      }
+    ]
+  },
+  "binh-hoa-xoan": {
+    "ten": "Twisted vase",
+    "cauTa": "The body twists from base to lip and catches the light on every ridge.",
+    "moTa": [
+      "A round belly and a narrow neck, so three to five stems fill it. The ridges hide the print lines and feel smooth.",
+      "A name or a message goes around the foot. It looks good empty too."
+    ],
+    "deLamGi": "Dried or silk flowers, or a spring branch at Lunar New Year. For a mum, a teacher or a new home.",
+    "cachLam": "Printed in one continuous spiral, so there is no seam, with extra wall thickness for strength.",
+    "luuY": ["For fresh flowers, put a glass tube inside", "Flowers in the photo are not included"],
+    "seo": {
+      "tieuDe": "Twisted 3D printed vase with a message",
+      "moTa": "A rounded vase that twists from base to lip, with a name or message around the foot. Made for dried or silk flowers, a new home or a mum."
+    },
+    "kichThuoc": "Exact size on the approval image",
+    "nhua": "Silk PLA",
+    "khac": {
+      "nhan": "Message around the foot"
+    },
+    "anh": [
+      {
+        "ta": "Metallic grey twisted vase with translucent roses in slanting light"
+      },
+      {
+        "ta": "The empty vase showing the ridges running from base to lip"
+      }
+    ]
+  },
+  "so-nha": {
+    "ten": "Raised house numbers",
+    "cauTa": "Thick numbers set slightly off the wall, so they cast a shadow and read from the street.",
+    "moTa": [
+      "Plain numerals without serifs, at home on a new build. Under a porch light the shadow falls clearly on the wall.",
+      "We make your exact number, letters included, such as 12A or 45B. For a family name, see the door sign."
+    ],
+    "deLamGi": "A gate, a front wall or a flat door. A housewarming gift every home needs.",
+    "cachLam": "Printed in outdoor plastic with stand-off pins, plus a paper template so the holes line up.",
+    "luuY": [
+      "The from price is one digit, 15 cm tall",
+      "Tell us where it goes: outdoors or in a corridor",
+      "Colours fade slowly in direct sun"
+    ],
+    "seo": {
+      "tieuDe": "Raised house numbers, made to order",
+      "moTa": "3D printed house numbers that stand off the wall and cast a shadow, in outdoor plastic. Your exact number, letters included, with a drilling template."
+    },
+    "kichThuoc": "15 cm tall, ask for other sizes",
+    "nhua": "UV-tolerant PETG",
+    "khac": {
+      "nhan": "House number"
+    },
+    "anh": [
+      {
+        "ta": "Silver number 64 raised on a red brick wall under a porch light"
+      },
+      {
+        "ta": "The number 64 from the side, showing the gap and shadow"
+      }
+    ]
+  },
+  "bo-khay-da-cuoi": {
+    "ten": "Set of three pebble trays with felt",
+    "cauTa": "Three pebble-shaped trays lined with grey felt that nest when you are not using them.",
+    "moTa": [
+      "The large tray takes a wallet and glasses, the middle one a phone, the small one keys and coins. The felt keeps things quiet and free of scratches.",
+      "None of them has a square corner, so they look right however you scatter them. The name goes on the edge of the large tray."
+    ],
+    "deLamGi": "By the front door, on a desk or a nightstand. A housewarming gift that gets used every day.",
+    "cachLam": "Printed in stone-effect plastic, with 3 mm felt cut to a template and set flush into each tray.",
+    "luuY": [
+      "Price is for all three trays with felt",
+      "The large one is nearly 25 cm wide, check your space",
+      "Vacuum the felt or dab it with a damp cloth"
+    ],
+    "seo": {
+      "tieuDe": "Set of 3 pebble catch-all trays with felt",
+      "moTa": "Three 3D printed pebble trays with grey felt for keys, wallet and phone. They nest together and carry a family name on the large tray's edge."
+    },
+    "kichThuoc": "Three sizes, large nearly 25 cm, medium nearly 18 cm",
+    "nhua": "Stone-effect PLA, 3 mm felt",
+    "khac": {
+      "nhan": "Name on the large tray"
+    },
+    "anh": [
+      {
+        "ta": "Three nested pebble trays with grey felt on wood, two cacti behind"
+      },
+      {
+        "ta": "Close-up of the stacked trays showing the stone texture and felt"
+      }
+    ]
+  },
+  "moc-khoa-doi-meo": {
+    "ten": "Matching cat keychains",
+    "cauTa": "One black cat, one white cat. Put them together and they make a heart.",
+    "moTa": [
+      "The two halves are printed in opposite colours and meet along the cats' backs and tails. On its own, each half is still a whole cat.",
+      "The name goes on the back. Our favourite way: each of you carries the other person's name."
+    ],
+    "deLamGi": "A gift for a partner, a best friend or a sister. For keys, a backpack or an earbud case.",
+    "cachLam": "Printed flat with a colour change partway, so the cats are solid coloured plastic, not paint or a sticker.",
+    "luuY": [
+      "Price is for the pair, key rings included",
+      "Small parts, not for children under 3",
+      "If the two names differ, say so in your message"
+    ],
+    "seo": {
+      "tieuDe": "Matching cat heart keychains with two names",
+      "moTa": "A pair of 3D printed cats that join into a heart, with a name on the back of each half. Try the names here and approve the image before we print."
+    },
+    "kichThuoc": "Can be scaled, exact size on the approval image",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name on the back"
+    },
+    "anh": [
+      {
+        "ta": "Black and white cat keychains joined into a heart on a light background"
+      },
+      {
+        "ta": "The cat heart keychains on a black background with rings and chains"
+      }
+    ]
+  },
+  "khung-anh-lay-lien": {
+    "ten": "Instant photo frame",
+    "cauTa": "A small frame for instant prints. Stand it or hang it, upright or sideways.",
+    "moTa": [
+      "The back slides out to change the picture, no screws. Pull the pegs and it hangs on the wall.",
+      "Three sizes for mini, square and wide instant prints. Add a name or the date below the picture."
+    ],
+    "deLamGi": "A desk, a bedside shelf or a photo wall. For an anniversary, a trip or a graduation.",
+    "cachLam": "Printed face down on a textured plate, so the border has a fine grain and no visible layers.",
+    "luuY": [
+      "Price per frame, photo not included",
+      "Tell us the print size: mini, square or wide",
+      "For another size, send us the measurements"
+    ],
+    "seo": {
+      "tieuDe": "Instant photo frame with a name or date",
+      "moTa": "3D printed frame for mini, square or wide instant prints. Stand it or hang it, slide the back to swap photos, and add a name or date on the border."
+    },
+    "kichThuoc": "Three sizes: mini, square and wide prints",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Text on the lower border"
+    },
+    "anh": [
+      {
+        "ta": "Dusty pink frame with a mountain lake photo on a wooden shelf beside a fabric lamp"
+      },
+      {
+        "ta": "Blue, green and pink frames side by side in three sizes"
+      }
+    ]
+  },
+  "bang-ten-cua-nha": {
+    "ten": "Front door name plate",
+    "cauTa": "Your family name with a dark border on a white lattice, for the front door.",
+    "moTa": [
+      "The background leaves the printed lattice exposed, so up close it looks like woven cloth. The dark border and letters stay readable from the hallway.",
+      "Made for flats, bedrooms and small offices. To show a door number instead, type the number in the box."
+    ],
+    "deLamGi": "A flat, a bedroom or a study. A housewarming gift with the family name.",
+    "cachLam": "The lattice prints in the light colour, then we switch to the dark one for the border and letters. The back is flat for sticking.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "Fixes with double-sided tape, no drilling",
+      "For indoors or a covered hallway, keep out of all-day direct sun"
+    ],
+    "seo": {
+      "tieuDe": "Front door name plate for flats and rooms",
+      "moTa": "Name plate for a flat or room door with your family name or number. Type to see the lettering, sticks on without drilling, a good housewarming gift."
+    },
+    "kichThuoc": "About 180 x 60 mm, 4 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name or door number"
+    },
+    "anh": [
+      {
+        "ta": "Door name plate with a white lattice, black border and letters on a reddish wooden door"
+      },
+      {
+        "ta": "Name plate on a wooden door above the peephole"
+      }
+    ]
+  },
+  "gia-treo-trang-suc": {
+    "ten": "Three-arm jewellery stand",
+    "cauTa": "Three arms at different heights for necklaces, bracelets and hoops, with a brown tray for the small things.",
+    "moTa": [
+      "Each necklace hangs on its own, so no more knots. The tall arm takes long chains, the lower ones bracelets and hoops.",
+      "The posts press into the base and come apart when you move. The name goes on the front edge of the tray."
+    ],
+    "deLamGi": "Dressing table, a dry bathroom shelf, or the counter of a small accessories shop.",
+    "cachLam": "Posts are printed lying down for strength, the base in wood brown, and everything presses together without glue.",
+    "luuY": ["Spread the weight, do not load one arm", "Jewellery in the photo is not included"],
+    "seo": {
+      "tieuDe": "Three-arm jewellery stand with a name",
+      "moTa": "3D printed jewellery stand with three arms for necklaces, bracelets and hoops, plus a tray with an engraved name. Assembles without glue."
+    },
+    "kichThuoc": "Exact size on the approval image",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Name on the tray edge"
+    },
+    "anh": [
+      {
+        "ta": "Dark three-arm stand hung with necklaces and bracelets above a brown tray"
+      },
+      {
+        "ta": "The jewellery stand from another angle on a stone counter"
+      }
+    ]
+  },
+  "the-ten-thu-cung": {
+    "ten": "Pet name tag",
+    "cauTa": "Raised name on the front, a slip with your phone number hidden inside.",
+    "moTa": [
+      "The tag is a sliding case. The name shows on the front, and sliding it open reveals a paper slip with your phone number, so the number stays private.",
+      "New phone number? Rewrite the slip. You do not need a new tag."
+    ],
+    "deLamGi": "A dog or cat collar, a carrier bag or a lead.",
+    "cachLam": "The case, lid and name plate print separately and slide together. The name plate prints in two colours, so the letters do not peel like paint.",
+    "luuY": [
+      "Lettering follows the sample on this page, not the font in the designer's photo",
+      "The case is not waterproof, so put the slip in a small plastic sleeve if your pet swims",
+      "If your pet chews, fit the tag high on the neck and check it every month"
+    ],
+    "seo": {
+      "tieuDe": "Personalised pet name tag with hidden phone number",
+      "moTa": "Two-colour raised name tag for dogs and cats, with a paper slip for your phone number inside. Type the name to see the lettering, then message us."
+    },
+    "kichThuoc": "About 45 x 24 mm, 7 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Your pet's name"
+    },
+    "anh": [
+      {
+        "ta": "Brown name tag with raised letters on white, clipped to a woven dog collar"
+      },
+      {
+        "ta": "Name tag slid open to the side with a paper slip inside"
+      },
+      {
+        "ta": "Back of the brown name tag, open, with a slip showing a phone number"
+      }
+    ]
+  },
+  "chau-gan-song": {
+    "ten": "Ribbed succulent planter",
+    "cauTa": "Vertical ribs that sway like a pleated skirt, made for succulents and cacti.",
+    "moTa": [
+      "The deep ribs turn low sun into stripes of light and shade. It comes as a single pot or a triple one for three small plants.",
+      "The plant's name, or the grower's, goes on a small tag in the soil that you can change with the plant."
+    ],
+    "deLamGi": "Window sill, desk or reception counter. A housewarming gift for plant people.",
+    "cachLam": "Printed in one continuous thick line, which keeps the walls stiff and tight.",
+    "luuY": [
+      "Plant and soil not included",
+      "No drainage hole, water lightly or ask us to drill one",
+      "Choose PETG for strong sun"
+    ],
+    "seo": {
+      "tieuDe": "Ribbed succulent planter with a name tag",
+      "moTa": "3D printed desk planter with wavy ribs, single or triple, plus a name tag for the plant or its grower. Made for succulents, cacti and window sills."
+    },
+    "kichThuoc": "Can be scaled, exact size on the approval image",
+    "nhua": "PLA or PETG",
+    "khac": {
+      "nhan": "Name on the tag"
+    },
+    "anh": [
+      {
+        "ta": "White triple ribbed planter with small cacti on a sunny window sill"
+      },
+      {
+        "ta": "Close-up of a black ribbed planter with a succulent"
+      }
+    ]
+  },
+  "hop-khac-ten": {
+    "ten": "Kumiko lid jewellery box",
+    "cauTa": "A 20 cm square box with a lattice lid in the Japanese kumiko style. The name goes on the front.",
+    "moTa": [
+      "The lid uses the goma pattern from kumiko woodwork: a grid of triangles with a hexagon inside each cell. A clear 1.5 mm acrylic pane sits under it, so you see what is inside and dust stays out.",
+      "The inside is divided for rings, earrings, necklaces and a watch. Frame and lattice are separate parts, so you can mix two colours, like the white and black in the photo."
+    ],
+    "deLamGi": "Jewellery, watches, keepsakes. A gift for a new home, a wedding, or your mum.",
+    "cachLam": "Body, lid and lattice are printed separately. The lattice drops into the lid frame and is glued, the acrylic pane goes underneath. The lid turns on a hinge.",
+    "luuY": ["Plastic hinge, open it gently", "Not watertight", "Keep indoors, away from direct sun"],
+    "seo": {
+      "tieuDe": "Personalised jewellery box, kumiko lattice lid",
+      "moTa": "20 cm square jewellery box with a kumiko lattice lid, clear pane and divided tray. Name on the front, live preview, and you approve before we print."
+    },
+    "kichThuoc": "Box 20 × 20 cm, lid 20.5 × 20.5 cm, lattice 18 × 18 cm",
+    "nhua": "Matte PLA, 1.5 mm clear acrylic",
+    "khac": {
+      "nhan": "Name on the front"
+    },
+    "anh": [
+      {
+        "ta": "White square box with a black kumiko lattice lid on a dark wooden table"
+      },
+      {
+        "ta": "The lid from above, triangles with hexagons inside"
+      },
+      {
+        "ta": "Inside of the white box, divided into large and small compartments, with a lift-out tray"
+      }
+    ]
+  },
+  "moc-khoa-chu-cai": {
+    "ten": "Initial letter keychain",
+    "cauTa": "One initial in two layers of colour, with a clean white border.",
+    "moTa": [
+      "The letter is about 3.5 cm tall and 5 mm thick, so it feels solid and does not snap easily. You pick the letter colour, the border stays white.",
+      "For a group, everyone gets their own letter. We can engrave the full name on the back."
+    ],
+    "deLamGi": "Keys, backpacks, telling the family's key sets apart. For a class, a group of friends or a team.",
+    "cachLam": "Printed as one piece in two colours, the letter raised above the border, then fitted with a ring.",
+    "luuY": [
+      "Price per keychain, ring included",
+      "Ask for a quote for 10 or more",
+      "All Vietnamese letters and accents are fine"
+    ],
+    "seo": {
+      "tieuDe": "3D printed initial keychain in two colours",
+      "moTa": "A single initial in two layers of colour, about 3.5 cm tall, with the full name on the back if you like. Order one, or one for everybody in class."
+    },
+    "kichThuoc": "About 3.5 cm tall, 5 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Initial"
+    },
+    "anh": [
+      {
+        "ta": "Three two-colour keychains, E, M and A, with rings on white wood"
+      }
+    ]
+  },
+  "chan-nen-bo-ba": {
+    "ten": "Set of three low candlesticks",
+    "cauTa": "Three candlesticks with three different bases. Swap the tops and bottoms to change the set.",
+    "moTa": [
+      "A cone, a flared foot and a dish, all in one colour so they belong together. Three on a runner is all a dining table needs.",
+      "Engrave a letter or a name on each, or leave two plain and mark just one."
+    ],
+    "deLamGi": "Dining table, a shelf, a small wedding. For a new home or a wedding.",
+    "cachLam": "Tops and bases are printed separately, with a centre post that lets you swap them.",
+    "luuY": ["Use LED taper candles, plastic softens near a flame", "Price is for all three, candles not included"],
+    "seo": {
+      "tieuDe": "Set of 3 swappable candlesticks with a name",
+      "moTa": "Three 3D printed candlesticks with different bases you can swap, engraved with a name or initials. For LED taper candles on a table or at a wedding."
+    },
+    "kichThuoc": "Fits standard tapers, exact size on the approval image",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Text on the base"
+    },
+    "anh": [
+      {
+        "ta": "Three low black candlesticks with white tapers on a bamboo runner, plants behind"
+      },
+      {
+        "ta": "A closer view of the set showing the three different bases"
+      }
+    ]
+  },
+  "so-ban-tiec": {
+    "ten": "Wedding table numbers",
+    "cauTa": "A white arch, a gold number and a small base. Guests find their table at a glance.",
+    "moTa": [
+      "Each panel is 15 cm tall and 11 cm wide, easy to spot between flowers and glasses. The number matches the base, so it reads as one set.",
+      "The couple's names and the date go under the number. Keep the head table's panel as a souvenir."
+    ],
+    "deLamGi": "Weddings, year-end parties, big birthdays and restaurants with numbered tables.",
+    "cachLam": "The white panel is printed first, then the last layers switch to gold plastic for the raised number.",
+    "luuY": [
+      "Price per table, panel and base",
+      "Ask for a set price from 10 tables",
+      "Order at least three weeks before the wedding"
+    ],
+    "seo": {
+      "tieuDe": "Wedding table numbers with the couple's names",
+      "moTa": "White arch table numbers, 15 cm tall, with raised gold numerals and the couple's names and date. Approve the design before we print the whole set."
+    },
+    "kichThuoc": "Panel 11 x 15 cm, base 5 x 5 x 2 cm",
+    "nhua": "PLA and silk PLA",
+    "khac": {
+      "nhan": "Names under the number"
+    },
+    "anh": [
+      {
+        "ta": "White arch table number with a raised gold 1 on a gold base"
+      },
+      {
+        "ta": "The table number seen from the front on light wood"
+      }
+    ]
+  },
+  "chan-nen-trai-tim": {
+    "ten": "Heart tealight holder",
+    "cauTa": "Two open lattice hearts with room for an LED tealight between them. It glows on both sides.",
+    "moTa": [
+      "Two cut-out hearts stand side by side with space for one tealight. Switch it on and the lattice throws its shadow on the table and the wall.",
+      "The parts click together with pins, no glue. The designer's photo uses a real candle. Ours is for LED tealights only."
+    ],
+    "deLamGi": "Dinner table, bedside, living room shelf. A Valentine, wedding or housewarming gift.",
+    "cachLam": "Each face is printed flat so the lattice stays sharp, then assembled with pins once it has cooled.",
+    "luuY": [
+      "LED tealights only, never a real flame",
+      "Tealight not included",
+      "Small pins, do not take it apart too often"
+    ],
+    "seo": {
+      "tieuDe": "Personalised heart tealight holder",
+      "moTa": "Double-sided lattice heart for an LED tealight, with two names engraved on the side. Type them in, see the preview, then message us to order."
+    },
+    "kichThuoc": "Holds one round tealight",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name on the side"
+    },
+    "anh": [
+      {
+        "ta": "Lattice heart glowing yellow in a dark room"
+      },
+      {
+        "ta": "The white lattice heart, unlit"
+      }
+    ]
+  },
+  "de-cam-tram": {
+    "ten": "Curved incense holder",
+    "cauTa": "One curved strip holds the stick at a slant and catches the ash along its length.",
+    "moTa": [
+      "Both ends curl like a brush stroke, so it stays light on the shelf. As the stick burns, the ash falls into the channel below.",
+      "A name or a short line goes on the outer face. Good for a tea corner, a reading spot or a meditation table."
+    ],
+    "deLamGi": "Tea corner, meditation table, the living room at Lunar New Year. For someone who enjoys incense.",
+    "cachLam": "Printed as one piece, with the hole drilled to fit the stick.",
+    "luuY": [
+      "For thin incense sticks, not cones",
+      "Plastic softens with heat, keep the burning tip off the holder",
+      "Never leave burning incense unattended"
+    ],
+    "seo": {
+      "tieuDe": "Curved incense stick holder with a name",
+      "moTa": "3D printed incense holder in one curved strip with a channel for ash, engraved with a name or short line. For thin sticks, order just one."
+    },
+    "kichThuoc": "Exact size on the approval image",
+    "nhua": "PLA",
+    "khac": {
+      "nhan": "Text on the outer face"
+    },
+    "anh": [
+      {
+        "ta": "Ivory curved incense holder with a burning stick and rising smoke"
+      }
+    ]
+  },
   "hop-tim-van-song": {
     "ten": "Ribbed heart box",
     "cauTa": "Deep ribs run across the lid. Light it from the side and every line shows.",
@@ -246,31 +854,63 @@
       }
     ]
   },
-  "ong-but-to-ong": {
-    "ten": "Honeycomb pen holder",
-    "cauTa": "10 cm tall, hexagon cut-outs, with a solid panel for a name or job title.",
+  "chen-nen-khac-ten": {
+    "ten": "Honeycomb tealight holder",
+    "cauTa": "Hexagon cut-outs all around. Put an LED tealight inside and the honeycomb lands on your table.",
     "moTa": [
-      "Square with rounded corners outside, round inside, so the hexagons tilt as they go around the corners. Pens, a ruler and small scissors all fit.",
-      "Ordering for the whole team? One name each, all in the same colour. The name sits on the solid panel at the front."
+      "It fits the common 38 to 40 mm tealight. The darker the room, the clearer the pattern.",
+      "The name sits on a solid band between the hexagons. The designer's photo uses a real candle. PLA starts to soften at about 60°C, so we recommend LED tealights only."
     ],
-    "deLamGi": "Office desk, study desk, reception. A welcome gift for a new colleague or a gift for a teacher.",
-    "cachLam": "Printed upright in one go without supports, so the hexagons stay clean.",
-    "luuY": ["Open walls, it cannot hold water", "Wipe with a damp cloth, keep ink pens capped"],
+    "deLamGi": "Dining table, shelf, bedside, a small party. As a housewarming gift, add a few LED tealights.",
+    "cachLam": "Printed upright in one go from base to rim, with a thicker top ring for stiffness. No supports, so the walls stay clean.",
+    "luuY": ["LED tealights only, never a real flame inside", "Tealight not included", "Not for food"],
     "seo": {
-      "tieuDe": "Personalised honeycomb pen holder for a desk",
-      "moTa": "10.2 cm honeycomb pen holder with a name or job title on the front. Preview the name live, order one, or send a list of names for the whole office."
+      "tieuDe": "Personalised honeycomb tealight holder",
+      "moTa": "Honeycomb tealight holder with your name, fits 38 to 40 mm LED tealights and throws hexagon shadows. Preview the name live, order from one piece."
     },
-    "kichThuoc": "10.2 cm tall, 7.6 cm wide, 9.5 cm deep, 6.4 cm round inside",
+    "kichThuoc": "Fits a 38 to 40 mm tealight",
     "nhua": "Matte PLA",
     "khac": {
-      "nhan": "Name on the pen holder"
+      "nhan": "Name on the wall"
     },
     "anh": [
       {
-        "ta": "White honeycomb pen holder full of pens on a wooden desk"
+        "ta": "Honeycomb holder glowing yellow, hexagon shadows spreading on the wall"
       },
       {
-        "ta": "The empty white pen holder showing its hexagon walls"
+        "ta": "The same holder in moss green, unlit"
+      }
+    ]
+  },
+  "hoa-tulip": {
+    "ten": "Tulip with a name",
+    "cauTa": "One tulip that never wilts, with a name on the leaf.",
+    "moTa": [
+      "Bloom, stem and leaf are printed apart and joined. One in a vase is enough, five or seven make a good bunch.",
+      "Each stem can carry its own name, handy when a class thanks a teacher. The daffodil in the second photo is another model by the same designer."
+    ],
+    "deLamGi": "Women's Day, Valentine's Day, a thank you. In a vase on a desk or a dining table.",
+    "cachLam": "Each part is printed in its own colour, then joined with plastic glue.",
+    "luuY": ["Stem and leaf have hard edges, not a toy", "Keep out of strong sun so the colour lasts"],
+    "seo": {
+      "tieuDe": "Personalised 3D printed tulip",
+      "moTa": "A 3D printed tulip that never wilts, with the name of the person on the leaf. For Women's Day or Valentine's Day, one stem each. Preview the name."
+    },
+    "kichThuoc": "One stem, length adjustable to your vase",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name on the leaf",
+      "goiY": "Ms Hoa"
+    },
+    "anh": [
+      {
+        "ta": "One red tulip with a green leaf, held in front of a grey wall"
+      },
+      {
+        "ta": "The red tulip next to a white daffodil with a yellow centre"
+      },
+      {
+        "ta": "The red tulip from the side, its leaf around the stem"
       }
     ]
   },
@@ -334,91 +974,6 @@
       }
     ]
   },
-  "gia-dien-thoai": {
-    "ten": "Phone stand with your name",
-    "cauTa": "One folded strip of plastic. Rest your phone on it and watch. The name sits on the front lip.",
-    "moTa": [
-      "No joints and no screws, so nothing works loose. It props the phone up for a desk, a recipe or a video call.",
-      "The name goes on the front lip and stays visible with the phone in place. The stand prints on its side, so the layers run along the bends and keep them stiff."
-    ],
-    "deLamGi": "Desk, kitchen, bedside table. A small gift for a colleague.",
-    "cachLam": "Printed on its side, with unbroken layers from the front lip to the back rest.",
-    "luuY": ["Thick phone case? Tell us and we widen the slot", "Do not leave it in a closed car at noon"],
-    "seo": {
-      "tieuDe": "Personalised phone stand for a desk",
-      "moTa": "One-piece desk phone stand with no joints or screws and your name on the front lip. Preview it live, choose a colour, order from one piece."
-    },
-    "kichThuoc": "Fits ordinary phones, message us for a tablet",
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the front lip"
-    },
-    "anh": [
-      {
-        "ta": "One-piece dark grey phone stand on a wooden desk"
-      },
-      {
-        "ta": "The phone stand from the front, with the lip where the name goes"
-      },
-      {
-        "ta": "The phone stand from the back and side"
-      }
-    ]
-  },
-  "hop-tim-hoa-hong": {
-    "ten": "Heart box with roses",
-    "cauTa": "Half the lid is raised roses, the other half is left plain for a name or a date.",
-    "moTa": [
-      "A small heart box for a ring, earrings or a folded letter. The roses stand well off the lid, so you can feel every petal.",
-      "The plain half is where we engrave: two names, a date, or a short line like the ones in the photo. The large flower box behind is the designer's prop and is not included."
-    ],
-    "deLamGi": "Valentine's Day, an anniversary, a proposal. Women's Day, for your mum or your wife.",
-    "cachLam": "The lid prints as one solid piece and slots into the body. We use PETG because the fit is tougher than with PLA.",
-    "luuY": ["Raised petals, clean with a soft brush", "Not for unwrapped food", "Not watertight"],
-    "seo": {
-      "tieuDe": "Personalised heart jewellery box with roses",
-      "moTa": "Heart box for a ring or jewellery, raised roses on half the lid and your names or date on the other. Preview it live, approve before we print."
-    },
-    "kichThuoc": "Scales up or down, exact size on the approval image",
-    "nhua": "PETG",
-    "khac": {
-      "nhan": "Text on the lid"
-    },
-    "anh": [
-      {
-        "ta": "Three heart boxes in red, blue and white with raised roses, two lids reading Je t'aime and Mi amore"
-      }
-    ]
-  },
-  "hop-nu-trang-co-dien": {
-    "ten": "Classic jewellery box",
-    "cauTa": "A footed box with carved borders around lid and body, like old woodwork.",
-    "moTa": [
-      "Bands of ornament run around the body and four small feet lift it off the table. Printed in wood brown, it passes for a wooden box from across the room.",
-      "The flat lid leaves a large frame for a name or a family name. The designer engraved two initials in the corner of the one in the photo."
-    ],
-    "deLamGi": "Jewellery, small papers, old letters. A wedding, housewarming or milestone birthday gift.",
-    "cachLam": "Lid and body are printed separately and joined with hinges held by M3 screws.",
-    "luuY": ["Dust can settle in the ornament, use a soft brush", "Not watertight, no lock"],
-    "seo": {
-      "tieuDe": "Personalised classic jewellery box",
-      "moTa": "3D printed classic jewellery box with feet, carved borders and a flat lid for a name or family name. Preview it live, approve before we print."
-    },
-    "kichThuoc": "Scales up or down, exact size on the approval image",
-    "nhua": "Wood-filled PLA or matte PLA",
-    "khac": {
-      "nhan": "Name on the lid",
-      "goiY": "Tran family"
-    },
-    "anh": [
-      {
-        "ta": "Reddish brown jewellery box with carved borders and two initials on the lid, by a window"
-      },
-      {
-        "ta": "The jewellery box from the hinge side, showing its four small feet"
-      }
-    ]
-  },
   "binh-hoa-khac-loi-nhan": {
     "ten": "Heart vase with a message",
     "cauTa": "A heart frame stands on the table with a tube for flowers through it. Your message runs along the base.",
@@ -455,6 +1010,117 @@
       }
     ]
   },
+  "chan-sach-hoa-hong": {
+    "ten": "Rose bookends",
+    "cauTa": "A facing pair of roses keeps your books upright, outlined in colour on a black body.",
+    "moTa": [
+      "The rose is drawn in outline and you can see through it, so it stays light on the shelf. One colour, or two as in the photo.",
+      "Sold as a pair, roses facing each other. The name goes on the front bar of the base."
+    ],
+    "deLamGi": "Bookshelf, study desk, reading corner. For a book lover, a teacher, or Women's Day.",
+    "cachLam": "Each one prints lying down, with a colour change in the last few layers for the outline.",
+    "luuY": ["For a long, heavy row, add an anti-slip pad under the base", "Books not included"],
+    "seo": {
+      "tieuDe": "Personalised rose bookends, a pair",
+      "moTa": "A pair of 3D printed rose bookends with a two-colour outline and a name on the base. For a book lover or a teacher. Preview the name, then message us."
+    },
+    "kichThuoc": "One pair, exact size on the approval image",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name on the base"
+    },
+    "anh": [
+      {
+        "ta": "A facing pair of rose bookends, black with an orange outline"
+      },
+      {
+        "ta": "One rose bookend lying at an angle, showing its depth"
+      }
+    ]
+  },
+  "ong-but-to-ong": {
+    "ten": "Honeycomb pen holder",
+    "cauTa": "10 cm tall, hexagon cut-outs, with a solid panel for a name or job title.",
+    "moTa": [
+      "Square with rounded corners outside, round inside, so the hexagons tilt as they go around the corners. Pens, a ruler and small scissors all fit.",
+      "Ordering for the whole team? One name each, all in the same colour. The name sits on the solid panel at the front."
+    ],
+    "deLamGi": "Office desk, study desk, reception. A welcome gift for a new colleague or a gift for a teacher.",
+    "cachLam": "Printed upright in one go without supports, so the hexagons stay clean.",
+    "luuY": ["Open walls, it cannot hold water", "Wipe with a damp cloth, keep ink pens capped"],
+    "seo": {
+      "tieuDe": "Personalised honeycomb pen holder for a desk",
+      "moTa": "10.2 cm honeycomb pen holder with a name or job title on the front. Preview the name live, order one, or send a list of names for the whole office."
+    },
+    "kichThuoc": "10.2 cm tall, 7.6 cm wide, 9.5 cm deep, 6.4 cm round inside",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name on the pen holder"
+    },
+    "anh": [
+      {
+        "ta": "White honeycomb pen holder full of pens on a wooden desk"
+      },
+      {
+        "ta": "The empty white pen holder showing its hexagon walls"
+      }
+    ]
+  },
+  "chau-cay-tu-tuoi": {
+    "ten": "Self-watering planter",
+    "cauTa": "Two layers: water outside, soil inside. Top it up through the notch in the rim.",
+    "moTa": [
+      "The plant draws water up from below, so you do not have to water every day. The notch in the rim is where you refill and check the level.",
+      "The name goes on the outer pot, yours or the plant's. Good for small plants on a desk, a windowsill or a covered balcony."
+    ],
+    "deLamGi": "Desk, windowsill, kitchen. A housewarming gift, or for someone who loves plants.",
+    "cachLam": "The outer pot is printed solid in PETG to hold water, then filled overnight to check for leaks before we ship.",
+    "luuY": [
+      "Not for plants that like it dry, such as cacti",
+      "Fill up to the notch, not to the brim",
+      "Use a saucer on wooden furniture"
+    ],
+    "seo": {
+      "tieuDe": "Personalised self-watering planter for a desk",
+      "moTa": "Two-layer self-watering planter in PETG with a refill notch and a name on the pot, yours or the plant's. Preview the name, then message us to order."
+    },
+    "kichThuoc": "Desk size, exact size on the approval image",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name on the pot",
+      "goiY": "Mia's ivy"
+    },
+    "anh": [
+      {
+        "ta": "Blue and white two-layer planter with ivy on a wooden table"
+      }
+    ]
+  },
+  "hop-tim-hoa-hong": {
+    "ten": "Heart box with roses",
+    "cauTa": "Half the lid is raised roses, the other half is left plain for a name or a date.",
+    "moTa": [
+      "A small heart box for a ring, earrings or a folded letter. The roses stand well off the lid, so you can feel every petal.",
+      "The plain half is where we engrave: two names, a date, or a short line like the ones in the photo. The large flower box behind is the designer's prop and is not included."
+    ],
+    "deLamGi": "Valentine's Day, an anniversary, a proposal. Women's Day, for your mum or your wife.",
+    "cachLam": "The lid prints as one solid piece and slots into the body. We use PETG because the fit is tougher than with PLA.",
+    "luuY": ["Raised petals, clean with a soft brush", "Not for unwrapped food", "Not watertight"],
+    "seo": {
+      "tieuDe": "Personalised heart jewellery box with roses",
+      "moTa": "Heart box for a ring or jewellery, raised roses on half the lid and your names or date on the other. Preview it live, approve before we print."
+    },
+    "kichThuoc": "Scales up or down, exact size on the approval image",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Text on the lid"
+    },
+    "anh": [
+      {
+        "ta": "Three heart boxes in red, blue and white with raised roses, two lids reading Je t'aime and Mi amore"
+      }
+    ]
+  },
   "danh-dau-sach-meo": {
     "ten": "Peeking cat bookmark",
     "cauTa": "A cat hangs on to the edge of your book and peeks out, with a paw print strip between the pages.",
@@ -484,66 +1150,6 @@
       },
       {
         "ta": "Black bookmark strip with white paw prints and the cat head on top"
-      }
-    ]
-  },
-  "hoa-tulip": {
-    "ten": "Tulip with a name",
-    "cauTa": "One tulip that never wilts, with a name on the leaf.",
-    "moTa": [
-      "Bloom, stem and leaf are printed apart and joined. One in a vase is enough, five or seven make a good bunch.",
-      "Each stem can carry its own name, handy when a class thanks a teacher. The daffodil in the second photo is another model by the same designer."
-    ],
-    "deLamGi": "Women's Day, Valentine's Day, a thank you. In a vase on a desk or a dining table.",
-    "cachLam": "Each part is printed in its own colour, then joined with plastic glue.",
-    "luuY": ["Stem and leaf have hard edges, not a toy", "Keep out of strong sun so the colour lasts"],
-    "seo": {
-      "tieuDe": "Personalised 3D printed tulip",
-      "moTa": "A 3D printed tulip that never wilts, with the name of the person on the leaf. For Women's Day or Valentine's Day, one stem each. Preview the name."
-    },
-    "kichThuoc": "One stem, length adjustable to your vase",
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the leaf",
-      "goiY": "Ms Hoa"
-    },
-    "anh": [
-      {
-        "ta": "One red tulip with a green leaf, held in front of a grey wall"
-      },
-      {
-        "ta": "The red tulip next to a white daffodil with a yellow centre"
-      },
-      {
-        "ta": "The red tulip from the side, its leaf around the stem"
-      }
-    ]
-  },
-  "chan-sach-hoa-hong": {
-    "ten": "Rose bookends",
-    "cauTa": "A facing pair of roses keeps your books upright, outlined in colour on a black body.",
-    "moTa": [
-      "The rose is drawn in outline and you can see through it, so it stays light on the shelf. One colour, or two as in the photo.",
-      "Sold as a pair, roses facing each other. The name goes on the front bar of the base."
-    ],
-    "deLamGi": "Bookshelf, study desk, reading corner. For a book lover, a teacher, or Women's Day.",
-    "cachLam": "Each one prints lying down, with a colour change in the last few layers for the outline.",
-    "luuY": ["For a long, heavy row, add an anti-slip pad under the base", "Books not included"],
-    "seo": {
-      "tieuDe": "Personalised rose bookends, a pair",
-      "moTa": "A pair of 3D printed rose bookends with a two-colour outline and a name on the base. For a book lover or a teacher. Preview the name, then message us."
-    },
-    "kichThuoc": "One pair, exact size on the approval image",
-    "nhua": "Matte PLA",
-    "khac": {
-      "nhan": "Name on the base"
-    },
-    "anh": [
-      {
-        "ta": "A facing pair of rose bookends, black with an orange outline"
-      },
-      {
-        "ta": "One rose bookend lying at an angle, showing its depth"
       }
     ]
   },
@@ -578,33 +1184,96 @@
       }
     ]
   },
-  "chau-cay-tu-tuoi": {
-    "ten": "Self-watering planter",
-    "cauTa": "Two layers: water outside, soil inside. Top it up through the notch in the rim.",
+  "hop-nu-trang-co-dien": {
+    "ten": "Classic jewellery box",
+    "cauTa": "A footed box with carved borders around lid and body, like old woodwork.",
     "moTa": [
-      "The plant draws water up from below, so you do not have to water every day. The notch in the rim is where you refill and check the level.",
-      "The name goes on the outer pot, yours or the plant's. Good for small plants on a desk, a windowsill or a covered balcony."
+      "Bands of ornament run around the body and four small feet lift it off the table. Printed in wood brown, it passes for a wooden box from across the room.",
+      "The flat lid leaves a large frame for a name or a family name. The designer engraved two initials in the corner of the one in the photo."
     ],
-    "deLamGi": "Desk, windowsill, kitchen. A housewarming gift, or for someone who loves plants.",
-    "cachLam": "The outer pot is printed solid in PETG to hold water, then filled overnight to check for leaks before we ship.",
-    "luuY": [
-      "Not for plants that like it dry, such as cacti",
-      "Fill up to the notch, not to the brim",
-      "Use a saucer on wooden furniture"
-    ],
+    "deLamGi": "Jewellery, small papers, old letters. A wedding, housewarming or milestone birthday gift.",
+    "cachLam": "Lid and body are printed separately and joined with hinges held by M3 screws.",
+    "luuY": ["Dust can settle in the ornament, use a soft brush", "Not watertight, no lock"],
     "seo": {
-      "tieuDe": "Personalised self-watering planter for a desk",
-      "moTa": "Two-layer self-watering planter in PETG with a refill notch and a name on the pot, yours or the plant's. Preview the name, then message us to order."
+      "tieuDe": "Personalised classic jewellery box",
+      "moTa": "3D printed classic jewellery box with feet, carved borders and a flat lid for a name or family name. Preview it live, approve before we print."
     },
-    "kichThuoc": "Desk size, exact size on the approval image",
-    "nhua": "PETG",
+    "kichThuoc": "Scales up or down, exact size on the approval image",
+    "nhua": "Wood-filled PLA or matte PLA",
     "khac": {
-      "nhan": "Name on the pot",
-      "goiY": "Mia's ivy"
+      "nhan": "Name on the lid",
+      "goiY": "Tran family"
     },
     "anh": [
       {
-        "ta": "Blue and white two-layer planter with ivy on a wooden table"
+        "ta": "Reddish brown jewellery box with carved borders and two initials on the lid, by a window"
+      },
+      {
+        "ta": "The jewellery box from the hinge side, showing its four small feet"
+      }
+    ]
+  },
+  "gia-dien-thoai": {
+    "ten": "Phone stand with your name",
+    "cauTa": "One folded strip of plastic. Rest your phone on it and watch. The name sits on the front lip.",
+    "moTa": [
+      "No joints and no screws, so nothing works loose. It props the phone up for a desk, a recipe or a video call.",
+      "The name goes on the front lip and stays visible with the phone in place. The stand prints on its side, so the layers run along the bends and keep them stiff."
+    ],
+    "deLamGi": "Desk, kitchen, bedside table. A small gift for a colleague.",
+    "cachLam": "Printed on its side, with unbroken layers from the front lip to the back rest.",
+    "luuY": ["Thick phone case? Tell us and we widen the slot", "Do not leave it in a closed car at noon"],
+    "seo": {
+      "tieuDe": "Personalised phone stand for a desk",
+      "moTa": "One-piece desk phone stand with no joints or screws and your name on the front lip. Preview it live, choose a colour, order from one piece."
+    },
+    "kichThuoc": "Fits ordinary phones, message us for a tablet",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name on the front lip"
+    },
+    "anh": [
+      {
+        "ta": "One-piece dark grey phone stand on a wooden desk"
+      },
+      {
+        "ta": "The phone stand from the front, with the lip where the name goes"
+      },
+      {
+        "ta": "The phone stand from the back and side"
+      }
+    ]
+  },
+  "den-long-tet": {
+    "ten": "Tet lantern with your name",
+    "cauTa": "A small lantern that screws together, no glue. Add an LED tealight and the whole body glows red.",
+    "moTa": [
+      "The body is only two layers of plastic thick, so light passes through easily. Top and base screw on, so changing the tealight takes a moment.",
+      "Choose from five shapes, from round to cylinder. Hang a row by the door or set them among your plants, as in the photo. The name is printed thicker, so it reads darker when lit."
+    ],
+    "deLamGi": "By the door, on the peach or apricot branches, among plants at Tet. Good for Mid-Autumn too.",
+    "cachLam": "The body is a two-layer shell with no top or bottom. Cap and base are printed separately with a screw thread.",
+    "luuY": [
+      "Battery tealights only, never a real flame",
+      "You get the lantern shell, without tealight or cord",
+      "Thin walls, do not squeeze"
+    ],
+    "seo": {
+      "tieuDe": "Personalised 3D printed Tet lantern",
+      "moTa": "Small 3D printed Tet lantern that screws together and glows red with an LED tealight. Add your family name, preview it live, order from one piece."
+    },
+    "kichThuoc": "Fits one LED tealight, exact size on the approval image",
+    "nhua": "Two-layer thin PLA",
+    "khac": {
+      "nhan": "Name on the body",
+      "goiY": "Tran family"
+    },
+    "anh": [
+      {
+        "ta": "3D printed lantern glowing orange red among leaves in a dark room"
+      },
+      {
+        "ta": "Three lanterns in different shapes glowing red between plant pots"
       }
     ]
   },
@@ -639,165 +1308,5 @@
     "den": {
       "nguon": "LED bulb, E27 base"
     }
-  },
-  "the-qua-khac-ten": {
-    "ten": "Name gift tag",
-    "cauTa": "A white tag with the recipient's name. Tie it to the box, then keep it.",
-    "moTa": [
-      "Paper tags go in the bin with the wrapping. This one is solid, with letters in a second colour, so it can hang on a tree or a bag, or sit in a frame afterwards.",
-      "Giving to the whole family? Order one tag each. Send us the list of names in the chat and we make them in one batch so the colours match."
-    ],
-    "deLamGi": "Gift boxes, Tet hampers, wedding favours. Also works as a place card at the table.",
-    "cachLam": "The base prints first, then we switch to the second colour for the letters. The hole for the string is already in the tag.",
-    "luuY": [
-      "Lettering follows the sample on this page, not the font in the designer's photo",
-      "The page tells you while you type if a name is too long",
-      "Price is per tag, string not included"
-    ],
-    "seo": {
-      "tieuDe": "Personalised name gift tag",
-      "moTa": "Name gift tag for gift boxes, Tet hampers or place cards. Type a name to see the lettering, order from one tag, send a list for more."
-    },
-    "kichThuoc": "About 100 x 45 mm, 3 mm thick",
-    "nhua": "PLA",
-    "khac": {
-      "nhan": "Name on the tag"
-    },
-    "anh": [
-      {
-        "ta": "Four white gift tags with names in black script on a round slice of wood"
-      },
-      {
-        "ta": "Three white tags with handwritten notes in a picture frame with a grey backing"
-      }
-    ]
-  },
-  "the-ten-thu-cung": {
-    "ten": "Pet name tag",
-    "cauTa": "Raised name on the front, a slip with your phone number hidden inside.",
-    "moTa": [
-      "The tag is a sliding case. The name shows on the front, and sliding it open reveals a paper slip with your phone number, so the number stays private.",
-      "New phone number? Rewrite the slip. You do not need a new tag."
-    ],
-    "deLamGi": "A dog or cat collar, a carrier bag or a lead.",
-    "cachLam": "The case, lid and name plate print separately and slide together. The name plate prints in two colours, so the letters do not peel like paint.",
-    "luuY": [
-      "Lettering follows the sample on this page, not the font in the designer's photo",
-      "The case is not waterproof, so put the slip in a small plastic sleeve if your pet swims",
-      "If your pet chews, fit the tag high on the neck and check it every month"
-    ],
-    "seo": {
-      "tieuDe": "Personalised pet name tag with hidden phone number",
-      "moTa": "Two-colour raised name tag for dogs and cats, with a paper slip for your phone number inside. Type the name to see the lettering, then message us."
-    },
-    "kichThuoc": "About 45 x 24 mm, 7 mm thick",
-    "nhua": "PETG",
-    "khac": {
-      "nhan": "Your pet's name"
-    },
-    "anh": [
-      {
-        "ta": "Brown name tag with raised letters on white, clipped to a woven dog collar"
-      },
-      {
-        "ta": "Name tag slid open to the side with a paper slip inside"
-      },
-      {
-        "ta": "Back of the brown name tag, open, with a slip showing a phone number"
-      }
-    ]
-  },
-  "hop-nam-cham-khac-ten": {
-    "ten": "Magnetic name box",
-    "cauTa": "A black box with one name on each lid. Hidden magnets close it with a click.",
-    "moTa": [
-      "The designer made these for the groomsmen at their own wedding, one named box each. It holds a watch, a tie, a necklace or a folded envelope.",
-      "The lid is flat, so the name sits neatly in the middle. For several boxes, send us the list of names and we make them in one batch so the colours match."
-    ],
-    "deLamGi": "Gifts for groomsmen, bridesmaids or a colleague who is leaving. Small things on a desk.",
-    "cachLam": "We pause the print to set eight magnets inside the walls, then print over them. The letters on the lid are a second colour of plastic.",
-    "luuY": [
-      "Lettering follows the sample on this page, not the font in the designer's photo",
-      "There are strong magnets inside, keep away from small children and people with a pacemaker",
-      "Price is per box, contents not included"
-    ],
-    "seo": {
-      "tieuDe": "Magnetic gift box with a name on the lid",
-      "moTa": "Magnetic gift box with a name on every lid, for groomsmen, bridesmaids or colleagues. Type a name to see the lettering, send a list for more."
-    },
-    "kichThuoc": "About 170 x 90 x 50 mm",
-    "nhua": "PLA",
-    "khac": {
-      "nhan": "Name on the lid"
-    },
-    "anh": [
-      {
-        "ta": "Five black boxes with white names on the lids on a wooden table"
-      },
-      {
-        "ta": "Open black box with a white lining and a small leather case inside"
-      }
-    ]
-  },
-  "the-qua-hoa": {
-    "ten": "Floral gift tag",
-    "cauTa": "A scalloped edge like lace, with small flowers around the name.",
-    "moTa": [
-      "The tag has a scalloped edge and a few white flowers set around the name. Tied on with a ribbon, it lifts a plain gift box.",
-      "The flowers are made separately and added last, so we place them to suit the length of each name. No two tags are quite the same."
-    ],
-    "deLamGi": "Women's Day, birthdays, a gift for a teacher. Tie it to a bouquet or a cake box.",
-    "cachLam": "The base, letters and flowers print separately in their own colours, then we glue them together.",
-    "luuY": [
-      "Lettering follows the sample on this page, not the font in the designer's photo",
-      "The flowers are glued on, so do not bend the tag or leave it in strong sun",
-      "Price is per tag, ribbon not included"
-    ],
-    "seo": {
-      "tieuDe": "Floral gift tag with a name",
-      "moTa": "Scalloped gift tag with the recipient's name and small flowers around it. For Women's Day, birthdays and teachers. Type a name to see the lettering."
-    },
-    "kichThuoc": "About 110 x 50 mm, 4 mm thick",
-    "nhua": "PLA",
-    "khac": {
-      "nhan": "Name on the tag"
-    },
-    "anh": [
-      {
-        "ta": "Moss green scalloped gift tag with a white name and three flowers, tied with pink ribbon"
-      }
-    ]
-  },
-  "bang-ten-cua-nha": {
-    "ten": "Front door name plate",
-    "cauTa": "Your family name with a dark border on a white lattice, for the front door.",
-    "moTa": [
-      "The background leaves the printed lattice exposed, so up close it looks like woven cloth. The dark border and letters stay readable from the hallway.",
-      "Made for flats, bedrooms and small offices. To show a door number instead, type the number in the box."
-    ],
-    "deLamGi": "A flat, a bedroom or a study. A housewarming gift with the family name.",
-    "cachLam": "The lattice prints in the light colour, then we switch to the dark one for the border and letters. The back is flat for sticking.",
-    "luuY": [
-      "Lettering follows the sample on this page, not the font in the designer's photo",
-      "Fixes with double-sided tape, no drilling",
-      "For indoors or a covered hallway, keep out of all-day direct sun"
-    ],
-    "seo": {
-      "tieuDe": "Front door name plate for flats and rooms",
-      "moTa": "Name plate for a flat or room door with your family name or number. Type to see the lettering, sticks on without drilling, a good housewarming gift."
-    },
-    "kichThuoc": "About 180 x 60 mm, 4 mm thick",
-    "nhua": "PETG",
-    "khac": {
-      "nhan": "Name or door number"
-    },
-    "anh": [
-      {
-        "ta": "Door name plate with a white lattice, black border and letters on a reddish wooden door"
-      },
-      {
-        "ta": "Name plate on a wooden door above the peephole"
-      }
-    ]
   }
 }

@@ -66,6 +66,9 @@ export type BaiDayDu = Omit<Bai, "muc" | "anhBia" | "khac"> & {
 export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
   const so: Record<string, string> = {
     baoLoiNgay: String(k.baoLoiNgay),
+    baoHanhNgay: String(k.baoHanhNgay),
+    traLoiGio: String(k.traLoiGio),
+    hoanTienNgay: String(k.hoanTienNgay),
     datCocPhanTram: String(k.datCocPhanTram),
     suaHinhLan: String(k.suaHinhLan),
     giaoHangNgay: hienSoNgay(k.giaoHangNgay, nn),

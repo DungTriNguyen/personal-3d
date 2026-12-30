@@ -1,7 +1,10 @@
 {
-  "demo": true,
+  "demo": false,
   "baoLoiNgay": 7,
+  "baoHanhNgay": 30,
   "datCocPhanTram": 50,
   "suaHinhLan": 2,
-  "giaoHangNgay": [1, 3]
+  "traLoiGio": 24,
+  "hoanTienNgay": 7,
+  "giaoHangNgay": [2, 5]
 }

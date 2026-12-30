@@ -48,7 +48,7 @@
   },
   {
     "hoi": "Có phải đặt cọc không?",
-    "dap": "Món có tên riêng thì cọc {datCocPhanTram}% trước khi in, vì khắc tên rồi thì không bán cho ai khác được.",
+    "dap": "Cọc {datCocPhanTram}% sau khi bạn duyệt hình, vì khắc tên rồi thì không bán cho ai khác được. Phần còn lại trả sau khi xem ảnh món thật. Máy chưa chạy mà bạn đổi ý thì shop trả lại đủ tiền cọc.",
     "nhom": "dat-hang"
   },
   {
@@ -93,12 +93,22 @@
   },
   {
     "hoi": "Món bị gãy hay sai chữ thì làm sao?",
-    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại hoặc hoàn tiền, và trả phí gửi.",
+    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì bạn chọn in lại hoặc hoàn tiền, phí gửi qua gửi lại shop trả.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Có bảo hành không?",
+    "dap": "Có, {baoHanhNgay} ngày cho lỗi in: tách lớp, bung chỗ dán, rơi nam châm khi dùng bình thường. Shop sửa hoặc in lại, không tính tiền.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Hàng thất lạc trên đường thì ai chịu?",
+    "dap": "Shop chịu. Shop làm việc với bên vận chuyển, còn bạn chọn in lại hoặc nhận lại đủ tiền.",
     "nhom": "giao-doi"
   },
   {
     "hoi": "Đổi ý sau khi in xong có trả lại được không?",
-    "dap": "Món có tên riêng thì không. Vì vậy shop luôn gửi hình duyệt trước, bạn đồng ý rồi máy mới chạy.",
+    "dap": "Món có tên riêng thì không, nên shop luôn gửi hình duyệt trước. Món đặt không kèm chữ, còn nguyên thì trả lại được trong {baoLoiNgay} ngày, bạn chịu phí gửi về.",
     "nhom": "giao-doi"
   },
   {

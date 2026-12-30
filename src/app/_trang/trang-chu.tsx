@@ -26,12 +26,12 @@ const ANH_KIEU: { kieu: KieuKhac; mon: string; so: number }[] = [
 /** Món lên trang chủ, ảnh rộng ở ô đầu và ô cuối. */
 const TRANH = [
   "hop-nam-cham-khac-ten",
-  "binh-hoa-khac-loi-nhan",
-  "the-qua-hoa",
-  "hoa-tulip",
-  "chan-nen-trai-tim",
-  "chau-cay-tu-tuoi",
-  "hoa-sen-de-nen",
+  "binh-hoa-xoan",
+  "khay-nhan-chu-voi",
+  "moc-khoa-ten",
+  "lot-ly-that-nut",
+  "gia-dong-ho-trang-suc",
+  "bo-khay-da-cuoi",
 ];
 
 export async function seo(nn: NgonNgu) {

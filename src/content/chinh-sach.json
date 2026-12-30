@@ -6,14 +6,15 @@
     "moDau": "Web này không thu tiền. Bạn chốt món, giá và ngày giao với shop trong khung chat, rồi mới chuyển khoản.",
     "seo": {
       "tieuDe": "Chính sách đặt hàng và thanh toán",
-      "moTa": "Cách chốt đơn món khắc tên: duyệt hình trước, đặt cọc {datCocPhanTram}% cho món có tên, sửa hình {suaHinhLan} lần không tính thêm tiền, hủy đơn khi nào được."
+      "moTa": "Cách chốt đơn món khắc tên: duyệt hình trước, cọc {datCocPhanTram}%, sửa hình {suaHinhLan} lần không tính thêm tiền, hủy trước khi in thì nhận lại đủ tiền cọc."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Khi nào thì tính là đã đặt",
         "doan": [
-          "Đơn được chốt khi đủ ba việc: bạn đã duyệt hình, shop đã báo giá và ngày giao, và bạn đã đặt cọc. Trước đó bạn đổi hay thôi lúc nào cũng được."
+          "Đơn được chốt khi đủ ba việc: bạn đã duyệt hình, shop đã báo giá và ngày giao, và bạn đã đặt cọc. Trước đó bạn đổi hay thôi lúc nào cũng được.",
+          "Shop trả lời tin nhắn trong vòng {traLoiGio} giờ."
         ]
       },
       {
@@ -27,17 +28,20 @@
         ]
       },
       {
-        "de": "Đặt cọc",
-        "doan": [
-          "Món có tên riêng cọc {datCocPhanTram}% trước khi in. Phần còn lại trả theo cách hai bên thống nhất lúc chốt đơn."
+        "de": "Trả tiền làm hai lần",
+        "y": [
+          "Cọc {datCocPhanTram}% sau khi duyệt hình. Nhận cọc xong máy mới chạy.",
+          "Phần còn lại và phí giao trả sau khi bạn đã xem ảnh món thật, trước khi shop gửi hàng.",
+          "Cả hai lần đều chuyển khoản. Shop nhắn số tài khoản trong đúng khung chat bạn đang nói chuyện, không gọi điện đòi tiền."
         ]
       },
       {
         "de": "Sửa hình và hủy đơn",
         "y": [
-          "Hình duyệt sửa {suaHinhLan} lần không tính thêm tiền.",
-          "Máy chưa chạy mà bạn hủy thì shop trả lại tiền cọc.",
-          "Máy đã chạy thì không hủy được, vì món đã mang tên của bạn."
+          "Hình duyệt sửa {suaHinhLan} lần không tính thêm tiền. Từ lần sau shop báo phí trước rồi mới sửa.",
+          "Máy chưa chạy mà bạn hủy thì shop trả lại đủ tiền cọc.",
+          "Máy đã chạy thì món khắc tên không hủy được, vì không bán cho ai khác được nữa.",
+          "Shop trễ ngày đã hẹn thì bạn được hủy đơn và nhận lại toàn bộ số tiền đã trả."
         ]
       }
     ]
@@ -49,14 +53,14 @@
     "moDau": "Shop gửi hàng toàn quốc qua đơn vị vận chuyển. Trước khi gửi, bạn được xem ảnh món thật của mình.",
     "seo": {
       "tieuDe": "Chính sách giao hàng toàn quốc",
-      "moTa": "Giao món khắc tên toàn quốc, {giaoHangNgay} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền, món được chụp ảnh gửi xem trước khi gửi đi."
+      "moTa": "Giao món khắc tên toàn quốc, {giaoHangNgay} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền, hàng thất lạc thì shop in lại hoặc hoàn đủ tiền."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Bao lâu thì tới",
         "doan": [
-          "Thời gian làm ghi ở từng món, tính từ lúc bạn duyệt hình và đặt cọc. Làm xong shop gửi đi, thường {giaoHangNgay} là tới. Vùng xa và mấy ngày sát lễ có thể lâu hơn."
+          "Thời gian làm ghi ở từng món, tính từ lúc bạn duyệt hình và đặt cọc. Làm xong shop gửi đi, thường {giaoHangNgay} là tới. Huyện đảo, vùng xa và mấy ngày sát lễ có thể lâu hơn, shop báo trước."
         ],
         "dan": {
           "ten": "Số ngày làm từng món",
@@ -65,14 +69,22 @@
       },
       {
         "de": "Phí giao",
-        "doan": ["Phí tính theo nơi nhận và cỡ hộp. Shop báo con số cụ thể trước khi bạn chuyển tiền."]
+        "doan": [
+          "Phí tính theo nơi nhận và cỡ hộp. Shop báo con số cụ thể trước khi bạn chuyển tiền, và gửi mã vận đơn ngay khi hàng đi."
+        ]
       },
       {
         "de": "Lúc nhận hàng",
         "y": [
           "Hộp móp hay ướt thì chụp ảnh trước khi mở.",
-          "Quay một đoạn ngắn lúc mở hộp, có gì hỏng thì hai bên dễ đối chiếu.",
+          "Nên quay một đoạn ngắn lúc mở hộp để dễ đối chiếu. Không có đoạn quay thì shop vẫn xem xét theo ảnh.",
           "Người nhận đi vắng thì báo shop để hẹn lại, đừng để hàng ngoài nắng."
+        ]
+      },
+      {
+        "de": "Hàng đi lạc hoặc hỏng trên đường",
+        "doan": [
+          "Quá ngày dự kiến mà chưa thấy hàng thì nhắn shop, shop làm việc với bên giao. Hàng mất hoặc vỡ trên đường thì shop in lại hoặc hoàn đủ tiền, tùy bạn chọn. Bạn không phải tự đi đòi bên vận chuyển."
         ]
       },
       {
@@ -85,17 +97,17 @@
   },
   {
     "slug": "doi-tra",
-    "ten": "Đổi trả và làm lại",
-    "tieuDe": "Đổi trả và làm lại",
-    "moDau": "Lỗi do shop hoặc do vận chuyển thì shop chịu. Món đã khắc tên đúng bản bạn duyệt thì không đổi vì đổi ý.",
+    "ten": "Đổi trả và bảo hành",
+    "tieuDe": "Đổi trả và bảo hành",
+    "moDau": "Lỗi do shop hoặc do vận chuyển thì shop chịu, kể cả phí gửi qua gửi lại. Món đã khắc tên đúng bản bạn duyệt thì không đổi vì đổi ý.",
     "seo": {
-      "tieuDe": "Chính sách đổi trả và làm lại",
-      "moTa": "Món gãy, sai chữ, sai màu so với hình đã duyệt: báo trong {baoLoiNgay} ngày, shop làm lại hoặc hoàn tiền và trả phí gửi. Món có tên không đổi vì đổi ý."
+      "tieuDe": "Chính sách đổi trả và bảo hành",
+      "moTa": "Món gãy, sai chữ, sai màu so với hình đã duyệt: báo trong {baoLoiNgay} ngày, shop in lại hoặc hoàn tiền và trả phí gửi. Bảo hành lỗi in {baoHanhNgay} ngày."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
-        "de": "Shop làm lại hoặc hoàn tiền khi",
+        "de": "Shop in lại hoặc hoàn tiền khi",
         "y": [
           "Món gãy, nứt hoặc thiếu phần lúc bạn nhận.",
           "Sai chữ, sai dấu, sai màu hoặc sai cỡ so với hình bạn đã duyệt.",
@@ -104,23 +116,43 @@
       },
       {
         "de": "Cách báo lỗi",
+        "y": [
+          "Nhắn shop trong {baoLoiNgay} ngày từ lúc nhận, kèm ảnh chỗ lỗi và mã đối chiếu.",
+          "Shop trả lời trong {traLoiGio} giờ. Bạn chọn in lại hoặc hoàn tiền.",
+          "Phí gửi qua gửi lại do shop trả.",
+          "Chọn hoàn tiền thì shop chuyển lại trong {hoanTienNgay} ngày làm việc."
+        ]
+      },
+      {
+        "de": "Bảo hành {baoHanhNgay} ngày",
         "doan": [
-          "Nhắn shop trong {baoLoiNgay} ngày từ lúc nhận, kèm ảnh chỗ lỗi và mã đối chiếu. Bạn chọn làm lại hoặc hoàn tiền. Phí gửi qua gửi lại do shop trả."
+          "Trong {baoHanhNgay} ngày từ lúc nhận, món dùng bình thường mà tách lớp, bung chỗ dán hay rơi nam châm thì shop sửa hoặc in lại, không tính tiền."
+        ]
+      },
+      {
+        "de": "Món không khắc tên",
+        "doan": [
+          "Món đặt không kèm chữ, còn nguyên và chưa dùng thì đổi ý trong {baoLoiNgay} ngày vẫn trả lại được. Bạn chịu phí gửi về, shop hoàn tiền món khi nhận lại hàng."
         ]
       },
       {
         "de": "Không đổi được khi",
         "y": [
-          "Bạn đổi ý sau khi máy đã chạy.",
+          "Bạn đổi ý sau khi máy đã chạy món có tên.",
           "Chữ sai giống như trên hình bạn đã duyệt. Vì vậy soát kỹ từng dấu trước khi đồng ý.",
-          "Món cong, chảy vì để trong xe nóng, gần bếp, hoặc đốt nến thật bên trong."
+          "Món cong, chảy vì để trong xe nóng, gần bếp, hoặc đốt nến thật bên trong.",
+          "Món gãy vì rơi, đè nặng hoặc tự khoan cắt sau khi nhận."
         ]
       },
       {
         "de": "Những điều bình thường của món in 3D",
         "doan": [
-          "Vân lớp mảnh, chấm nhỏ nơi lớp in bắt đầu, màu chênh nhẹ giữa hai cuộn nhựa là chuyện thường của cách làm này, không tính là lỗi."
+          "Vân lớp mảnh, chấm nhỏ nơi lớp in bắt đầu, màu chênh nhẹ giữa hai cuộn nhựa hoặc giữa màn hình và món thật là chuyện thường của cách làm này, không tính là lỗi."
         ]
+      },
+      {
+        "de": "Quyền của bạn theo luật",
+        "doan": ["Những điều trên không thay cho quyền lợi mà Luật Bảo vệ quyền lợi người tiêu dùng dành cho bạn."]
       }
     ]
   },

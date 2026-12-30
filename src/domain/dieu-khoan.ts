@@ -4,8 +4,13 @@ export const dieuKhoanSchema = z.object({
   /** true: chủ shop chưa chốt. Trang ghi rõ là bản nháp và không lên Google. */
   demo: z.boolean(),
   baoLoiNgay: z.number().int().positive(),
+  baoHanhNgay: z.number().int().positive(),
   datCocPhanTram: z.number().int().min(0).max(100),
   suaHinhLan: z.number().int().positive(),
+  /** Shop trả lời tin nhắn trong bao nhiêu giờ. */
+  traLoiGio: z.number().int().positive(),
+  /** Ngày làm việc. */
+  hoanTienNgay: z.number().int().positive(),
   giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
 });
 export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;

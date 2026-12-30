@@ -23,7 +23,7 @@ export const chuEn: Chu = {
     giaDuKien: "Expected price",
     lamTrong: (ngay) => `Made in ${ngay}`,
     banXemThu:
-      "This site is a preview. Prices, engraving areas, lead times and ordering terms are estimates and may change before we open.",
+      "Prices, engraving areas and lead times on this site are estimates. We confirm the final figures before you pay a deposit.",
     thongBaoTen: "Notice",
     thongBao: "Every item is made to order with the exact name you send.",
     thongBaoDip: (ten, han) => `${ten}: message us before ${han} to get it in time.`,
@@ -110,14 +110,14 @@ export const chuEn: Chu = {
     luuY: "Good to know",
     giaoHang: "Delivery and reprints",
     giaoHangTa: (giao, loi) =>
-      `We deliver anywhere in Vietnam, ${giao} after it is finished. You know the delivery fee before you pay. Tell us within ${loi} days if it is broken, misspelled or the wrong colour and we reprint it. Personalised items cannot be returned for a change of mind.`,
+      `We deliver anywhere in Vietnam, ${giao} after it is finished. You know the delivery fee before you pay. If it is broken, misspelled or the wrong colour, tell us within ${loi} days and choose a reprint or a refund. Personalised items cannot be returned for a change of mind.`,
     kichThuoc: "Size",
     chatLieu: "Material",
     thoiGian: "Time to make",
     nguon: "Power",
     nguonTa: (nguon, w) => `${nguon}, ${w} W maximum`,
     cungDip: "For the same occasion",
-    monMau: "Price, engraving area and lead time are estimates. We confirm them after test printing.",
+    monMau: "Price, engraving area and lead time are estimates. We confirm the final figures before you pay a deposit.",
     boAnh: (n) => `${n} photos of this item, scroll sideways to see them`,
     monMauAnh:
       "Photos are by the designer and show their own print. Names in them are examples, some items have no name on them yet, and colours may differ. We will replace them with photos of our prints.",
