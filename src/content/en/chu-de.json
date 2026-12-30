@@ -48,7 +48,7 @@
       "moTa": "Good fortune charm, red lantern and jewellery box engraved with a family name for Tet, the Lunar New Year. Preview the name and order in time for delivery."
     },
     "anhBia": {
-      "ta": "3D printed lantern glowing orange red among leaves in a dark room"
+      "ta": "Red round disc with a bronze good fortune character, hanging from a loop"
     }
   },
   "valentine": {
@@ -104,7 +104,7 @@
     "tieuDe": "Small birthday items with a name on them",
     "cauTa": "With the name of the person you give it to.",
     "moDau": [
-      "These are single items with the person's name, from one piece up, not ready-packed gift sets. Keychains, phone stands and bookmarks are the quickest to make if the birthday is close.",
+      "These are single items with the person's name, from one piece up, not ready-packed gift sets. Keychains, bookmarks and cake toppers are the quickest to make if the birthday is close.",
       "To add the birth date, type it on the same line and see if it fits. The preview tells you straight away when the text is too long."
     ],
     "goiY": [
@@ -114,11 +114,37 @@
       }
     ],
     "seo": {
-      "tieuDe": "Name keychains and bookmarks for birthdays",
-      "moTa": "Name keychain, cat bookmark, crystal bookends or heart box with a birthday name on it. Order single items, preview the name, and ask when it can arrive."
+      "tieuDe": "Name keychains, clickers and birthday cake toppers",
+      "moTa": "Name keychain, keyboard-switch clicker, cake topper or bookmark with a birthday name on it. Order single items, preview the name, ask when it can arrive."
     },
     "anhBia": {
       "ta": "Eight two-colour name keychains with metal rings on black leather"
+    }
+  },
+  "cuoi": {
+    "ten": "Wedding",
+    "tieuDe": "Wedding pieces with both your names",
+    "cauTa": "Table numbers, cake toppers, gifts for the bridal party.",
+    "moDau": [
+      "Table numbers, cake toppers, name tags and gifts for your bridesmaids and groomsmen, all with your names and the date. Order one piece, or ask us for a price on the whole set.",
+      "Send us your wedding colour. We pick the closest plastic and send a sample photo before printing the rest."
+    ],
+    "goiY": [
+      {
+        "de": "How early to order",
+        "ta": "Settle anything for the party at least three weeks ahead, so there is time to print one, adjust it, then print the set."
+      },
+      {
+        "de": "Guest and table names",
+        "ta": "Send the list in the chat, one name per line with all accents. We send back an image of every piece for you both to check."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed wedding table numbers and cake toppers",
+      "moTa": "Wedding table numbers, cake toppers, candlesticks and groomsmen boxes with the couple's names and date. Order from one piece, approve before the full set."
+    },
+    "anhBia": {
+      "ta": "White arch table number with a raised gold 1 on a gold base"
     }
   },
   "ban-lam-viec": {

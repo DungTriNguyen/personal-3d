@@ -26,7 +26,7 @@
 
 ## Hệ quả
 
-- Có 25 món thật để xem, chia đủ cho bảy dịp.
+- Có đủ món thật để xem ở mọi dịp. Số món hiện tại ở mục 6 của kế hoạch.
 - Trước khi bán món nào phải mở lại link gốc xem giấy phép còn như cũ, tải tệp, in thử, chụp ảnh, tính lại giá.
 - Tệp đã chỉnh từ mẫu CC BY-SA mà đưa cho người khác thì phải giữ giấy phép đó.
 - Giấy phép Creative Commons không gồm quyền nhãn hiệu hay quyền hình ảnh nhân vật. Mẫu có nhân vật, logo thì vẫn không nhận dù giấy phép ghi được bán.

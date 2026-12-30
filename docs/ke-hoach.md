@@ -1,6 +1,6 @@
 # KHẮC: KẾ HOẠCH WEBSITE ĐÈN VÀ ĐỒ KHẮC TÊN (v0.3)
 
-> Cập nhật: 29/12/2026. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026. Code giai đoạn 1 đã xong, đang làm giai đoạn 2.**
+> Cập nhật: 30/12/2026. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026. Code giai đoạn 1 đã xong, đang làm giai đoạn 2.**
 >
 > **Chủ shop đã chốt:** bộ nhận diện **Khắc**. Web in 3D thứ hai, nhận diện mới hoàn toàn. Trưng bày, khách nhắn tin để chốt, có cá nhân hóa. Đổi món và bộ hàng dễ dàng, ví dụ đồ Tết. Sửa được nhược điểm của web khác. Repo `github.com/DungTriNguyen/personal-3d`, máy `D:\personal-3d`, tài liệu trên Google Drive. **Techstack Next.js và OpenNext trên Cloudflare, làm tương tự Time Machine. Web phải tối ưu SEO** (10:28 ngày 29/12/2026). **Tối ưu trên mọi thiết bị, làm cho điện thoại trước, dùng bản Next.js mới nhất** (11:21).
 >
@@ -431,7 +431,9 @@ Không tốn công vào những thứ không còn tác dụng: Google đã [bỏ
 
 ## 6. Hàng mở web 💡
 
-**Đang có trên web (29/12/2026):** 25 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 26 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
+**Đang có trên web (30/12/2026):** 42 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 43 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
+
+**Món bán chạy lấy làm chuẩn để chọn (30/12/2026):** ở Việt Nam là móc khóa tên, móc khóa đôi, móc bấm phím ghép tên, que cắm bánh, số bàn tiệc cưới, bảng tên để bàn, chậu cây, hộp tim. Ở nước ngoài là đánh dấu sách, đế trầm, lót ly, khay để đồ, số nhà, giá tai nghe. Kệ máy đọc sách, kệ chìa khóa, quà tốt nghiệp và hình con dê năm Đinh Mùi cũng bán được, nhưng chưa tìm ra mẫu vừa đúng giấy phép vừa có ảnh chụp thật.
 
 **Để một món thành hàng bán được:** mở lại link gốc xem giấy phép, tải tệp, in thử có khắc tên, chụp ảnh, tính lại giá theo giờ in và nhựa, thay ảnh rồi bỏ `demo`. Nên làm trước 8 đến 9 món dưới đây. Bảng này là đề xuất ban đầu, món 3 và món 4 đã thôi, hoa sen để nến và hộp nắp Kumiko thay vào.
 
@@ -544,7 +546,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 |---|---|---|---|
 | 1 | Kế hoạch này đã ổn chưa, cần sửa gì? | ✅ Đã duyệt ngày 29/12/2026 | |
 | 2 | ~~Tự in hay đặt xưởng?~~ Đã chốt 30/12: đặt ngoài để thử trước. Còn lại: chọn nơi in lâu dài sau đợt thử | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
-| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 25 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
+| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 42 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
 | 5 | Chọn tên miền ghép nào? (29/12: chưa có) Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
 | 6 | Link Zalo, Facebook, Instagram, Telegram? (29/12: chưa có Zalo) | Nút chép tin, ghi "đang cập nhật" | Mở web |
@@ -568,6 +570,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Món bán chạy, trang đồ cưới và chính sách chính thức (30/12/2026):** chủ shop giao tự chọn món theo thị trường và tự chốt chính sách theo các web đã nghiên cứu. Thêm 18 món có ảnh bản in thật, bỏ thẻ quà viền hoa vì trùng với thẻ quà khắc tên (địa chỉ cũ chuyển hướng), thêm trang dịp `/chu-de/cuoi` và hai màu nhựa xanh men ngọc, hồng đất. Chính sách không còn là bản nháp: cọc 50% sau khi duyệt hình, phần còn lại trả sau khi xem ảnh món thật và trước khi gửi; sửa hình miễn phí 2 lần; hủy trước khi in thì hoàn đủ cọc; báo lỗi trong 7 ngày, khách chọn in lại hoặc hoàn tiền, shop chịu phí gửi hai chiều; bảo hành lỗi in 30 ngày; món không khắc tên được đổi trả trong 7 ngày; trả lời tin nhắn trong 24 giờ; hoàn tiền trong 7 ngày làm việc; giao 2 đến 5 ngày; hàng thất lạc thì in lại hoặc hoàn đủ. Các con số nằm ở `dieu-khoan.json`. Link kênh chat và tên miền chủ shop tự gắn sau.
 - **Đặt ngoài in thử (30/12/2026):** chủ shop chọn đặt xưởng hoặc hợp tác với người có máy in để thử trước, chưa tự in. Đợt một gồm thẻ quà, móc khóa, bảng tên cửa nhà và mặt tên chữ Phúc, đều hai màu và đổi màu một lần theo độ cao để máy một màu cũng in được. Tên nơi in và báo giá không ghi ở đây.
 - **Bỏ việc hỏi Bộ Công Thương (30/12/2026):** chủ shop đã đọc luật, web chỉ dẫn khách sang kênh chat nên không phải thông báo. Đối chiếu lại định nghĩa thì đúng vậy. Ranh giới cần giữ ghi ở mục 8.
 - **Ba trang dịp chỉ nói món lẻ (29/12/2026):** chủ shop chọn giữ trang 8/3, Valentine, sinh nhật và đổi nội dung, không bán hộp quà gói sẵn. Tiêu đề và mô tả nêu tên món cụ thể thay cho từ khóa quà chung. Địa chỉ trang, món và mốc mở web trước 28/2/2027 giữ nguyên. Ảnh gợi ý cùng dịp ở trang món không còn tải trước.

@@ -1,6 +1,38 @@
 [
-  { "id": "nau-go", "ten": "Nâu gỗ", "hex": "#8a5f43", "hexChu": "#fbf3ea" },
-  { "id": "den-vang", "ten": "Đen, chữ vàng đồng", "hex": "#23262e", "hexChu": "#e3bd72" },
-  { "id": "do-vang", "ten": "Đỏ son, chữ vàng đồng", "hex": "#b3261e", "hexChu": "#ffe0a3" },
-  { "id": "trang-nga", "ten": "Trắng ngà", "hex": "#f3eee2", "hexChu": "#4a4335" }
+  {
+    "id": "nau-go",
+    "ten": "Nâu gỗ",
+    "hex": "#8a5f43",
+    "hexChu": "#fbf3ea"
+  },
+  {
+    "id": "den-vang",
+    "ten": "Đen, chữ vàng đồng",
+    "hex": "#23262e",
+    "hexChu": "#e3bd72"
+  },
+  {
+    "id": "do-vang",
+    "ten": "Đỏ son, chữ vàng đồng",
+    "hex": "#b3261e",
+    "hexChu": "#ffe0a3"
+  },
+  {
+    "id": "trang-nga",
+    "ten": "Trắng ngà",
+    "hex": "#f3eee2",
+    "hexChu": "#4a4335"
+  },
+  {
+    "id": "xanh-ngoc",
+    "ten": "Xanh men ngọc",
+    "hex": "#2f6f66",
+    "hexChu": "#e9f5f0"
+  },
+  {
+    "id": "hong-dat",
+    "ten": "Hồng đất",
+    "hex": "#d9a08e",
+    "hexChu": "#4a251b"
+  }
 ]

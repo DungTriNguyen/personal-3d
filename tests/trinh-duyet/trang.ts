@@ -8,6 +8,8 @@ export const TRANG = [
   "/mon/hop-tim-hoa-hong",
   "/chu-de/tet",
   "/chu-de/sinh-nhat",
+  "/chu-de/cuoi",
+  "/mon/so-ban-tiec",
   "/xem/bang-ten-de-ban?ten=Nguy%E1%BB%85n%20Ho%C3%A0ng%20Ph%C6%B0%C6%A1ng%20Uy%C3%AAn",
   "/cach-dat",
   "/hoi-dap",

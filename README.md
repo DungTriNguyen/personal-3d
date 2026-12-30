@@ -2,7 +2,7 @@
 
 Website đèn và đồ in 3D khắc tên. Khách xem ảnh món thật, gõ tên để soát kiểu chữ, rồi nhắn tin cho shop để chốt. Thương hiệu: **Khắc**.
 
-**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Có tiếng Việt (mặc định) và tiếng Anh ở `/en`, giao diện sáng (mặc định) và tối. Web đang chạy ở địa chỉ thử `workers.dev`, chặn Google. Món lấy từ mẫu có giấy phép cho bán nhưng shop chưa tự in và chụp, giá là dự kiến, chính sách là bản nháp.
+**Trạng thái:** nhận diện, techstack và kế hoạch đã duyệt ngày 29/12/2026. Đã có trang chủ, trang dịp, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách và hai bài gợi ý. Có tiếng Việt (mặc định) và tiếng Anh ở `/en`, giao diện sáng (mặc định) và tối. Web đang chạy ở địa chỉ thử `workers.dev`, chặn Google. Món lấy từ mẫu có giấy phép cho bán nhưng shop chưa tự in và chụp, giá là dự kiến. Chính sách đã chốt ngày 30/12/2026.
 
 **Techstack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, chạy trên Cloudflare Workers qua OpenNext.
 
@@ -57,7 +57,7 @@ Cũng nằm trong `src/content/`, không phải sửa code.
 
 1. Con số chung (cọc, số ngày báo lỗi, số lần sửa hình, số ngày giao) ghi một lần ở `dieu-khoan.json`. Các trang tự lấy theo.
 2. Lời từng trang chính sách ở `chinh-sach.json`, câu hỏi ở `hoi-dap.json`.
-3. **Chốt chính sách xong thì đổi `demo` trong `dieu-khoan.json` thành `false`.** Trước đó các trang có cam kết ghi "Bản nháp" và không lên Google. Đổi xong vẫn cần ít nhất một món thật thì Google mới thấy các trang này.
+3. **Chính sách đã chốt** (`demo: false` trong `dieu-khoan.json`). Muốn đổi mức cọc, số ngày thì sửa ở tệp này, mọi trang đổi theo. Vẫn cần ít nhất một món thật thì Google mới thấy các trang có cam kết.
 4. Sửa tệp nào thì sửa tệp cùng tên trong `src/content/en/`. Số đoạn, số ý hai bên phải bằng nhau.
 5. Thêm bài gợi ý: thêm một mục trong `goi-y.json`. Món nhắc trong bài lấy theo `slug` của `mon.json`, giá tự cập nhật.
 

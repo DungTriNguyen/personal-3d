@@ -24,7 +24,7 @@ export const chuVi = {
     sapCo: "Sắp có",
     giaDuKien: "Giá dự kiến",
     lamTrong: (ngay: string) => `Làm ${ngay}`,
-    banXemThu: "Bản xem thử. Giá, chỗ khắc, thời gian làm và cách đặt là dự kiến, shop còn chỉnh trước khi mở bán.",
+    banXemThu: "Giá, chỗ khắc và thời gian làm trên web là dự kiến. Shop báo con số cuối cùng trước khi bạn đặt cọc.",
     thongBaoTen: "Thông báo",
     thongBao: "Mỗi món làm riêng, khắc đúng tên bạn gửi.",
     thongBaoDip: (ten: string, han: string) => `${ten}: nhắn trước ${han} để kịp.`,
@@ -105,7 +105,7 @@ export const chuVi = {
     nguon: "Nguồn điện",
     nguonTa: (nguon: string, w: number) => `${nguon}, tối đa ${w} W`,
     cungDip: "Món cùng dịp",
-    monMau: "Giá, chỗ khắc và số ngày làm là dự kiến, shop chốt lại sau khi in thử.",
+    monMau: "Giá, chỗ khắc và số ngày làm là dự kiến, shop báo con số cuối cùng trước khi bạn đặt cọc.",
     boAnh: (n: number) => `${n} ảnh của món, cuộn ngang để xem`,
     monMauAnh:
       "Ảnh do người vẽ mẫu chụp bản in của họ. Tên trong ảnh chỉ là ví dụ, có món chưa có phần khắc tên, màu cũng có thể khác. Shop sẽ thay bằng ảnh món shop in.",

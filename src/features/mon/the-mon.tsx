@@ -39,7 +39,7 @@ export function TheMon({
       </span>
       <span className="grid gap-x-4 gap-y-0.5 sm:grid-cols-[1fr_auto] sm:items-baseline">
         <Cap className="text-[1.3rem] leading-tight sm:text-[1.5rem]">{mon.ten}</Cap>
-        <b className="font-semibold whitespace-nowrap tabular-nums">{hienGia(mon, nn)}</b>
+        <b className="font-semibold tabular-nums min-[360px]:whitespace-nowrap">{hienGia(mon, nn)}</b>
         <span className="text-[.95rem] text-phu">
           {sapCo
             ? `${chu.chung.sapCo}, ${chu.chung.giaDuKien.toLowerCase()}`

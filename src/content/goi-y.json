@@ -2,7 +2,7 @@
   {
     "slug": "tan-gia-nen-tang-gi",
     "dang": "2026-12-29",
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "dip": "tan-gia",
     "ten": "Tân gia nên tặng gì?",
     "tieuDe": "Tân gia nên tặng gì?",
@@ -27,9 +27,10 @@
       {
         "de": "Dưới 100 nghìn: món nhỏ, tặng kèm",
         "doan": [
-          "Móc khóa khắc tên hợp đi kèm chùm chìa khóa nhà mới. Khắc tên từng người trong nhà, mỗi người một chiếc."
+          "Móc khóa khắc tên hợp đi kèm chùm chìa khóa nhà mới. Khắc tên từng người trong nhà, mỗi người một chiếc.",
+          "Số nhà nổi khỏi tường thì gia chủ dùng ngay hôm dọn vào, giá tính theo từng chữ số. Hỏi trước nhà mấy số, màu cửa hay màu tường ra sao để chọn màu nhựa. Nhà hay đốt trầm thì tặng đế cắm nhang."
         ],
-        "mon": ["moc-khoa-ten"],
+        "mon": ["so-nha", "de-cam-tram", "moc-khoa-ten"],
         "gia": [0, 100000]
       },
       {
@@ -43,18 +44,18 @@
       {
         "de": "Từ 200 đến 300 nghìn: món gia chủ giữ lâu",
         "doan": [
-          "Bộ lót ly sáu chiếc có hộp thì khách tới nhà là dùng tới. Chậu cây tự tưới hợp người bận, vài hôm mới phải châm nước. Bình hoa trái tim thì khắc lời nhắn, cắm hoa khô là dùng được ngay."
+          "Bộ lót ly thắt nút hay lót ly lục giác có hộp thì khách tới nhà là dùng tới. Chậu cây tự tưới hợp người bận, vài hôm mới phải châm nước. Bình hoa trái tim thì khắc lời nhắn, cắm hoa khô là dùng được ngay."
         ],
-        "mon": ["lot-ly-luc-giac", "chau-cay-tu-tuoi", "binh-hoa-khac-loi-nhan"],
+        "mon": ["lot-ly-that-nut", "lot-ly-luc-giac", "chau-cay-tu-tuoi", "binh-hoa-khac-loi-nhan"],
         "gia": [200000, 300000]
       },
       {
         "de": "Trên 300 nghìn: góp chung cả nhóm",
         "doan": [
-          "Cả phòng hay cả nhóm bạn góp lại thì chọn một chiếc hộp lớn. Hộp nắp Kumiko chia ngăn sẵn cho đồ nhỏ, hộp nữ trang viền chạm thì có khung lớn trên nắp để khắc họ gia đình.",
-          "Muốn món chưa có sẵn, ví dụ bảng số nhà hay kệ chìa khóa đúng cỡ, thì nhắn shop làm riêng."
+          "Cả phòng hay cả nhóm bạn góp lại thì chọn một món lớn. Bộ ba khay đá cuội để chìa khóa và đồ lặt vặt ngay cửa ra vào. Hộp nắp Kumiko chia ngăn sẵn cho đồ nhỏ, hộp nữ trang viền chạm thì có khung lớn trên nắp để khắc họ gia đình.",
+          "Muốn món chưa có sẵn, ví dụ kệ chìa khóa đúng cỡ hay bảng tên theo màu cửa, thì nhắn shop làm riêng."
         ],
-        "mon": ["hop-khac-ten", "hop-nu-trang-co-dien"],
+        "mon": ["bo-khay-da-cuoi", "hop-khac-ten", "hop-nu-trang-co-dien"],
         "gia": [300000, 600000],
         "dan": {
           "ten": "Kể món bạn cần làm riêng",

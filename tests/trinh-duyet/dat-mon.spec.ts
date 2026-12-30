@@ -99,9 +99,9 @@ test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang tra
 
 test("lọc món theo dịp", async ({ page }) => {
   await page.goto("/mon", { waitUntil: "networkidle" });
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(26);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(43);
   await page.getByRole("button", { name: "Tết Đinh Mùi" }).click();
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(11);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(15);
 });
 
 test.describe("tắt JavaScript", () => {
@@ -111,6 +111,6 @@ test.describe("tắt JavaScript", () => {
     await expect(page.locator("main")).toContainText("180.000đ");
     await expect(page.locator("main")).toContainText("Chiều dài chỉnh theo tên");
     await page.goto("/mon");
-    await expect(page.locator(".luoi-mon a")).toHaveCount(26);
+    await expect(page.locator(".luoi-mon a")).toHaveCount(43);
   });
 });
