@@ -3,6 +3,7 @@ import type { AnhDayDu, MonDayDu } from "@/domain/mon";
 import { duongTheo, MAC_DINH, NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { thuongHieu } from "@/shared/config/brand";
 import { lienHe } from "@/shared/config/lien-he";
+import { nguoiBan } from "@/shared/config/nguoi-ban";
 import bieuTuong from "@brand/logo/bieu-tuong/icon-512.png";
 import { duongDanAnh } from "@/shared/ui/anh";
 
@@ -80,11 +81,14 @@ export function shopLd(nn: NgonNgu) {
     logo: `${GOC}${bieuTuong.src}`,
     image: diaChi("/og/trang-chu.jpg"),
     areaServed: { "@type": "Country", name: "Vietnam" },
+    ...(nguoiBan.ten && { legalName: nguoiBan.ten }),
+    ...(nguoiBan.diaChi && { address: nguoiBan.diaChi }),
+    ...(nguoiBan.maSoThue && { taxID: nguoiBan.maSoThue }),
     ...(kenh.length && { sameAs: kenh }),
   };
 }
 
-/** Trang về chúng tôi nói về shop nào. Không khai địa chỉ, người đại diện khi chủ shop chưa cung cấp. */
+/** Trang về chúng tôi nói về shop nào. Người bán lấy từ nguoi-ban.ts, chưa có thì không khai. */
 export function gioiThieuLd(nn: NgonNgu) {
   return {
     "@context": "https://schema.org",

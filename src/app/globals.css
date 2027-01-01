@@ -511,6 +511,30 @@
     white-space: nowrap;
   }
 
+  /* Tên khách gõ đặt lên ảnh món thật, chìm vào mặt món từ trái sang phải */
+  .ten-tren-anh {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .ten-tren-anh-cho {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    container-type: size;
+  }
+  .ten-tren-anh-cho span {
+    padding-inline: 0.1em;
+    font-size: min(calc(92cqw / var(--em)), 72cqh);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ten-tren-anh-cho span {
+      animation: hien-ten 0.5s ease-out both;
+    }
+  }
+
   /* đầu trang chủ */
   .dau-trang-chu {
     display: grid;
@@ -693,6 +717,15 @@
   }
 }
 
+@keyframes hien-ten {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 @keyframes hop {
   from {
     opacity: 0;

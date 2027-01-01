@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import chuDe from "@/content/chu-de.json";
 import mon from "@/content/mon.json";
+import moBan from "@/content/mo-ban.json";
 import nguonAnh from "@/content/nguon-anh.json";
 import mau from "@/content/mau-nhua.json";
 import anh from "@/content/anh.json";
@@ -9,9 +10,12 @@ import dieuKhoan from "@/content/dieu-khoan.json";
 import chinhSach from "@/content/chinh-sach.json";
 import goiY from "@/content/goi-y.json";
 import { getKho, taoKho } from "@/data";
+import { chonAnhDauTrang } from "@/domain/mon";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
-const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
+/** Các bài thử luật dùng đủ mọi món, kể cả món đang ẩn. */
+const moHet = mon.map((m) => m.ma);
+const tho = { mon, moBan, dip: chuDe, mau, anh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
 const bangTen = mon.find((m) => m.slug === "bang-ten-de-ban")!;
 const den = mon.find((m) => m.slug === "den-chup-gan")!;
 /** Thay một món rồi dựng lại kho dữ liệu. */
@@ -22,9 +26,11 @@ const that = { demo: false, ngayInThu: "2027-01-10" };
 describe("dữ liệu đang dùng", () => {
   it("qua hết phần kiểm, và ẩn dịp chưa đủ 3 món", async () => {
     expect((await getKho("vi").dsDip()).length).toBeGreaterThanOrEqual(5);
+    expect((await getKho("vi").dsDip()).map((d) => d.slug)).not.toContain("cuoi");
     const con2 = mon.filter((m) => m.dip.includes("den") && m.trangThai === "nhan-dat").slice(2);
     const it2 = taoKho({
       ...tho,
+      moBan: moHet,
       mon: mon.map((m) => (con2.includes(m) ? { ...m, trangThai: "sap-co" } : m)),
     });
     expect((await it2.dsDip()).map((d) => d.slug)).not.toContain("den");
@@ -85,7 +91,7 @@ describe("bài viết và chính sách", () => {
     expect(() => taoKho({ ...tho, hoiDap: sai })).toThrow(/baoHanh/);
   });
   it("bài nói về một tầm giá thì món trong mục phải đúng tầm đó", () => {
-    expect(voi({ slug: "moc-khoa-ten" }, { gia: 155000 })).toThrow(/không thuộc mục/);
+    expect(voi({ slug: "so-nha" }, { gia: 155000 })).toThrow(/không thuộc mục/);
   });
   it("câu gợi ý khắc phải khắc được", () => {
     const khac = { ...goiY[1]!.khac!, nhom: [{ ten: "Thử", cau: ["Nhà mới ♥", "An cư"] }] };
@@ -94,15 +100,72 @@ describe("bài viết và chính sách", () => {
 });
 
 describe("địa chỉ cũ", () => {
-  it("chuyển hướng vĩnh viễn sang địa chỉ mới", async () => {
+  it("đổi tên thì chuyển hướng vĩnh viễn, món và dịp đang ẩn thì chuyển tạm về tất cả món", async () => {
     const { mkdtempSync, writeFileSync } = await import("node:fs");
     const thuMuc = mkdtempSync("/tmp/dia-chi-cu-");
-    writeFileSync(`${thuMuc}/mon.json`, JSON.stringify([{ slug: "moi", slugCu: ["cu"] }]));
-    for (const t of ["chu-de", "goi-y", "chinh-sach"])
-      writeFileSync(`${thuMuc}/${t}.json`, JSON.stringify([{ slug: "tet" }]));
+    const ghi = (ten: string, d: unknown) => writeFileSync(`${thuMuc}/${ten}.json`, JSON.stringify(d));
+    const moi = { ma: "A", dip: ["tet"], trangThai: "nhan-dat" };
+    ghi("mon", [
+      { ...moi, slug: "moi", slugCu: ["cu"] },
+      { ...moi, slug: "moi-2", ma: "B" },
+      { ...moi, slug: "moi-3", ma: "C" },
+      { ...moi, slug: "an", ma: "D", dip: ["cuoi"] },
+    ]);
+    ghi("mo-ban", ["A", "B", "C"]);
+    ghi("chu-de", [{ slug: "tet" }, { slug: "cuoi" }]);
+    for (const t of ["goi-y", "chinh-sach"]) ghi(t, [{ slug: "tet" }]);
+    const an = (source: string) => [
+      { source, destination: "/mon", permanent: false },
+      { source: `/en${source}`, destination: "/en/mon", permanent: false },
+    ];
     expect(diaChiCu(thuMuc)).toEqual([
+      ...an("/mon/an"),
+      ...an("/xem/an"),
+      ...an("/chu-de/cuoi"),
       { source: "/mon/cu", destination: "/mon/moi", permanent: true },
       { source: "/en/mon/cu", destination: "/en/mon/moi", permanent: true },
     ]);
+  });
+});
+
+describe("món đang hiện", () => {
+  it("web chỉ ra các món trong mo-ban.json, theo đúng thứ tự", async () => {
+    const ds = await getKho("vi").dsMon();
+    expect(ds.map((m) => m.ma)).toEqual(moBan);
+    expect(await getKho("vi").mon("den-chup-gan")).toBeNull();
+  });
+  it("mã sai hoặc ghi hai lần thì dừng", () => {
+    expect(() => taoKho({ ...tho, moBan: ["P3-99"] })).toThrow(/không có món P3-99/);
+    expect(() => taoKho({ ...tho, moBan: ["P3-01", "P3-01"] })).toThrow(/hai lần/);
+  });
+  it("bài viết nhắc món đang ẩn thì dừng", () => {
+    expect(() => taoKho({ ...tho, moBan: moBan.filter((x) => x !== "P3-44") })).toThrow(/so-nha/);
+  });
+});
+
+describe("ảnh món thật", () => {
+  const anh0 = bangTen.anh[0]!;
+  const choTen = { x: 20, y: 40, rong: 50, cao: 20, mauChu: "#ffffff" };
+  const anhLa = (sua: object) => voi(bangTen, { anh: [{ ...anh0, ...sua }] });
+  it("ảnh đầu trang phải là ảnh shop chụp, món mang tên tiếng Việt có dấu", () => {
+    expect(anhLa({ dauTrang: true, tenTrongAnh: "Bảo Châu" })).toThrow(/shop đã in/);
+    expect(anhLa({ loai: "that", dauTrang: true, tenTrongAnh: "Mason" })).toThrow(/có dấu/);
+    expect(anhLa({ loai: "that", dauTrang: true })).toThrow(/có dấu/);
+    expect(anhLa({ loai: "that", dauTrang: true, tenTrongAnh: "Bảo Châu" })).not.toThrow();
+  });
+  it("có ảnh đầu trang thật thì dùng, chưa có thì lấy món dự phòng", async () => {
+    const dau = chonAnhDauTrang(await getKho("vi").dsMon(), "the-qua-khac-ten");
+    expect(dau?.anh.tep).toBe("the-qua-khac-ten-1");
+    const co = anhLa({ loai: "that", dauTrang: true, tenTrongAnh: "Bảo Châu" })();
+    expect(chonAnhDauTrang(await co.dsMon(), "the-qua-khac-ten")?.mon.slug).toBe("bang-ten-de-ban");
+  });
+  it("cả web chỉ một ảnh đầu trang", () => {
+    const a = { ...anh0, loai: "that", dauTrang: true, tenTrongAnh: "Bảo Châu" };
+    expect(voi(bangTen, { anh: [a, a] })).toThrow(/chỉ một ảnh/);
+  });
+  it("chỉ đặt tên khách lên ảnh thật, và chỗ đặt nằm gọn trong ảnh", () => {
+    expect(anhLa({ choTen })).toThrow(/shop đã in/);
+    expect(anhLa({ loai: "that", choTen: { ...choTen, x: 60 } })).toThrow(/tràn/);
+    expect(anhLa({ loai: "that", choTen })).not.toThrow();
   });
 });

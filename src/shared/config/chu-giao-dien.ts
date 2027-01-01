@@ -31,11 +31,11 @@ export const chuVi = {
   },
   trangChu: {
     tieuDe: "Quà in 3D có khắc tên",
-    ta: "Thẻ quà, bảng tên, móc khóa, đồ để nến. Bạn gửi tên, shop vẽ hình cho duyệt rồi mới in.",
+    ta: "Thẻ quà, bảng tên, hộp, bình hoa. Bạn gửi tên, shop vẽ hình cho duyệt rồi mới in.",
     oTen: "Gõ tên để xem kiểu chữ",
     khacLenMon: (mon: string) => `Xem ${mon.toLowerCase()}`,
     baKieu: "Chữ được làm thế nào",
-    baKieuTa: "Mỗi món hợp một kiểu. Hai ảnh đầu là bản in thật của người vẽ mẫu, ảnh đèn là ảnh minh họa.",
+    baKieuTa: "Mỗi món hợp một kiểu, trang của món ghi sẵn kiểu nào làm được.",
     dangNhan: "Món đang nhận đặt",
     xemCa: (n: number) => `Xem cả ${n} món`,
     choDip: "Khắc cho dịp nào?",
@@ -54,7 +54,7 @@ export const chuVi = {
     nhuaCot: ["Loại", "Hợp với", "Bắt đầu mềm", "Lưu ý"],
     nhuaBang: [
       ["PLA", "Đồ để bàn, bảng tên, tượng", "khoảng 60°C", "Để trong nhà, tránh xe hơi đóng kín giữa trưa"],
-      ["PETG", "Móc khóa, chậu cây, đồ ngoài hiên", "khoảng 80°C", "Chịu nước, mặt hơi bóng"],
+      ["PETG", "Số nhà, biển cửa, đồ ngoài hiên", "khoảng 80°C", "Chịu nước, mặt hơi bóng"],
       ["PLA pha gỗ", "Hộp, chặn sách, bảng tên", "khoảng 60°C", "Sờ nhám, mỗi lần in vân hơi khác"],
     ],
     hoiDap: "Trước khi đặt, nhiều người hỏi",
@@ -63,8 +63,8 @@ export const chuVi = {
     anhTuong: "Bàn tay cầm một bức tượng nhỏ màu trắng",
   },
   kieuKhac: {
-    chim: { ten: "Khắc chìm", ta: "Nét lõm hình chữ V, sâu 2 mm. Hợp hộp, bảng tên, chân nến." },
-    noi: { ten: "Khắc nổi", ta: "Nét nhô lên, sờ thấy. Hợp móc khóa, ống bút, lót ly." },
+    chim: { ten: "Khắc chìm", ta: "Nét lõm hình chữ V, sâu 2 mm. Hợp hộp và bảng tên để bàn." },
+    noi: { ten: "Khắc nổi", ta: "Nét nhô lên, sờ thấy. Hợp thẻ quà, số nhà, bảng tên cửa." },
     "xuyen-sang": { ten: "Xuyên sáng", ta: "Chỗ dày chỗ mỏng, có ánh sáng phía sau mới hiện chữ." },
   },
   mon: {
@@ -191,12 +191,19 @@ export const chuVi = {
     thuLai: "Tải lại",
   },
   chan: {
-    gioiThieu: "Đèn và đồ in 3D có chỗ cho tên bạn. Làm từng món một, giao toàn quốc.",
+    gioiThieu: "Đồ in 3D có chỗ cho tên bạn. Làm từng món một, giao toàn quốc.",
     mon: "Món",
     dip: "Dịp",
     datHang: "Đặt hàng",
     goiY: "Gợi ý",
     nhan: "Nhắn shop",
+  },
+  nguoiBan: {
+    de: "Người bán",
+    ten: "Tên",
+    diaChi: "Địa chỉ",
+    maSoThue: "Mã số thuế",
+    chuaCo: "Đang cập nhật",
   },
 } as const;
 

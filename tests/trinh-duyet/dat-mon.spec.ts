@@ -49,7 +49,7 @@ test("chọn kiểu, số lượng thì giá và mã đổi, lời nhắn ghi đ
 for (const [duong, nhan] of [
   ["/", "Gõ tên để xem kiểu chữ"],
   ["/mon/bang-ten-de-ban", "Tên trên bảng"],
-  ["/mon/den-chup-gan", "Tên trên chụp đèn"],
+  ["/mon/hoa-tulip", "Tên trên lá"],
 ] as const)
   test(`bàn phím đang mở ở ${duong} thì thấy cả mẫu chữ và ô đang gõ`, async ({ page }) => {
     await page.goto(duong, { waitUntil: "networkidle" });
@@ -75,12 +75,16 @@ test("link sửa bậy thì vẫn mở được bản mặc định", async ({ p
   expect(await page.locator("main img[src=x]").count()).toBe(0);
 });
 
-test("món sắp có không cho đặt, chỉ nhận báo tin", async ({ page }) => {
-  await page.goto("/mon/den-chup-gan");
-  await expect(page.locator("main")).toContainText("chưa nhận đặt");
-  await expect(page.getByRole("button", { name: "Nhắn shop đặt món này" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Báo tôi khi có món này" }).click();
-  await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(/nhận đặt thì báo mình/);
+test("link cũ của món và dịp đang ẩn thì về trang tất cả món", async ({ page }) => {
+  for (const [cu, moi] of [
+    ["/mon/den-chup-gan", /:\d+\/mon$/],
+    ["/xem/moc-khoa-ten?ten=An", /:\d+\/mon(\?ten=An)?$/],
+    ["/en/chu-de/cuoi", /\/en\/mon$/],
+  ] as const) {
+    await page.goto(cu);
+    await expect(page).toHaveURL(moi);
+    await expect(page.locator(".luoi-mon > li")).toHaveCount(8);
+  }
 });
 
 test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang trang", async ({ page }) => {
@@ -99,9 +103,9 @@ test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang tra
 
 test("lọc món theo dịp", async ({ page }) => {
   await page.goto("/mon", { waitUntil: "networkidle" });
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(43);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(8);
   await page.getByRole("button", { name: "Tết Đinh Mùi" }).click();
-  await expect(page.locator(".luoi-mon > li")).toHaveCount(15);
+  await expect(page.locator(".luoi-mon > li")).toHaveCount(4);
 });
 
 test.describe("tắt JavaScript", () => {
@@ -111,6 +115,6 @@ test.describe("tắt JavaScript", () => {
     await expect(page.locator("main")).toContainText("180.000đ");
     await expect(page.locator("main")).toContainText("Chiều dài chỉnh theo tên");
     await page.goto("/mon");
-    await expect(page.locator(".luoi-mon a")).toHaveCount(43);
+    await expect(page.locator(".luoi-mon a")).toHaveCount(8);
   });
 });

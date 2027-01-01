@@ -1,5 +1,5 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
-import type { KieuKhac } from "@/domain/mon";
+import { chonAnhDauTrang, type KieuKhac } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { gonMon, TheMon } from "@/features/mon";
@@ -13,26 +13,15 @@ import { BangNhua } from "@/shared/ui/bang-nhua";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { HoiDap } from "@/shared/ui/hoi-dap";
 
-/** Món khách gõ tên thử ngay đầu trang, đặt được ngay. */
+/** Chưa có ảnh thật ghi dauTrang trong mon.json thì đầu trang dùng món này. Ô gõ tên thử đúng món trong ảnh. */
 const MON_DAU_TRANG = "the-qua-khac-ten";
-/** Ảnh lớn đầu trang: món và thứ tự ảnh trong món. */
-const ANH_DAU_TRANG = { mon: "the-qua-khac-ten", so: 0 };
 /** Mỗi kiểu chữ một ảnh chụp món thật. */
 const ANH_KIEU: { kieu: KieuKhac; mon: string; so: number }[] = [
-  { kieu: "noi", mon: "the-ten-thu-cung", so: 0 },
+  { kieu: "noi", mon: "bang-ten-cua-nha", so: 0 },
   { kieu: "chim", mon: "bang-ten-de-ban", so: 1 },
-  { kieu: "xuyen-sang", mon: "den-chup-gan", so: 0 },
 ];
-/** Món lên trang chủ, ảnh rộng ở ô đầu và ô cuối. */
-const TRANH = [
-  "hop-nam-cham-khac-ten",
-  "binh-hoa-xoan",
-  "khay-nhan-chu-voi",
-  "moc-khoa-ten",
-  "lot-ly-that-nut",
-  "gia-dong-ho-trang-suc",
-  "bo-khay-da-cuoi",
-];
+/** Số món ở phòng tranh, theo thứ tự trong mo-ban.json. Ô đầu và ô cuối là ô rộng, hợp ảnh chụp ngang. */
+const SO_TRANH = 7;
 
 export async function seo(nn: NgonNgu) {
   return pageMetadata({
@@ -59,7 +48,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     if (!a) throw new Error(`Trang chủ cần ảnh thứ ${so + 1} của ${slug}`);
     return a;
   };
-  const tranh = TRANH.flatMap((s) => ds.filter((m) => m.slug === s && m.trangThai === "nhan-dat"));
+  const dau = chonAnhDauTrang(ds, MON_DAU_TRANG);
+  if (!dau) throw new Error(`Trang chủ cần món ${MON_DAU_TRANG}`);
+  const tranh = ds.filter((m) => m !== dau.mon && m.trangThai === "nhan-dat").slice(0, SO_TRANH);
   const t = chuTheo(nn).trangChu;
   const tam = { loai: "tam" as const };
 
@@ -67,7 +58,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     <>
       <JsonLd data={shopLd(nn)} />
       <JsonLd data={webLd(nn)} />
-      <DauTrangChu anh={layAnh(ANH_DAU_TRANG.mon, ANH_DAU_TRANG.so)} mon={gonMon(layMon(MON_DAU_TRANG))} />
+      <DauTrangChu anh={dau.anh} mon={gonMon(dau.mon)} />
       <BaKieu nn={nn} ds={ANH_KIEU.map((k) => ({ kieu: k.kieu, mon: layMon(k.mon), anh: layAnh(k.mon, k.so) }))} />
 
       <section className="bien pb-[clamp(64px,10vw,140px)]">

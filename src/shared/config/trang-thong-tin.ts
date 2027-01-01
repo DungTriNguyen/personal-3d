@@ -21,11 +21,11 @@ export const trangThongTin = {
     ten: "Làm riêng",
     camKet: false,
     seo: {
-      tieuDe: "In 3D theo yêu cầu, có khắc tên",
-      moTa: "In 3D theo yêu cầu từ ảnh, hình phác tay hoặc tệp STL. Shop dựng hình, báo giá, gửi hình duyệt rồi mới in. Nhận từ một cái, khắc tên có dấu.",
+      tieuDe: "Làm riêng món khắc tên chưa có trên web",
+      moTa: "Món khắc tên bạn cần chưa có trên web thì gửi ảnh, hình phác tay hoặc tệp STL. Shop dựng hình, báo giá, gửi hình duyệt rồi mới in. Nhận từ một cái.",
     },
     anhChiaSe: "lam-rieng",
-    capNhat: "2026-12-29",
+    capNhat: "2027-01-01",
   },
   "hoi-dap": {
     ten: "Hỏi đáp",
@@ -45,7 +45,7 @@ export const trangThongTin = {
       moTa: "Nhắn shop qua Zalo, Messenger, Instagram hoặc Telegram để hỏi món, đặt nhiều cái, làm riêng hoặc báo lỗi. Có sẵn mẫu tin cho từng việc.",
     },
     anhChiaSe: "trang-chu",
-    capNhat: "2026-12-29",
+    capNhat: "2027-01-01",
   },
   "ve-chung-toi": {
     ten: "Về chúng tôi",
@@ -55,7 +55,7 @@ export const trangThongTin = {
       moTa: `${thuongHieu.ten} làm đồ in 3D có tên người nhận. Chữ được dựng vào món rồi in cùng lúc, mẫu có ghi tác giả, giá ghi sẵn, bạn xem hình đồng ý rồi shop mới in.`,
     },
     anhChiaSe: "trang-chu",
-    capNhat: "2026-12-29",
+    capNhat: "2027-01-01",
   },
   "nguon-mau": {
     ten: "Nguồn mẫu và ảnh",
@@ -82,8 +82,8 @@ const tiengAnh: ChuTrangTin = {
   "lam-rieng": {
     ten: "Custom orders",
     seo: {
-      tieuDe: "Custom 3D printing with a name, in Vietnam",
-      moTa: "Custom 3D printing from a photo, a sketch or an STL file. We model it, quote a price and send an image to approve before printing. One piece is fine.",
+      tieuDe: "Ask for a personalised item we do not list",
+      moTa: "Need a name on something we do not list? Send a photo, a sketch or an STL file. We model it, quote a price and print after you approve.",
     },
   },
   "hoi-dap": {

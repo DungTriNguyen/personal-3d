@@ -1,3 +1,4 @@
 export { useVuaMon, type KetQuaChu } from "./dung-vua";
 export { datTen, useTen } from "./ten";
 export { TenMau } from "./ten-mau";
+export { TenTrenAnh } from "./ten-tren-anh";

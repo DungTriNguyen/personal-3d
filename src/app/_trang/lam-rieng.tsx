@@ -7,7 +7,7 @@ import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
 import { KhungDoc, MucDoc, YDoc } from "@/shared/ui/khung-doc";
 
 /** Món hay bị hỏi làm riêng mà thật ra đã có mẫu. */
-const CO_SAN = ["bang-ten-de-ban", "moc-khoa-ten", "hop-khac-ten"];
+const CO_SAN = ["bang-ten-de-ban", "bang-ten-cua-nha", "hop-nam-cham-khac-ten"];
 
 export const seo = (nn: NgonNgu) => seoTrang("lam-rieng", getKho(nn), nn);
 

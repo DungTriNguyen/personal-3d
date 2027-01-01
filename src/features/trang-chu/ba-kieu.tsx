@@ -14,11 +14,15 @@ export function BaKieu({ ds, nn }: { ds: KieuCoAnh[]; nn: NgonNgu }) {
     <section className="bien doan">
       <h2>{chu.trangChu.baKieu}</h2>
       <p className="mt-4 max-w-[52ch] text-phu">{chu.trangChu.baKieuTa}</p>
-      <ul className="mt-8 grid gap-x-[clamp(16px,2.2vw,32px)] gap-y-10 md:grid-cols-3 lg:mt-12">
+      <ul className="mt-8 grid gap-x-[clamp(16px,2.2vw,32px)] gap-y-10 md:auto-cols-fr md:grid-flow-col lg:mt-12">
         {ds.map(({ kieu, mon, anh }) => (
           <li key={kieu}>
             <div className="the-anh">
-              <Anh anh={anh} sizes="(min-width: 768px) 30vw, 92vw" className="aspect-[4/3] w-full object-cover" />
+              <Anh
+                anh={anh}
+                sizes={`(min-width: 768px) ${Math.round(92 / ds.length)}vw, 92vw`}
+                className="aspect-[4/3] w-full object-cover"
+              />
               <NhanAnh loai={anh.loai} chu={chu} />
             </div>
             <h3 className="mt-4">{chu.kieuKhac[kieu].ten}</h3>

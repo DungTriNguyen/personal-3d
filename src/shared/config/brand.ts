@@ -7,7 +7,7 @@ export const thuongHieu = {
   /** Vì sao có tên này, hiện ở trang về chúng tôi. Đổi tên thì viết lại trong brand.json. */
   chuyen: brand.story,
   /** Tên là chữ thường gặp nên tiêu đề trang chủ và ảnh chia sẻ luôn ghi kèm ngành hàng. */
-  nganhHang: { vi: "đèn và đồ in 3D khắc tên", en: "personalised 3D printed lamps and gifts" },
+  nganhHang: { vi: "đồ in 3D khắc tên", en: "personalised 3D printed gifts" },
 } as const;
 
 /** Màu thanh trình duyệt trên điện thoại, bằng nền của giao diện đang dùng. */

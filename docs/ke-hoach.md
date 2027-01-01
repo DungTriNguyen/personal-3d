@@ -1,6 +1,6 @@
 # KHẮC: KẾ HOẠCH WEBSITE ĐÈN VÀ ĐỒ KHẮC TÊN (v0.3)
 
-> Cập nhật: 30/12/2026. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026. Code giai đoạn 1 đã xong, đang làm giai đoạn 2.**
+> Cập nhật: 1/1/2027. Trạng thái: **chủ shop đã duyệt kế hoạch lúc 11:21 ngày 29/12/2026. Code giai đoạn 1 đã xong, đang làm giai đoạn 2.**
 >
 > **Chủ shop đã chốt:** bộ nhận diện **Khắc**. Web in 3D thứ hai, nhận diện mới hoàn toàn. Trưng bày, khách nhắn tin để chốt, có cá nhân hóa. Đổi món và bộ hàng dễ dàng, ví dụ đồ Tết. Sửa được nhược điểm của web khác. Repo `github.com/DungTriNguyen/personal-3d`, máy `D:\personal-3d`, tài liệu trên Google Drive. **Techstack Next.js và OpenNext trên Cloudflare, làm tương tự Time Machine. Web phải tối ưu SEO** (10:28 ngày 29/12/2026). **Tối ưu trên mọi thiết bị, làm cho điện thoại trước, dùng bản Next.js mới nhất** (11:21).
 >
@@ -19,8 +19,8 @@ File này là **bản kế hoạch duy nhất**. Mọi thay đổi sửa vào đ
 - **Hàng xếp theo dịp:** Tết, Valentine, 8/3, tân gia, sinh nhật, bàn làm việc. Mở dịp mới là thêm dữ liệu, không sửa code.
 - **Công nghệ:** Next.js 16 và OpenNext trên Cloudflare Workers, như Time Machine ✅. Đã chạy thử một bản nhỏ, mọi loại trang dự kiến đều chạy được (mục 5.2). Dữ liệu đọc từ file trước, chuyển sang D1 khi có trang quản trị.
 - **SEO:** gần như chưa ai gõ "đèn khắc tên" trên Google (khoảng 10 lượt mỗi tháng), trong khi "bảng tên để bàn" có khoảng 1.300 và "quà tân gia" khoảng 1.900. Vì vậy đèn là hình ảnh của thương hiệu, còn **bảng tên và các trang theo dịp là cửa vào từ Google** 💡 (mục 5.6).
-- **Mốc:** mở web trước **28/2/2027** để kịp nhận đơn 8/3. Tết 6/2/2027 chỉ bán thử vài món không có điện, qua tin nhắn.
-- **Việc khó nhất không phải code** mà là in thật 8 đến 9 món và chụp đẹp. Web nền tối chỉ đẹp khi ảnh đẹp.
+- **Mốc:** mở bán chậm nhất **15/2/2027** với **8 món thật**, để có gần hai tuần nhận đơn 8/3 trước hạn 28/2. Tết 6/2/2027 chỉ bán thử vài món không có điện, qua tin nhắn.
+- **Việc khó nhất không phải code** mà là in thật 8 món và chụp đẹp.
 
 ### Kế thừa gì từ các dự án trước
 
@@ -176,7 +176,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /mon/[slug]              Chi tiết món, gõ tên ngay trên ảnh
 /xem/[slug]?...          Link thiết kế để gửi shop hoặc bạn bè, không cho lên Google
 /danh-sach               Món khách đã lưu, gửi shop một lần
-/lam-rieng               Món chưa có mẫu, in 3D theo yêu cầu
+/lam-rieng               Làm riêng món khắc tên chưa có trên web
 /goi-y/[slug]            Bài giúp chọn quà và lời khắc: tan-gia-nen-tang-gi, loi-chuc-tan-gia 💡
 /cach-dat                Các bước, thời gian, hạn đặt từng dịp
 /hoi-dap                 Hỏi đáp theo nhóm, bảng nhựa
@@ -361,7 +361,7 @@ Lượt tìm trung bình mỗi tháng ở Việt Nam, từ 12/2025 đến 11/202
 | Đồ khắc tên | đèn khắc tên 10, đèn ngủ khắc tên 30, quà tặng khắc tên 110, quà tặng cá nhân hóa 110 | Khách chưa có thói quen gõ cụm này. Không thể trông vào nó |
 | Bảng tên | **bảng tên để bàn 1.300**, biển chức danh 720, biển tên để bàn 390, bảng tên chức danh 390 | Đều quanh năm, đúng món shop làm được, không có điện |
 | Tân gia | **quà tân gia 1.900**, quà tặng tân gia 1.300, tân gia nên tặng gì 880, lời chúc tân gia 720 | Đều quanh năm, hợp với đồ khắc tên gia chủ |
-| In 3D | in 3D theo yêu cầu 1.600, móc khóa theo yêu cầu 390, móc khóa chữ cái 320, móc khóa khắc tên 140 | Dành cho trang làm riêng và móc khóa |
+| In 3D | in 3D theo yêu cầu 1.600, móc khóa theo yêu cầu 390, móc khóa chữ cái 320, móc khóa khắc tên 140 | Từ 1/1/2027 không nhắm nhóm này. Web giữ phần quà và đồ khắc tên |
 | Đèn | chao đèn 1.900, đèn ngủ để bàn 1.000, đèn decor 880, đèn in 3D 170 | Làm sau khi rõ quy định ở mục 8.1 |
 | Theo mùa, tháng cao nhất | quà 8/3 33.100 (tháng 3), quà 20/10 40.500 (tháng 10), quà 20/11 9.900 (tháng 11), quà Valentine 14.800 (tháng 2), chữ Phúc 9.900 (tháng 2) | Rất đông trong vài tuần. Trang nên có trước dịp hai đến ba tháng |
 
@@ -372,17 +372,17 @@ Lượt tìm trung bình mỗi tháng ở Việt Nam, từ 12/2025 đến 11/202
 
 | Trang | Từ khóa chính | Từ khóa đi kèm | Tiêu đề đề xuất |
 |---|---|---|---|
-| `/` | tên thương hiệu | đồ in 3D khắc tên | Khắc, đèn và đồ in 3D khắc tên |
+| `/` | tên thương hiệu | đồ in 3D khắc tên | Khắc, đồ in 3D khắc tên |
 | `/mon/bang-ten-de-ban` | bảng tên để bàn | biển tên để bàn, biển chức danh | Bảng tên để bàn khắc tên theo yêu cầu \| Khắc |
 | `/chu-de/tan-gia` | quà tân gia | quà tặng tân gia, quà mừng tân gia | Quà tân gia khắc tên gia chủ \| Khắc |
 | `/goi-y/tan-gia-nen-tang-gi` | tân gia nên tặng gì | | Tân gia nên tặng gì? Chọn theo ngân sách \| Khắc |
 | `/goi-y/loi-chuc-tan-gia` | lời chúc tân gia | | Lời chúc tân gia ngắn, vừa để khắc lên quà \| Khắc |
 | `/chu-de/8-3` | bình hoa khắc tên | hoa tulip in 3D, tặng 8/3 | Tulip, bình hoa khắc tên người nhận dịp 8/3 \| Khắc |
-| `/chu-de/valentine` | hộp tim khắc tên | khắc tên hai người, Valentine | Hộp tim khắc tên hai người tặng Valentine \| Khắc |
-| `/chu-de/sinh-nhat` | đánh dấu sách khắc tên | món khắc tên tặng sinh nhật | Móc khóa, đánh dấu sách khắc tên tặng sinh nhật \| Khắc |
-| `/chu-de/tet` | chữ Phúc trang trí Tết | chữ Phúc | Chữ Phúc khắc tên gia đình trang trí Tết \| Khắc |
-| `/mon/moc-khoa-ten` | móc khóa khắc tên | móc khóa chữ cái, móc khóa tên | Móc khóa khắc tên, móc khóa chữ cái \| Khắc |
-| `/lam-rieng` | in 3D theo yêu cầu | móc khóa theo yêu cầu | In 3D theo yêu cầu, có khắc tên \| Khắc |
+| `/chu-de/valentine` | bình hoa trái tim khắc lời nhắn | tulip khắc tên, Valentine | Bình hoa trái tim khắc lời nhắn tặng Valentine \| Khắc |
+| `/chu-de/sinh-nhat` | đánh dấu sách khắc tên | món khắc tên tặng sinh nhật | Đánh dấu sách, bình hoa khắc tên tặng sinh nhật \| Khắc |
+| `/chu-de/tet` | quà Tết khắc tên | bảng tên, thẻ quà Tết | Quà Tết khắc tên gia đình, bảng tên, thẻ quà \| Khắc |
+| `/mon/moc-khoa-ten` | móc khóa khắc tên | móc khóa tên | Móc khóa khắc tên hai màu \| Khắc (đang ẩn) |
+| `/lam-rieng` | làm riêng món khắc tên | đặt món khắc tên theo ý | Làm riêng món khắc tên chưa có trên web \| Khắc |
 
 Mỗi từ khóa chính chỉ giao cho một trang, để các trang không tranh nhau. Ba trang 8/3, Valentine, sinh nhật chỉ nói món lẻ khắc tên, không nhắm từ khóa quà chung như "quà 8/3" và không bán hộp quà gói sẵn (chủ shop chọn 29/12/2026). Trang 20/10 và 20/11 làm sau khi mở web, trước dịp hai đến ba tháng. "Khắc" là chữ thường gặp, nên trang chủ và ảnh chia sẻ luôn ghi kèm ngành hàng.
 
@@ -431,11 +431,26 @@ Không tốn công vào những thứ không còn tác dụng: Google đã [bỏ
 
 ## 6. Hàng mở web 💡
 
-**Đang có trên web (30/12/2026):** 42 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 43 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
+**Đang hiện trên web (1/1/2027): 8 món.** Mã và thứ tự ghi ở `src/content/mo-ban.json`. Các món còn lại vẫn nằm trong dữ liệu, chỉ ẩn. Thêm mã vào tệp đó là món hiện lại.
+
+| Mã | Món | Dịp chính |
+|---|---|---|
+| P3-27 | Hộp nam châm khắc tên | Tân gia, Tết |
+| P3-24 | Thẻ quà khắc tên | 8/3, Tết, sinh nhật |
+| P3-06 | Bình hoa trái tim khắc lời nhắn | 8/3, Valentine |
+| P3-01 | Bảng tên để bàn | 8/3, Tết, tân gia |
+| P3-21 | Hoa tulip khắc tên | 8/3, Valentine |
+| P3-32 | Đánh dấu sách cắt theo tên | Sinh nhật, 8/3 |
+| P3-44 | Số nhà nổi khỏi tường | Tân gia |
+| P3-28 | Bảng tên cửa nhà | Tân gia, Tết |
+
+In và chụp trước ba món cho 8/3: bình hoa, tulip, thẻ quà. Trang dịp còn dưới ba món thì tự ẩn, nên lúc này ẩn dịp cưới, bàn làm việc và đèn nến.
+
+**Có trong dữ liệu (30/12/2026):** 42 món in từ mẫu trên Printables có giấy phép cho bán và cho sửa, dùng ảnh bản in của chính tác giả, cộng đèn chụp gân đang in thử. Danh sách, giá dự kiến và nguồn nằm ở `src/content/mon.json`. Cả 43 món còn là `demo`: giá, chỗ khắc, số ngày làm là ước lượng.
 
 **Món bán chạy lấy làm chuẩn để chọn (30/12/2026):** ở Việt Nam là móc khóa tên, móc khóa đôi, móc bấm phím ghép tên, que cắm bánh, số bàn tiệc cưới, bảng tên để bàn, chậu cây, hộp tim. Ở nước ngoài là đánh dấu sách, đế trầm, lót ly, khay để đồ, số nhà, giá tai nghe. Kệ máy đọc sách, kệ chìa khóa, quà tốt nghiệp và hình con dê năm Đinh Mùi cũng bán được, nhưng chưa tìm ra mẫu vừa đúng giấy phép vừa có ảnh chụp thật.
 
-**Để một món thành hàng bán được:** mở lại link gốc xem giấy phép, tải tệp, in thử có khắc tên, chụp ảnh, tính lại giá theo giờ in và nhựa, thay ảnh rồi bỏ `demo`. Nên làm trước 8 đến 9 món dưới đây. Bảng này là đề xuất ban đầu, món 3 và món 4 đã thôi, hoa sen để nến và hộp nắp Kumiko thay vào.
+**Để một món thành hàng bán được:** mở lại link gốc xem giấy phép, tải tệp, in thử có khắc tên, chụp ảnh, tính lại giá theo giờ in và nhựa, thay ảnh rồi bỏ `demo`. Làm trước 8 món ở trên. Bảng dưới là đề xuất ban đầu, giữ lại để tham khảo, món 3 và món 4 đã thôi, hoa sen để nến và hộp nắp Kumiko thay vào.
 
 | # | Món đề xuất | Giá dự kiến 🧪 | Kiểu khắc | Có điện | Vì sao |
 |---|---|---|---|---|---|
@@ -467,6 +482,8 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 
 - **Đèn:** một tấm lúc tắt, một tấm lúc bật, máy đặt trên chân, không nhúc nhích, khóa nét và khóa sáng. Thêm video 10 giây lúc bật đèn, trên tay, cận bề mặt, hộp quà.
 - **Món khác:** ánh sáng ban ngày cạnh cửa sổ, trên mặt gỗ hoặc nền sáng, chữ khắc đọc rõ. Không chụp nền đen. Chính diện, trên tay, trong phòng, cận nét chữ, hộp quà.
+- **Ảnh đầu trang chủ:** một món thật mang tên tiếng Việt có dấu, ví dụ Bảo Châu. Chụp ngang, chừa khoảng trống quanh món vì điện thoại và máy tính cắt khác nhau. Web đã có chỗ sẵn, cách khai ở `README.md`.
+- **Ảnh để tên khách hiện lên món:** chụp món **chưa có chữ** ở chỗ khắc, chụp ngang, máy nhìn thẳng. Chưa có ảnh này thì hiệu ứng tự tắt. Khi hiện luôn có nhãn "Hình xem thử".
 - Ảnh trên web là ảnh của tác giả mẫu và ảnh Unsplash, **phải thay hết** bằng ảnh món của shop trước khi mở bán. Nguồn ghi ở `docs/nguon-anh.md`.
 
 ---
@@ -479,12 +496,12 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | **1. Nền và ba trang** | 6/1 đến 16/1 | Khung code theo Time Machine, SEO nền có từ ngày đầu, trang chủ, trang dịp, trang món với công cụ gõ tên | In bảng thử, một chụp đèn và **một bảng tên**, chụp ảnh | Tên trên đèn thật giống hình xem thử, bài kiểm tra SEO đều đạt |
 | **Bán thử Tết** | nhận đơn đến 25/1 | Ảnh và lời giới thiệu cho 2 đến 3 món **không có điện** | Bán qua tin nhắn | Biết khách hỏi gì, mua gì |
 | **Mở sớm cho Google** 💡 | khoảng 25/1 đến 30/1 | Đưa lên năm trang đã xong, có ảnh thật, chưa bán đèn: trang chủ, bảng tên, bài "tân gia nên tặng gì", cách đặt, liên hệ. Gửi sitemap | Đồng ý đưa lên, tên miền, link Zalo | Google đã đọc được các trang này |
-| **2. Đủ trang** | 18/1 đến 20/2, nghỉ Tết | Các trang còn lại, trang tân gia và 8/3, bài lời chúc tân gia, danh sách, nhắn tin, kiểm thử | In và chụp 8 món | Không còn món mẫu, không còn ảnh mượn |
-| **3. Mở web** | 21/2 đến 28/2 | Đưa bản đủ lên Cloudflare, đo tốc độ, soát danh sách SEO ở mục 5.6 | Link liên hệ, chính sách | Chạy trên tên miền, kịp đơn 8/3 |
+| **2. Đủ trang** | 5/1 đến 10/2, nghỉ Tết | Các trang còn lại ✅, thay ảnh, giá, số đo của 8 món, kiểm thử | In và chụp 8 món từ 5/1 đến 25/1, sau đó làm thử 5 đơn với người quen | Không còn món mẫu, không còn ảnh mượn |
+| **3. Mở bán** | chậm nhất 15/2 | Đưa bản đủ lên Cloudflare, đo tốc độ, soát danh sách SEO ở mục 5.6 | Link liên hệ, thông tin người bán, tên miền | 8 món đều có ảnh thật và số đo thật, gửi link vào Zalo hiện đúng ảnh, điểm tốc độ điện thoại từ 95 |
 | **4. Quản trị** | sau 8/3 | D1, R2, trang tự thêm món và dịp | Tự thêm một dịp | Thêm hàng không cần sửa code hay file |
 | **5. Mở rộng** | theo số liệu | Trang 20/10, 20/11 và Tết 2028 làm trước dịp hai đến ba tháng, tìm quà, đơn số lượng, thanh toán | Chọn theo nhu cầu thật | Có số trước và sau |
 
-**Nếu tới 20/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Đầu trang vốn đã là món không có điện, đèn mở bán sau.
+**Nếu tới 15/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Đầu trang vốn đã là món không có điện, đèn mở bán sau.
 
 **Nếu chưa mở sớm được** vì chưa có ảnh thật hoặc tên miền thì bỏ bước đó, các mốc khác giữ nguyên.
 
@@ -546,10 +563,11 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 |---|---|---|---|
 | 1 | Kế hoạch này đã ổn chưa, cần sửa gì? | ✅ Đã duyệt ngày 29/12/2026 | |
 | 2 | ~~Tự in hay đặt xưởng?~~ Đã chốt 30/12: đặt ngoài để thử trước. Còn lại: chọn nơi in lâu dài sau đợt thử | Giả định in FDM, khổ 256 mm | Giai đoạn 1 |
-| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? Trong 42 món đang có, in thử món nào trước? | Bảng tên, móc khóa, chữ Phúc, hoa sen để nến | Giai đoạn 1 |
+| 3 | Đã có món nào in sẵn chưa, có đèn nào chưa? | Bình hoa, tulip, thẻ quà trước, rồi năm món còn lại ở mục 6 | Giai đoạn 1 |
 | 4 | Đi hướng A, B hay C với đèn? | Hỏi trước, chưa bán đèn | Bán chiếc đèn đầu tiên |
 | 5 | Chọn tên miền ghép nào? (29/12: chưa có) Chọn theo dễ nhớ, vì Google nói từ khóa trong tên miền [gần như không giúp xếp hạng](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Dùng địa chỉ tạm của Cloudflare, chưa cho lên Google | Mở sớm |
 | 6 | Link Zalo, Facebook, Instagram, Telegram? (29/12: chưa có Zalo) | Nút chép tin, ghi "đang cập nhật" | Mở web |
+| 6b | Tên người bán, địa chỉ, mã số thuế? | Web ghi "đang cập nhật". Thiếu thì bản thật không build được | Mở web |
 | 7 | Ngân sách cho tên miền, chụp ảnh, bao bì, thử nghiệm đèn? | Dùng gói miễn phí của Cloudflare | Mở web |
 | 8 | Repo để công khai hay riêng tư? | Giữ công khai, không để dữ liệu nhạy cảm. Đề xuất chuyển riêng tư, vì kế hoạch có định hướng giá 💡 | Lần đẩy code đầu |
 | 9 | Có cần tiếng Anh ngay không? | ✅ Có, chủ shop yêu cầu 29/12/2026, đã làm | Xong |
@@ -570,6 +588,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Mở bán với 8 món, dời mốc lên 15/2 (1/1/2027):** web chỉ hiện 8 món ghi ở `src/content/mo-ban.json`, món khác ẩn chứ không xóa. Địa chỉ của món và dịp đang ẩn chuyển hướng **tạm thời** về trang tất cả món, để lúc mở lại địa chỉ cũ chạy như trước. Bài viết hay ảnh bìa còn nhắc món ẩn thì build dừng. Trang tân gia, Tết, Valentine, 8/3, sinh nhật và hai bài gợi ý viết lại theo 8 món. Trang làm riêng và hai món móc khóa không còn nhắm từ khóa "in 3D theo yêu cầu" và "móc khóa chữ cái", địa chỉ giữ nguyên. Thêm khối người bán ở chân trang và trang Liên hệ, bản `production` thiếu tên, địa chỉ hoặc mã số thuế thì build dừng. Thêm chỗ cho ảnh đầu trang thật và hiệu ứng tên hiện trên ảnh món, cả hai chỉ nhận ảnh shop tự chụp. Chưa làm giỏ hàng, chưa bán đèn.
 - **Món bán chạy, trang đồ cưới và chính sách chính thức (30/12/2026):** chủ shop giao tự chọn món theo thị trường và tự chốt chính sách theo các web đã nghiên cứu. Thêm 18 món có ảnh bản in thật, bỏ thẻ quà viền hoa vì trùng với thẻ quà khắc tên (địa chỉ cũ chuyển hướng), thêm trang dịp `/chu-de/cuoi` và hai màu nhựa xanh men ngọc, hồng đất. Chính sách không còn là bản nháp: cọc 50% sau khi duyệt hình, phần còn lại trả sau khi xem ảnh món thật và trước khi gửi; sửa hình miễn phí 2 lần; hủy trước khi in thì hoàn đủ cọc; báo lỗi trong 7 ngày, khách chọn in lại hoặc hoàn tiền, shop chịu phí gửi hai chiều; bảo hành lỗi in 30 ngày; món không khắc tên được đổi trả trong 7 ngày; trả lời tin nhắn trong 24 giờ; hoàn tiền trong 7 ngày làm việc; giao 2 đến 5 ngày; hàng thất lạc thì in lại hoặc hoàn đủ. Các con số nằm ở `dieu-khoan.json`. Link kênh chat và tên miền chủ shop tự gắn sau.
 - **Đặt ngoài in thử (30/12/2026):** chủ shop chọn đặt xưởng hoặc hợp tác với người có máy in để thử trước, chưa tự in. Đợt một gồm thẻ quà, móc khóa, bảng tên cửa nhà và mặt tên chữ Phúc, đều hai màu và đổi màu một lần theo độ cao để máy một màu cũng in được. Tên nơi in và báo giá không ghi ở đây.
 - **Bỏ việc hỏi Bộ Công Thương (30/12/2026):** chủ shop đã đọc luật, web chỉ dẫn khách sang kênh chat nên không phải thông báo. Đối chiếu lại định nghĩa thì đúng vậy. Ranh giới cần giữ ghi ở mục 8.

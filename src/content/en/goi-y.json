@@ -8,7 +8,7 @@
       "moTa": "Housewarming gifts under 100,000, 200,000 and 300,000 VND, plus larger group gifts. With ideas for the engraving and what to ask about before you buy."
     },
     "anhBia": {
-      "ta": "Box lid seen from above, triangle lattice with hexagons inside"
+      "ta": "White lattice door plate with a black border and letters on a red-brown wooden door"
     },
     "muc": [
       {
@@ -21,26 +21,26 @@
       {
         "de": "Under 100,000 VND: small, goes with another gift",
         "doan": [
-          "A name keychain suits the new set of house keys. Make one for each person in the home, each with their own name.",
-          "A raised house number gets used on moving day. It is priced per digit. Ask the number, and the colour of the door or wall, so you can pick a plastic that stands out. If they burn incense, give a holder."
+          "A raised house number gets used on moving day. It is priced per digit. Ask the number, and the colour of the door or wall, so you can pick a plastic that stands out.",
+          "A number with three or four digits will cost more than this. We tell you the full price before you pay a deposit."
         ]
       },
       {
         "de": "100,000 to 200,000 VND: for a table or a door",
         "doan": [
-          "This is enough for something they see every day. The good fortune charm with the family name hangs on the door. The lotus and the honeycomb holder go on the dining table with an LED tealight. A name plate stands on the TV shelf or a desk at home."
+          "This is enough for something they see every day. A door plate with the family name sticks onto a flat door without drilling. A desk name plate stands on the TV shelf or a desk at home."
         ]
       },
       {
         "de": "200,000 to 300,000 VND: something they will keep",
         "doan": [
-          "The knot or hexagon coaster set comes out whenever guests visit. The self-watering planter suits busy people and only needs a refill every few days. The heart vase carries a message and is ready to use with dried flowers."
+          "The heart vase carries a message along its base. It is ready to use with dried or artificial flowers. For fresh ones, add a glass test tube inside."
         ]
       },
       {
         "de": "Over 300,000 VND: a group gift",
         "doan": [
-          "If the whole office or a group of friends chips in, choose one large piece. The three pebble trays hold keys and small things by the front door. The Kumiko lid box is already divided for small things. The classic jewellery box has a large frame on the lid for the family name.",
+          "If the whole office or a group of friends chips in, go for something bigger. The magnetic box has their name on the lid and holds keys and small things. A house number and a door plate in the same colour also make a good pair.",
           "If you want something we do not list, such as a key rack in the right size or a name sign to match the door, message us for a custom piece."
         ],
         "dan": {
@@ -50,7 +50,7 @@
       {
         "de": "What to engrave",
         "y": [
-          "The family name: Nhà họ Trần, The Nguyen Family.",
+          "The family name: \"Nhà họ Lê\", or The Tran Family in English.",
           "The couple's names: Lan & Huy.",
           "The house number or the moving date: 12/5 or 20/1/2027.",
           "A short wish, two to five words."
@@ -69,7 +69,7 @@
       {
         "de": "How far ahead to order",
         "doan": [
-          "The items above take 1 to 6 days to make, plus {giaoHangNgay} for delivery. Two weeks before the party is comfortable, even if you want changes to the approval image."
+          "The items above take 1 to 5 days to make, plus {giaoHangNgay} for delivery. Two weeks before the party is comfortable, even if you want changes to the approval image."
         ],
         "dan": {
           "ten": "Order steps and lead time for each item"
@@ -83,10 +83,10 @@
     "moDau": "Engraved text has to be short, so the letters stay large enough to read from across the room. Pick a phrase below to see how it looks.",
     "seo": {
       "tieuDe": "Short housewarming wishes to engrave",
-      "moTa": "Short housewarming wishes in English and Vietnamese for friends, family and colleagues. Pick one to see it on a box, a vase or a charm, plus longer card texts."
+      "moTa": "Short housewarming wishes in English and Vietnamese for friends, family and colleagues. Pick one to see it on a plate, a vase or a box, plus longer card texts."
     },
     "anhBia": {
-      "ta": "Round red disc with the good fortune character in bronze, hanging from a ring"
+      "ta": "Red heart vase holding a bunch of white and dark red artificial flowers"
     },
     "khac": {
       "nhom": [
@@ -119,7 +119,7 @@
       {
         "de": "How much text is right",
         "doan": [
-          "On the good fortune charm, the name plate and the vase, a phrase of three or four short words keeps the style with thick and thin strokes. The box lid is narrower, so the same phrase switches to a compact style and stays easy to read. If it is even longer, the site tells you to shorten it.",
+          "On the name plates, a phrase of three or four short words keeps the style with thick and thin strokes. The box lid and the vase base are narrower, so the same phrase switches to a compact style and stays easy to read. If it is even longer, the site tells you to shorten it.",
           "What the Vietnamese blessings mean: \"Gia đạo bình an\" wishes the whole household peace, \"An cư lạc nghiệp\" means settle in and work will go well, \"Tân gia đại cát\" wishes great luck to a new home, \"Vạn sự như ý\" hopes everything turns out as you wish, and \"Phúc lộc đầy nhà\" wishes a house full of good fortune. Put longer wishes on the card and engrave only the name on the item."
         ]
       },
