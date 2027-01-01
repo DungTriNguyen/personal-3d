@@ -212,6 +212,8 @@ export const thongSoAnhSchema = z.object({
   cao: z.number().int().positive(),
   co: z.array(z.number().int().positive()).min(1),
   nen: z.string().regex(/^#[0-9a-f]{6}$/),
+  /** Địa chỉ ảnh gốc, chỉ có ở ảnh vừa tải lên trang quản trị và chưa dựng vào web. */
+  nguon: z.string().optional(),
 });
 export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 
@@ -220,7 +222,7 @@ export type AnhDayDu = AnhMon & ThongSoAnh;
 
 export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[] };
 
-/** Ảnh lớn đầu trang. Chưa có ảnh thật nào được đánh dấu thì lấy ảnh đầu của món dự phòng. */
+/** Ảnh lớn đầu trang. Chưa có ảnh thật nào được đánh dấu thì lấy ảnh đầu của món dự phòng, món đó ẩn thì món đầu tiên. */
 export function chonAnhDauTrang(
   ds: readonly MonDayDu[],
   duPhong: string,
@@ -231,7 +233,25 @@ export function chonAnhDauTrang(
       if (anh) return { mon, anh };
     }
   };
-  return tim((m) => m.anh.find((a) => a.dauTrang)) ?? tim((m) => (m.slug === duPhong ? m.anh[0] : undefined));
+  return (
+    tim((m) => m.anh.find((a) => a.dauTrang)) ??
+    tim((m) => (m.slug === duPhong ? m.anh[0] : undefined)) ??
+    tim((m) => m.anh[0])
+  );
+}
+
+type CoAnh<A> = { anh: readonly A[] };
+/**
+ * Ảnh bìa của dịp và bài viết. Ảnh của tác giả mẫu phải thuộc một món đang hiện, vì trang nguồn mẫu chỉ ghi tên
+ * tác giả của món đang hiện. Món đó đã ẩn hoặc đã có ảnh shop chụp thì lấy ảnh đầu của món liên quan.
+ */
+export function chonBia<A extends { tep: string; loai: string }>(
+  bia: A,
+  lienQuan: readonly CoAnh<A>[],
+  hien: readonly CoAnh<A>[],
+): A {
+  if (bia.loai !== "tac-gia" || hien.some((m) => m.anh.some((x) => x.tep === bia.tep))) return bia;
+  return [...lienQuan, ...hien].find((m) => m.anh.length)?.anh[0] ?? bia;
 }
 
 /** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */

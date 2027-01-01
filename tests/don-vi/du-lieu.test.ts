@@ -9,7 +9,7 @@ import hoiDap from "@/content/hoi-dap.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
 import chinhSach from "@/content/chinh-sach.json";
 import goiY from "@/content/goi-y.json";
-import { getKho, taoKho } from "@/data";
+import { getKho, taoKho, type Kho } from "@/data";
 import { chonAnhDauTrang } from "@/domain/mon";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
@@ -90,8 +90,12 @@ describe("bài viết và chính sách", () => {
     const sai = [{ ...hoiDap[0], dap: "Shop bảo hành {baoHanh} ngày cho mọi món." }];
     expect(() => taoKho({ ...tho, hoiDap: sai })).toThrow(/baoHanh/);
   });
-  it("bài nói về một tầm giá thì món trong mục phải đúng tầm đó", () => {
-    expect(voi({ slug: "so-nha" }, { gia: 155000 })).toThrow(/không thuộc mục/);
+  /** Các món được xếp vào mục theo khoảng giá của bài đầu tiên. */
+  const monTheoGia = async (kho: Kho) =>
+    (await kho.dsBai())[0]!.muc.filter((m) => m.gia).flatMap((m) => m.mon.map((x) => x.slug));
+  it("món đổi giá ra ngoài khoảng thì bài viết thôi xếp món đó vào mục", async () => {
+    expect(await monTheoGia(getKho("vi"))).toContain("so-nha");
+    expect(await monTheoGia(voi({ slug: "so-nha" }, { gia: 155000 })())).not.toContain("so-nha");
   });
   it("câu gợi ý khắc phải khắc được", () => {
     const khac = { ...goiY[1]!.khac!, nhom: [{ ten: "Thử", cau: ["Nhà mới ♥", "An cư"] }] };
@@ -138,8 +142,11 @@ describe("món đang hiện", () => {
     expect(() => taoKho({ ...tho, moBan: ["P3-99"] })).toThrow(/không có món P3-99/);
     expect(() => taoKho({ ...tho, moBan: ["P3-01", "P3-01"] })).toThrow(/hai lần/);
   });
-  it("bài viết nhắc món đang ẩn thì dừng", () => {
-    expect(() => taoKho({ ...tho, moBan: moBan.filter((x) => x !== "P3-44") })).toThrow(/so-nha/);
+  it("bài viết nhắc món đang ẩn thì bỏ món đó khỏi bài, nhắc món không có thì dừng", async () => {
+    const an = taoKho({ ...tho, moBan: moBan.filter((x) => x !== "P3-44") });
+    expect(JSON.stringify((await an.dsBai()).map((b) => b.muc))).not.toContain('"slug":"so-nha"');
+    const khac = { ...goiY[1]!.khac!, mon: ["khong-co"] };
+    expect(() => taoKho({ ...tho, goiY: [{ ...goiY[1], khac }] })).toThrow(/không có món khong-co/);
   });
 });
 

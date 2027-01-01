@@ -37,5 +37,7 @@ export function docBienBuild(env: Record<string, string | undefined>): BienBuild
 export function kiemNguoiBan(nguoiBan: NguoiBan, moiTruong: BienBuild["DEPLOY_ENV"]): void {
   const thieu = thieuNguoiBan(nguoiBan);
   if (moiTruong === "production" && thieu.length)
-    throw new Error(`Bản production cần đủ thông tin người bán ở src/shared/config/nguoi-ban.ts: ${thieu.join(", ")}`);
+    throw new Error(
+      `Bản production cần đủ thông tin người bán ở trang quản trị hoặc src/shared/config/cua-hang.json: ${thieu.join(", ")}`,
+    );
 }

@@ -17,7 +17,7 @@ File này là **bản kế hoạch duy nhất**. Mọi thay đổi sửa vào đ
 - **Vì sao khác:** nhiều nơi ở Việt Nam đã bán đèn in 3D, vài nơi nhận khắc tên. Trong các web đã mở ngày 28 và 29/12/2026, chưa web nào cho khách gõ tên rồi xem tên đó trên đèn lúc tắt và lúc bật.
 - **Hai việc phải xong trước khi bán đèn:** in thử để biết chữ có hiện đúng khi bật không (mục 6.1), và hỏi rõ quy định hợp quy của đèn LED (mục 8.1).
 - **Hàng xếp theo dịp:** Tết, Valentine, 8/3, tân gia, sinh nhật, bàn làm việc. Mở dịp mới là thêm dữ liệu, không sửa code.
-- **Công nghệ:** Next.js 16 và OpenNext trên Cloudflare Workers, như Time Machine ✅. Đã chạy thử một bản nhỏ, mọi loại trang dự kiến đều chạy được (mục 5.2). Dữ liệu đọc từ file trước, chuyển sang D1 khi có trang quản trị.
+- **Công nghệ:** Next.js 16 và OpenNext trên Cloudflare Workers, như Time Machine ✅. Đã chạy thử một bản nhỏ, mọi loại trang dự kiến đều chạy được (mục 5.2). Shop sửa nội dung ở trang quản trị, bấm Đăng thì web được dựng lại (ADR-005).
 - **SEO:** gần như chưa ai gõ "đèn khắc tên" trên Google (khoảng 10 lượt mỗi tháng), trong khi "bảng tên để bàn" có khoảng 1.300 và "quà tân gia" khoảng 1.900. Vì vậy đèn là hình ảnh của thương hiệu, còn **bảng tên và các trang theo dịp là cửa vào từ Google** 💡 (mục 5.6).
 - **Mốc:** mở bán chậm nhất **15/2/2027** với **8 món thật**, để có gần hai tuần nhận đơn 8/3 trước hạn 28/2. Tết 6/2/2027 chỉ bán thử vài món không có điện, qua tin nhắn.
 - **Việc khó nhất không phải code** mà là in thật 8 món và chụp đẹp.
@@ -184,7 +184,7 @@ Web mẫu đang để 580.000 đến 760.000đ, cao hơn mặt bằng. Đề xu�
 /chinh-sach/[slug]       dat-hang, giao-hang, doi-tra, du-lieu
 /lien-he
 /nguon-mau               Tên tác giả, link gốc, giấy phép của từng mẫu in và ảnh
-/quan-tri                Giai đoạn 4
+/quan-tri                Trang của shop, phải đăng nhập, không lên Google (ADR-005)
 ```
 
 Web có tiếng Việt và tiếng Anh, mặc định là tiếng Việt. Bản tiếng Anh ở `/en`, đủ mọi trang, xem ADR-004. Trang tìm quà theo người nhận để lại, làm khi đã có trên 20 món.
@@ -245,7 +245,7 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 | Ảnh | `sharp`, nhiều cỡ tạo sẵn | Không tốn phí xử lý ảnh của Cloudflare |
 | Kiểm thử | Vitest 5, Playwright 1.66, axe | Logic, thao tác thật, tiếp cận |
 | Chất lượng code | ESLint 9 với `eslint-plugin-boundaries`, Prettier, husky, commitlint | Chặn gọi ngược tầng, như Time Machine. Lên ESLint 10 khi bộ lint của Next.js hỗ trợ chính thức |
-| Giai đoạn 4 | D1 với Drizzle, R2, Cloudflare Access | Trang quản trị |
+| Trang quản trị | Durable Object dùng SQLite, Cloudflare Access, Deploy Hook, `jose` | Không phải tạo kho riêng, không cần R2, trang khách vẫn tĩnh, xem [ADR-005](adr/005-trang-quan-tri.md) |
 
 ### 5.2 Next.js với OpenNext: đã thử gì, phải giữ gì
 
@@ -276,13 +276,13 @@ Khung chính do chủ shop chốt. Các dòng còn lại là đề xuất đi th
 6. Ảnh thu nhỏ sẵn bằng `sharp`, không dùng bộ xử lý ảnh của Next.js.
 7. Mỗi tháng xem bản mới của Next.js và OpenNext một lần. Có bản vá bảo mật thì cập nhật ngay.
 
-**Trang dựng sẵn không tự đổi theo ngày.** Số ngày còn lại và nhãn "đang nhận đặt" hoặc "đã đóng" do trình duyệt tính theo giờ Việt Nam từ ngày ghi trong dữ liệu. Thứ tự các dịp ở trang chủ tính lúc build, nên chuyển mùa hoặc thêm món thì đưa web lên lại một lần. Khi có trang quản trị ở giai đoạn 4, phần này chuyển sang làm mới từng trang và lưu bộ nhớ đệm ở R2.
+**Trang dựng sẵn không tự đổi theo ngày.** Số ngày còn lại và nhãn "đang nhận đặt" hoặc "đã đóng" do trình duyệt tính theo giờ Việt Nam từ ngày ghi trong dữ liệu. Thứ tự các dịp ở trang chủ tính lúc build, nên chuyển mùa hoặc thêm món thì đưa web lên lại một lần. Từ trang quản trị, bấm Đăng là web được dựng lại và thứ tự tính lại (ADR-005).
 
 ### 5.3 Kiến trúc tầng, như Time Machine (lint chặn chiều ngược)
 
 ```
 app/ → features/ → shared/ → domain/
-app/ → data/ → content/ (JSON)                  sau này: data/ → D1
+app/ → data/ → content/ (JSON, lúc build lấy từ bản đã đăng ở trang quản trị)
 shared/config/brand.ts đọc brand/brand.json
 ```
 
@@ -291,7 +291,8 @@ personal-3d/
 ├─ brand/              brand.json, mau.css, logo/, chu/
 ├─ docs/               ke-hoach.md, adr/
 ├─ next.config.ts  open-next.config.ts  wrangler.jsonc  eslint.config.mjs
-├─ scripts/            thu nhỏ ảnh, tạo ảnh chia sẻ 1200 × 630, kiểm SEO
+├─ worker/             cửa vào và kho nội dung của trang quản trị
+├─ scripts/            lấy nội dung đã đăng, thu nhỏ ảnh, tạo ảnh chia sẻ 1200 × 630, kiểm SEO
 ├─ public/             ảnh đã thu nhỏ
 ├─ src/
 │  ├─ app/             địa chỉ trang, mỗi file vài dòng. (vi) và (en) cùng gọi _trang/
@@ -424,7 +425,7 @@ Không tốn công vào những thứ không còn tác dụng: Google đã [bỏ
 ### 5.7 Bảo mật và dữ liệu
 
 - Repo **đang công khai** và thư mục Drive **mở được bằng link**. Không để giá vốn, nhà cung cấp, thông tin khách ở hai nơi này.
-- Web không tài khoản, không lưu tên hay ảnh khách. Khách gửi ảnh thẳng trong Zalo.
+- Khách không cần tài khoản, web không lưu tên hay ảnh khách. Trang quản trị chỉ mở cho email của shop qua Cloudflare Access. Khách gửi ảnh thẳng trong Zalo.
 - Header bảo mật (CSP, HSTS, `nosniff`) có từ bản đầu, đặt trong `next.config.ts`. CSP phải cho phép mã nội tuyến vì trang là bản dựng sẵn, giống Time Machine. Khóa bí mật đặt bằng lệnh của Cloudflare, không vào git.
 
 ---
@@ -498,7 +499,7 @@ Số tốt nhất ghi lại vào dữ liệu của từng mẫu và sửa `brand
 | **Mở sớm cho Google** 💡 | khoảng 25/1 đến 30/1 | Đưa lên năm trang đã xong, có ảnh thật, chưa bán đèn: trang chủ, bảng tên, bài "tân gia nên tặng gì", cách đặt, liên hệ. Gửi sitemap | Đồng ý đưa lên, tên miền, link Zalo | Google đã đọc được các trang này |
 | **2. Đủ trang** | 5/1 đến 10/2, nghỉ Tết | Các trang còn lại ✅, thay ảnh, giá, số đo của 8 món, kiểm thử | In và chụp 8 món từ 5/1 đến 25/1, sau đó làm thử 5 đơn với người quen | Không còn món mẫu, không còn ảnh mượn |
 | **3. Mở bán** | chậm nhất 15/2 | Đưa bản đủ lên Cloudflare, đo tốc độ, soát danh sách SEO ở mục 5.6 | Link liên hệ, thông tin người bán, tên miền | 8 món đều có ảnh thật và số đo thật, gửi link vào Zalo hiện đúng ảnh, điểm tốc độ điện thoại từ 95 |
-| **4. Quản trị** | sau 8/3 | D1, R2, trang tự thêm món và dịp | Tự thêm một dịp | Thêm hàng không cần sửa code hay file |
+| **4. Quản trị** | làm sớm, từ 2/1 | Món, ảnh, dịp, thông tin shop, xem thử, đăng, quay lại bản cũ. Sổ đơn để sau | Bật cửa đăng nhập và nút đăng trên Cloudflare theo README, tự thêm một món | Thêm hàng không cần sửa code hay file |
 | **5. Mở rộng** | theo số liệu | Trang 20/10, 20/11 và Tết 2028 làm trước dịp hai đến ba tháng, tìm quà, đơn số lượng, thanh toán | Chọn theo nhu cầu thật | Có số trước và sau |
 
 **Nếu tới 15/2 vẫn chưa rõ quy định cho đèn:** web vẫn mở đúng hẹn với các món không có điện. Đầu trang vốn đã là món không có điện, đèn mở bán sau.
@@ -588,6 +589,7 @@ Phần này là đọc văn bản và tóm lại, **không phải ý kiến phá
 
 ### Nhật ký thay đổi
 
+- **Làm trang quản trị sớm (2/1/2027):** chủ shop muốn có trang quản trị ngay khi phần khách xem đã xong, không đợi sau 8/3, và chọn phần quản lý web trước, sổ đơn để sau. Nội dung và ảnh lưu trong một Durable Object thay cho D1 và R2, vì không phải tạo kho riêng và không đụng tới quyền của mã build. Bấm Đăng thì Cloudflare dựng lại web, trang khách vẫn là trang tĩnh. Ẩn một món thì bài gợi ý tự bỏ món đó, ảnh bìa tự đổi sang ảnh khác, build không còn dừng vì việc này. Lý do ở ADR-005, cách bật ở README.
 - **Mở bán với 8 món, dời mốc lên 15/2 (1/1/2027):** web chỉ hiện 8 món ghi ở `src/content/mo-ban.json`, món khác ẩn chứ không xóa. Địa chỉ của món và dịp đang ẩn chuyển hướng **tạm thời** về trang tất cả món, để lúc mở lại địa chỉ cũ chạy như trước. Bài viết hay ảnh bìa còn nhắc món ẩn thì build dừng. Trang tân gia, Tết, Valentine, 8/3, sinh nhật và hai bài gợi ý viết lại theo 8 món. Trang làm riêng và hai món móc khóa không còn nhắm từ khóa "in 3D theo yêu cầu" và "móc khóa chữ cái", địa chỉ giữ nguyên. Thêm khối người bán ở chân trang và trang Liên hệ, bản `production` thiếu tên, địa chỉ hoặc mã số thuế thì build dừng. Thêm chỗ cho ảnh đầu trang thật và hiệu ứng tên hiện trên ảnh món, cả hai chỉ nhận ảnh shop tự chụp. Chưa làm giỏ hàng, chưa bán đèn.
 - **Món bán chạy, trang đồ cưới và chính sách chính thức (30/12/2026):** chủ shop giao tự chọn món theo thị trường và tự chốt chính sách theo các web đã nghiên cứu. Thêm 18 món có ảnh bản in thật, bỏ thẻ quà viền hoa vì trùng với thẻ quà khắc tên (địa chỉ cũ chuyển hướng), thêm trang dịp `/chu-de/cuoi` và hai màu nhựa xanh men ngọc, hồng đất. Chính sách không còn là bản nháp: cọc 50% sau khi duyệt hình, phần còn lại trả sau khi xem ảnh món thật và trước khi gửi; sửa hình miễn phí 2 lần; hủy trước khi in thì hoàn đủ cọc; báo lỗi trong 7 ngày, khách chọn in lại hoặc hoàn tiền, shop chịu phí gửi hai chiều; bảo hành lỗi in 30 ngày; món không khắc tên được đổi trả trong 7 ngày; trả lời tin nhắn trong 24 giờ; hoàn tiền trong 7 ngày làm việc; giao 2 đến 5 ngày; hàng thất lạc thì in lại hoặc hoàn đủ. Các con số nằm ở `dieu-khoan.json`. Link kênh chat và tên miền chủ shop tự gắn sau.
 - **Đặt ngoài in thử (30/12/2026):** chủ shop chọn đặt xưởng hoặc hợp tác với người có máy in để thử trước, chưa tự in. Đợt một gồm thẻ quà, móc khóa, bảng tên cửa nhà và mặt tên chữ Phúc, đều hai màu và đổi màu một lần theo độ cao để máy một màu cũng in được. Tên nơi in và báo giá không ghi ở đây.

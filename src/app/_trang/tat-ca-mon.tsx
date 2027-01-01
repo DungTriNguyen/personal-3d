@@ -1,6 +1,6 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
 import type { NgonNgu } from "@/domain/ngon-ngu";
-import { getKho } from "@/data";
+import { getKho, type Kho } from "@/data";
 import { LocMon, TheMon } from "@/features/mon";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
@@ -18,13 +18,13 @@ export async function seo(nn: NgonNgu) {
   });
 }
 
-export async function Trang({ nn }: { nn: NgonNgu }) {
+export async function Trang({ nn, kho = getKho(nn) }: { nn: NgonNgu; kho?: Kho }) {
   const chu = chuTheo(nn);
   const buoc = [
     { ten: chu.chung.trangChu, href: "/" },
     { ten: chu.chung.tatCaMon, href: "/mon" },
   ];
-  const [ds, dip] = await Promise.all([getKho(nn).dsMon(), getKho(nn).dsDip()]);
+  const [ds, dip] = await Promise.all([kho.dsMon(), kho.dsDip()]);
   const nhanTruoc = [...ds].sort((a, b) => Number(b.trangThai === "nhan-dat") - Number(a.trangThai === "nhan-dat"));
   return (
     <div className="bien pt-3 pb-24">

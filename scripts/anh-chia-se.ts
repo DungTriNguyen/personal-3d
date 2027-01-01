@@ -6,31 +6,52 @@
 import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { chonBia } from "../src/domain/mon";
+import { monDangHien } from "../src/domain/mo-ban";
 
 const W = 1200;
 const H = 630;
 const RA = "public/og";
 
-type Anh = { tep: string; viTri?: string; dauTrang?: boolean };
+type Anh = { tep: string; loai: string; viTri?: string; dauTrang?: boolean };
+type Mon = { slug: string; ma: string; dip: string[]; anh: Anh[] };
+type Bai = { slug: string; anhBia: Anh; muc: { mon?: string[] }[]; khac?: { mon: string[] } };
 type Bang = Record<string, { ma: string; co: number[] }>;
 const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
 
 async function main() {
-  const [mon, dip, bai, bang, brand] = await Promise.all([
-    doc<{ slug: string; anh: Anh[] }[]>("src/content/mon.json"),
+  const [mon, moBan, dip, bai, bang, brand] = await Promise.all([
+    doc<Mon[]>("src/content/mon.json"),
+    doc<string[]>("src/content/mo-ban.json"),
     doc<{ slug: string; anhBia: Anh }[]>("src/content/chu-de.json"),
-    doc<{ slug: string; anhBia: Anh }[]>("src/content/goi-y.json"),
+    doc<Bai[]>("src/content/goi-y.json"),
     doc<Bang>("src/content/anh.json"),
     doc<{ colors: { hex: string }[] }>("brand/brand.json"),
   ]);
+  const hien = monDangHien(mon, moBan);
+  const anhHien = hien.flatMap((m) => m.anh);
+  const nhac = (b: Bai) => {
+    const slug = [...(b.khac?.mon ?? []), ...b.muc.flatMap((m) => m.mon ?? [])];
+    return slug.flatMap((s) => hien.filter((m) => m.slug === s));
+  };
   const viec: [string, Anh][] = [
-    // Cùng ảnh với đầu trang chủ: ảnh thật có ghi dauTrang, chưa có thì ảnh thẻ quà.
-    ["trang-chu", mon.flatMap((m) => m.anh).find((a) => a.dauTrang) ?? { tep: "the-qua-khac-ten-1" }],
-    ["cach-dat", { tep: "viec-in-lop" }],
-    ["lam-rieng", { tep: "lam-rieng-tuong" }],
+    // Cùng ảnh với đầu trang chủ (chonAnhDauTrang): ảnh thật có ghi dauTrang, chưa có thì ảnh thẻ quà, rồi món đầu tiên.
+    [
+      "trang-chu",
+      anhHien.find((a) => a.dauTrang) ?? hien.find((m) => m.slug === "the-qua-khac-ten")?.anh[0] ?? anhHien[0]!,
+    ],
+    ["cach-dat", { tep: "viec-in-lop", loai: "tam" }],
+    ["lam-rieng", { tep: "lam-rieng-tuong", loai: "tam" }],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),
-    ...dip.map((d): [string, Anh] => [`dip-${d.slug}`, d.anhBia]),
-    ...bai.map((b): [string, Anh] => [`goi-y-${b.slug}`, b.anhBia]),
+    ...dip.map((d): [string, Anh] => [
+      `dip-${d.slug}`,
+      chonBia(
+        d.anhBia,
+        hien.filter((m) => m.dip.includes(d.slug)),
+        hien,
+      ),
+    ]),
+    ...bai.map((b): [string, Anh] => [`goi-y-${b.slug}`, chonBia(b.anhBia, nhac(b), hien)]),
   ];
   await mkdir(RA, { recursive: true });
   const nen = brand.colors[0]!.hex;

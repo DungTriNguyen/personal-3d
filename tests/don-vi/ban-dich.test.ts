@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { thuongHieu } from "@/shared/config/brand";
 import { getKho } from "@/data";
-import { ghepBanDich } from "@/data/ban-dich";
+import { ghepBanDich } from "@/domain/ban-dich";
 import { TEN_KIEU } from "@/domain/tin-nhan";
 import { chuVi } from "@/shared/config/chu-giao-dien";
 import { chuEn } from "@/shared/config/chu-giao-dien.en";

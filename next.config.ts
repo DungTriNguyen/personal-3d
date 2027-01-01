@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: baoMat },
       { source: "/xem/:path*", headers: khongLenGoogle },
       { source: "/en/xem/:path*", headers: khongLenGoogle },
+      { source: "/quan-tri/:path*", headers: khongLenGoogle },
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },

@@ -24,3 +24,6 @@ next-env.d.ts
 
 # Ảnh chia sẻ tự tạo trước mỗi lần build
 /public/og/
+
+# Số bản nội dung đang chạy, scripts/noi-dung.ts ghi lúc build
+/public/phien-ban.json

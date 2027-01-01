@@ -19,8 +19,7 @@ export const seo = (nn: NgonNgu) => seoTrang("ve-chung-toi", getKho(nn), nn);
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const mon = await kho.dsMon();
-  const anhDau = chonAnhDauTrang(mon, MON_DAU)?.anh;
-  if (!anhDau) throw new Error(`Trang giới thiệu cần món ${MON_DAU}`);
+  const anhDau = chonAnhDauTrang(mon, MON_DAU)!.anh;
   const chu = chuTheo(nn);
   const t = chuTrangTheo(nn).veChungToi;
   const doan = "max-w-[60ch] text-[1.08rem]";
