@@ -78,10 +78,10 @@
       "Mặt nhựa trầy dần theo thời gian như mọi chiếc móc khóa"
     ],
     "seo": {
-      "tieuDe": "Móc khóa khắc tên, móc khóa chữ cái",
+      "tieuDe": "Móc khóa khắc tên hai màu",
       "moTa": "Móc khóa khắc tên hai màu, viền ôm theo dáng chữ, bằng nhựa PETG. Gõ tên xem thử, đặt từ một cái, đặt cả lớp thì gửi danh sách tên."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2027-01-01",
     "dip": ["sinh-nhat", "valentine", "tet", "8-3"],
     "trangThai": "nhan-dat",
     "gia": 55000,
@@ -1366,7 +1366,7 @@
   {
     "slug": "moc-khoa-chu-cai",
     "ma": "P3-31",
-    "ten": "Móc khóa chữ cái đầu",
+    "ten": "Móc khóa một chữ",
     "cauTa": "Một chữ cái đầu tên, hai lớp màu, viền trắng gọn quanh chữ.",
     "moTa": [
       "Chữ cao khoảng 3,5 cm, dày 5 mm nên cầm đầm tay và khó gãy. Màu chữ bạn chọn, viền giữ màu trắng cho nổi.",
@@ -1380,10 +1380,10 @@
       "Chữ Đ, Ơ, Ư làm được, dấu nằm liền với chữ"
     ],
     "seo": {
-      "tieuDe": "Móc khóa chữ cái đầu tên in 3D hai màu",
+      "tieuDe": "Móc khóa một chữ, hai lớp màu",
       "moTa": "Móc khóa một chữ cái đầu tên, in 3D hai lớp màu, cao khoảng 3,5 cm, khắc tên đầy đủ ở mặt sau. Đặt từ một cái, hợp mua cho cả lớp hay nhóm bạn."
     },
-    "capNhat": "2026-12-30",
+    "capNhat": "2027-01-01",
     "dip": ["sinh-nhat", "8-3"],
     "trangThai": "nhan-dat",
     "gia": 35000,

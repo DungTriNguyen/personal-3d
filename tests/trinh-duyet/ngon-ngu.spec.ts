@@ -27,7 +27,7 @@ test("đổi sang tiếng Anh rồi đổi lại vẫn ở đúng món, giữ ph
 
 test("đang xem tiếng Anh thì bấm link nào cũng vẫn là tiếng Anh", async ({ page }) => {
   await page.setViewportSize(maytinh);
-  for (const duong of ["/en", "/en/mon/hop-khac-ten", "/en/goi-y/tan-gia-nen-tang-gi", "/en/cach-dat"]) {
+  for (const duong of ["/en", "/en/mon/hop-nam-cham-khac-ten", "/en/goi-y/tan-gia-nen-tang-gi", "/en/cach-dat"]) {
     await page.goto(duong);
     const lac = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLAnchorElement>("a[href^='/']")]

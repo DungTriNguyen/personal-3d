@@ -1,13 +1,15 @@
 import type { NextConfig } from "next";
 // Phải import ở đầu tệp: import() bên trong hàm chạy khi Next.js đã thôi đọc được TypeScript.
-import { docBienBuild, TAM } from "./scripts/bien-build";
+import { docBienBuild, kiemNguoiBan, TAM } from "./scripts/bien-build";
 import { diaChiCu } from "./scripts/dia-chi-cu";
+import { nguoiBan } from "./src/shared/config/nguoi-ban";
 
 /**
  * SITE_URL và DEPLOY_ENV được đọc LÚC BUILD rồi ghi cứng vào trang (kế hoạch mục 5.2, ADR-001).
  * Kiểm ở đây, không kiểm trong code trang: kiểm trong code trang thì build vẫn xanh mà Worker trả lỗi 500.
  */
 const env = docBienBuild(process.env.NODE_ENV === "production" ? process.env : { ...TAM, ...process.env });
+kiemNguoiBan(nguoiBan, env.DEPLOY_ENV);
 
 const dev = process.env.NODE_ENV === "development";
 
@@ -53,7 +55,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },
-  // Địa chỉ cũ của món và dịp, ghi ở trường slugCu trong dữ liệu.
+  // Địa chỉ cũ ghi ở trường slugCu trong dữ liệu, và địa chỉ của món, dịp đang ẩn.
   redirects: async () => diaChiCu(),
 };
 

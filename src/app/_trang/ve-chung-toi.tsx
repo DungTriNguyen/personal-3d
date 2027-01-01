@@ -1,4 +1,5 @@
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import { chonAnhDauTrang } from "@/domain/mon";
 import { getKho } from "@/data";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
@@ -10,7 +11,7 @@ import { KhungDoc, MucDoc, YDoc } from "@/shared/ui/khung-doc";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
 
-/** Ảnh đầu trang: món thật có tên, cùng món với đầu trang chủ. */
+/** Ảnh đầu trang giống trang chủ: ảnh thật ghi dauTrang, chưa có thì ảnh món này. */
 const MON_DAU = "the-qua-khac-ten";
 
 export const seo = (nn: NgonNgu) => seoTrang("ve-chung-toi", getKho(nn), nn);
@@ -18,7 +19,7 @@ export const seo = (nn: NgonNgu) => seoTrang("ve-chung-toi", getKho(nn), nn);
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const mon = await kho.dsMon();
-  const anhDau = mon.find((m) => m.slug === MON_DAU)?.anh[0];
+  const anhDau = chonAnhDauTrang(mon, MON_DAU)?.anh;
   if (!anhDau) throw new Error(`Trang giới thiệu cần món ${MON_DAU}`);
   const chu = chuTheo(nn);
   const t = chuTrangTheo(nn).veChungToi;

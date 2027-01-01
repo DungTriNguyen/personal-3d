@@ -7,11 +7,11 @@ import { thuongHieu } from "./brand";
  */
 export const chuTrangVi = {
   trangChu: {
-    moTa: "Hộp trang sức, chân nến, bình hoa, bảng tên, móc khóa in 3D khắc tên. Gõ tên là thấy ngay kiểu chữ, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
+    moTa: "Thẻ quà, bảng tên, số nhà, bình hoa, hộp nam châm in 3D khắc tên. Gõ tên là thấy ngay kiểu chữ, nhắn shop qua Zalo hoặc Messenger, đặt từ một cái.",
   },
   tatCaMon: {
-    tieuDe: "Đồ in 3D khắc tên theo yêu cầu",
-    moTa: "Tất cả món khắc tên được: bảng tên, hộp trang sức, chân nến, bình hoa, móc khóa, chữ Phúc. Mỗi món có giá, cỡ, số ngày làm và ô gõ tên để xem thử.",
+    tieuDe: "Đồ in 3D khắc tên, đặt từ một cái",
+    moTa: "Tất cả món khắc tên được: bảng tên, số nhà, hộp nam châm, bình hoa, hoa tulip, thẻ quà, đánh dấu sách. Mỗi món có giá, cỡ, số ngày làm và ô gõ tên để xem thử.",
   },
   xem: {
     moTa: (ten: string) =>
@@ -81,7 +81,7 @@ export const chuTrangVi = {
     viec: { hoi: "Hỏi về một món", rieng: "Làm riêng", nhieu: "Đặt nhiều món giống nhau", loi: "Báo món bị lỗi" },
   },
   lamRieng: {
-    tieuDe: "In 3D theo yêu cầu",
+    tieuDe: "Làm riêng món khắc tên của bạn",
     moDau:
       "Món bạn cần chưa có trên web thì gửi shop một tấm ảnh hoặc hình phác tay. Shop dựng hình, báo giá, bạn đồng ý rồi máy mới chạy. Nhận từ một cái.",
     formDe: "Kể cho shop nghe",
@@ -125,7 +125,7 @@ export const chuTrangVi = {
   },
   veChungToi: {
     tieuDe: `Về ${thuongHieu.ten}`,
-    moDau: `${thuongHieu.ten} làm đồ in 3D có tên người nhận: thẻ quà, bảng tên, móc khóa, hộp, đồ để nến. Mỗi món làm cho đúng một người, nên shop chỉ in sau khi bạn đã xem hình và đồng ý.`,
+    moDau: `${thuongHieu.ten} làm đồ in 3D có tên người nhận: thẻ quà, bảng tên, số nhà, hộp, bình hoa. Mỗi món làm cho đúng một người, nên shop chỉ in sau khi bạn đã xem hình và đồng ý.`,
     tenDe: `Vì sao tên là ${thuongHieu.ten}`,
     lamDe: "Chữ được làm ra sao",
     lam: [
@@ -163,7 +163,7 @@ export const chuTrangVi = {
     khongDe: "Shop chưa làm",
     khong: [
       "Đồ đựng thức ăn và đồ chơi cho trẻ nhỏ.",
-      "Đèn cắm điện. Mẫu đèn trên web chưa nhận đặt.",
+      "Đèn và đồ cắm điện.",
       "Đồ chịu lực lớn hoặc chịu nóng, như phụ tùng xe, đế nồi.",
     ],
     nayDe: "Web đang ở bước nào",

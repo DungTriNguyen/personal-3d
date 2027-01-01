@@ -25,6 +25,7 @@ import {
   type NguonAnh,
 } from "@/domain/mon";
 import { xepDip } from "@/domain/lich";
+import { MON_TOI_THIEU, monDangHien, soMonCuaDip } from "@/domain/mo-ban";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
@@ -32,6 +33,7 @@ import dieuKhoan from "@/content/dieu-khoan.json";
 import goiY from "@/content/goi-y.json";
 import hoiDap from "@/content/hoi-dap.json";
 import mauNhua from "@/content/mau-nhua.json";
+import moBan from "@/content/mo-ban.json";
 import mon from "@/content/mon.json";
 import nguonAnh from "@/content/nguon-anh.json";
 import bangAnh from "@/content/anh.json";
@@ -44,11 +46,9 @@ import monEn from "@/content/en/mon.json";
 import nguonAnhEn from "@/content/en/nguon-anh.json";
 import { ghepBanDich } from "./ban-dich";
 
-/** Dịp có ít hơn chừng này món nhận đặt thì ẩn, để không có trang trống. */
-export const MON_TOI_THIEU = 3;
-
 /** Nơi duy nhất đọc dữ liệu. Sau này đổi sang D1 thì viết lại phần ruột, trang không phải sửa. */
 export interface Kho {
+  /** Món đang hiện trên web, theo thứ tự ở mo-ban.json. Món ẩn không hàm nào trả ra. */
   dsMon(): Promise<MonDayDu[]>;
   mon(slug: string): Promise<MonDayDu | null>;
   /** Dịp đủ món để hiện, dịp đang nhận và gần ngày đứng trước. */
@@ -64,7 +64,7 @@ export interface Kho {
 }
 
 export type DuLieuTho = Record<
-  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "goiY" | "nguonAnh",
+  "mon" | "moBan" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "goiY" | "nguonAnh",
   unknown
 >;
 
@@ -134,7 +134,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!t) throw new Error(`Thiếu ảnh ${a.tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
     return { ...a, ...t };
   };
-  const monDayDu = dsMon.map((m): MonDayDu => {
+  const tatCaMon = dsMon.map((m): MonDayDu => {
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có dịp ${d}`);
     return {
       ...m,
@@ -146,10 +146,23 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       anh: m.anh.map(anh),
     };
   });
+  const monDayDu = monDangHien(tatCaMon, z.array(z.string()).parse(tho.moBan));
+  if (tatCaMon.flatMap((m) => m.anh).filter((a) => a.dauTrang).length > 1)
+    throw new Error("Cả web chỉ một ảnh ghi dauTrang");
+  /** Ảnh bìa của tác giả mẫu phải thuộc một món đang hiện, vì trang nguồn mẫu chỉ ghi tên tác giả của món đang hiện. */
+  const anhBia = (noi: string, a: AnhMon): AnhDayDu => {
+    if (a.loai === "tac-gia" && !monDayDu.some((m) => m.anh.some((x) => x.tep === a.tep)))
+      throw new Error(`${noi}: ảnh bìa ${a.tep} không thuộc món nào đang hiện`);
+    return anh(a);
+  };
   const timMon = (noi: string, slug: string): MonDayDu => {
     const m = monDayDu.find((x) => x.slug === slug);
-    if (!m) throw new Error(`${noi}: không có món ${slug}`);
-    return m;
+    if (m) return m;
+    throw new Error(
+      tatCaMon.some((x) => x.slug === slug)
+        ? `${noi}: nhắc món ${slug} đang ẩn, sửa bài hoặc thêm mã món vào mo-ban.json`
+        : `${noi}: không có món ${slug}`,
+    );
   };
   const mucDayDu = (noi: string, muc: ChinhSach["muc"]): MucDayDu[] =>
     muc.map((x) => ({
@@ -167,7 +180,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     return {
       ...x,
       muc: mucDayDu(x.slug, x.muc),
-      anhBia: anh(x.anhBia),
+      anhBia: anhBia(x.slug, x.anhBia),
       khac: x.khac && { ...x.khac, mon: x.khac.mon.map((s) => timMon(x.slug, s)) },
     };
   });
@@ -176,12 +189,9 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       if (!dsMon.some((x) => x.slug === m && x.dip.includes(d.slug)))
         throw new Error(`Dịp ${d.slug}: món đứng đầu ${m} không có hoặc không thuộc dịp này`);
   const dipDayDu = dsDip
-    .map((d): DipDayDu => ({
-      ...d,
-      anhBia: anh(d.anhBia),
-      soMon: monDayDu.filter((m) => m.dip.includes(d.slug) && m.trangThai === "nhan-dat").length,
-    }))
-    .filter((d) => d.soMon >= MON_TOI_THIEU);
+    .map((d) => ({ ...d, soMon: soMonCuaDip(d.slug, monDayDu) }))
+    .filter((d) => d.soMon >= MON_TOI_THIEU)
+    .map((d): DipDayDu => ({ ...d, anhBia: anhBia(d.slug, d.anhBia) }));
 
   return {
     dsMon: async () => monDayDu,
@@ -204,7 +214,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   };
 }
 
-const thoVi = { mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
+const thoVi = { mon, moBan, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
 
 /** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
 const doc: Record<NgonNgu, () => DuLieuTho> = {

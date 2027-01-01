@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { laChuViet } from "./ngon-ngu";
 
 /** Kiểu và luật dữ liệu của món, dịp. Dữ liệu sai thì build dừng (kế hoạch mục 5.4). */
 
@@ -22,12 +23,44 @@ export type PhongKhac = (typeof PHONG_KHAC)[number];
  * tac-gia: ảnh bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. tam: ảnh minh họa.
  * Hai loại sau là ảnh của người khác, chỉ dùng cho món demo.
  */
-export const anhSchema = z.object({
-  tep: z.string().min(1),
-  ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
-  loai: z.enum(["that", "xem-thu", "tac-gia", "tam"]),
-  viTri: z.string().optional(),
-});
+const phanTram = z.number().min(0).max(100);
+
+/**
+ * Chỗ trống trên ảnh món thật để web đặt tên khách gõ vào. Bốn số đầu tính bằng phần trăm của ảnh,
+ * đo từ góc trên bên trái. Ảnh phải chụp món chưa có chữ ở chỗ đó, không thì hai cái tên chồng lên nhau.
+ */
+const choTenSchema = z
+  .object({
+    x: phanTram,
+    y: phanTram,
+    rong: phanTram.positive(),
+    cao: phanTram.positive(),
+    xoay: z.number().min(-45).max(45).default(0),
+    /** Màu chữ của món trong ảnh. */
+    mauChu: z.string().regex(/^#[0-9a-f]{6}$/),
+  })
+  .refine((c) => c.x + c.rong <= 100 && c.y + c.cao <= 100, "chỗ đặt tên tràn ra ngoài ảnh");
+export type ChoTen = z.infer<typeof choTenSchema>;
+
+export const anhSchema = z
+  .object({
+    tep: z.string().min(1),
+    ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
+    loai: z.enum(["that", "xem-thu", "tac-gia", "tam"]),
+    viTri: z.string().optional(),
+    /** Ảnh lớn đầu trang chủ, trang giới thiệu và ảnh chia sẻ của trang chủ. Cả web chỉ một ảnh. */
+    dauTrang: z.boolean().optional(),
+    /** Tên đọc được trên món trong ảnh. */
+    tenTrongAnh: z.string().min(1).optional(),
+    choTen: choTenSchema.optional(),
+  })
+  .superRefine((a, ctx) => {
+    const loi = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
+    if (a.dauTrang && a.loai !== "that") loi("dauTrang", "ảnh đầu trang phải là ảnh món shop đã in");
+    if (a.dauTrang && !laChuViet(a.tenTrongAnh ?? ""))
+      loi("tenTrongAnh", "ảnh đầu trang phải có tên tiếng Việt có dấu, ví dụ Bảo Châu");
+    if (a.choTen && a.loai !== "that") loi("choTen", "chỉ đặt tên lên ảnh món shop đã in");
+  });
 export type AnhMon = z.infer<typeof anhSchema>;
 
 export const seoSchema = z.object({
@@ -183,9 +216,23 @@ export const thongSoAnhSchema = z.object({
 export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
-export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
+export type AnhDayDu = AnhMon & ThongSoAnh;
 
 export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[] };
+
+/** Ảnh lớn đầu trang. Chưa có ảnh thật nào được đánh dấu thì lấy ảnh đầu của món dự phòng. */
+export function chonAnhDauTrang(
+  ds: readonly MonDayDu[],
+  duPhong: string,
+): { mon: MonDayDu; anh: AnhDayDu } | undefined {
+  const tim = (dung: (m: MonDayDu) => AnhDayDu | undefined) => {
+    for (const mon of ds) {
+      const anh = dung(mon);
+      if (anh) return { mon, anh };
+    }
+  };
+  return tim((m) => m.anh.find((a) => a.dauTrang)) ?? tim((m) => (m.slug === duPhong ? m.anh[0] : undefined));
+}
 
 /** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
 export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(

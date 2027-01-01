@@ -4,21 +4,21 @@ import { expect, test } from "@playwright/test";
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
 test("lưu hai món, sửa số lượng, gửi shop một lời nhắn", async ({ page }) => {
-  await page.goto("/mon/hop-khac-ten?ten=Nh%C3%A0%20An", { waitUntil: "networkidle" });
+  await page.goto("/mon/hop-nam-cham-khac-ten?ten=Nh%C3%A0%20An", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Lưu vào danh sách" }).click();
   await expect(page.locator("main")).toContainText("Danh sách của bạn có 1 món");
-  await page.goto("/mon/moc-khoa-ten?ten=An&sl=3", { waitUntil: "networkidle" });
+  await page.goto("/mon/the-qua-khac-ten?ten=An&sl=3", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Lưu vào danh sách" }).click();
   await page.getByRole("link", { name: "Xem danh sách" }).click();
 
   await expect(page).toHaveURL(/\/danh-sach$/);
-  const dong = page.locator("main li").filter({ hasText: "Hộp trang sức nắp Kumiko" });
+  const dong = page.locator("main li").filter({ hasText: "Hộp nam châm khắc tên" });
   await dong.getByRole("button", { name: "Thêm một" }).click();
-  await expect(page.locator("main")).toContainText("1.205.000đ");
+  await expect(page.locator("main")).toContainText("775.000đ");
   await page.getByRole("button", { name: "Gửi shop cả 2 món" }).click();
   const loi = page.getByRole("dialog").getByRole("textbox");
-  await expect(loi).toHaveValue(/1\. Hộp trang sức nắp Kumiko \(P3-07\)\nChữ: Nhà An\. .*số lượng 2/);
-  await expect(loi).toHaveValue(/2\. Móc khóa khắc tên \(P3-08\)/);
+  await expect(loi).toHaveValue(/1\. Hộp nam châm khắc tên \(P3-27\)\nChữ: Nhà An\. .*số lượng 2/);
+  await expect(loi).toHaveValue(/2\. Thẻ quà khắc tên \(P3-24\)/);
   await page.keyboard.press("Escape");
 
   await page.reload();
@@ -35,8 +35,8 @@ test("danh sách có món thì không tràn ngang và đạt tiếp cận ở 36
     chon: { chu, kieu, mau, soLuong },
   });
   const ds = [
-    mon("chu-phuc-khac-ten", "Gia đình Nguyễn Hoàng Phương Uyên", "noi", "do-vang", 99),
-    mon("moc-khoa-ten", "", "noi", "trang-nga", 1),
+    mon("bang-ten-cua-nha", "Gia đình Nguyễn Hoàng Phương Uyên", "noi", "trang-nga", 99),
+    mon("the-qua-khac-ten", "", "noi", "trang-nga", 1),
   ];
   await page.addInitScript((x) => localStorage.setItem("p3-danh-sach", x), JSON.stringify(ds));
   await page.setViewportSize({ width: 360, height: 640 });
@@ -61,7 +61,7 @@ test("món shop không còn nhận thì khách dọn được khỏi danh sách"
       "p3-danh-sach",
       JSON.stringify([
         { slug: "mon-cu", chon },
-        { slug: "moc-khoa-ten", chon },
+        { slug: "the-qua-khac-ten", chon },
       ]),
     );
   });
@@ -73,6 +73,16 @@ test("món shop không còn nhận thì khách dọn được khỏi danh sách"
   await expect(page.getByRole("button", { name: "Gửi shop món này" })).toBeVisible();
   const con = await page.evaluate(() => localStorage.getItem("p3-danh-sach"));
   expect(con).not.toContain("mon-cu");
+});
+
+test("chân trang và trang Liên hệ có khối người bán", async ({ page }) => {
+  await page.goto("/lien-he");
+  for (const cho of ["main", "footer"]) {
+    const khoi = page.locator(cho);
+    await expect(khoi.getByRole("heading", { name: "Người bán" })).toBeVisible();
+    for (const muc of ["Tên", "Địa chỉ", "Mã số thuế"])
+      await expect(khoi.locator("dt", { hasText: new RegExp(`^${muc}$`) })).toHaveCount(1);
+  }
 });
 
 test("trang làm riêng ghép các ô thành lời nhắn", async ({ page }) => {
@@ -91,11 +101,11 @@ test("trang làm riêng ghép các ô thành lời nhắn", async ({ page }) => 
 
 test("chọn lời chúc thì mang câu đó sang trang món", async ({ page }) => {
   await page.goto("/goi-y/loi-chuc-tan-gia", { waitUntil: "networkidle" });
-  await page.getByRole("radio", { name: "Hộp trang sức nắp Kumiko" }).check();
+  await page.getByRole("radio", { name: "Hộp nam châm khắc tên" }).check();
   await page.getByRole("radio", { name: "Nhà là nơi để về" }).check();
   await expect(page.getByLabel("Hoặc gõ câu của bạn")).toHaveValue("Nhà là nơi để về");
   await page.getByRole("link", { name: "Mở món với câu này" }).click();
-  await expect(page.getByLabel("Tên ở mặt trước hộp")).toHaveValue("Nhà là nơi để về");
+  await expect(page.getByLabel("Tên trên nắp hộp")).toHaveValue("Nhà là nơi để về");
 });
 
 test.describe("tắt JavaScript", () => {

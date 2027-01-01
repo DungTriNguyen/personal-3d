@@ -11,7 +11,7 @@ const W = 1200;
 const H = 630;
 const RA = "public/og";
 
-type Anh = { tep: string; viTri?: string };
+type Anh = { tep: string; viTri?: string; dauTrang?: boolean };
 type Bang = Record<string, { ma: string; co: number[] }>;
 const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
 
@@ -24,7 +24,8 @@ async function main() {
     doc<{ colors: { hex: string }[] }>("brand/brand.json"),
   ]);
   const viec: [string, Anh][] = [
-    ["trang-chu", { tep: "the-qua-khac-ten-1" }],
+    // Cùng ảnh với đầu trang chủ: ảnh thật có ghi dauTrang, chưa có thì ảnh thẻ quà.
+    ["trang-chu", mon.flatMap((m) => m.anh).find((a) => a.dauTrang) ?? { tep: "the-qua-khac-ten-1" }],
     ["cach-dat", { tep: "viec-in-lop" }],
     ["lam-rieng", { tep: "lam-rieng-tuong" }],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),

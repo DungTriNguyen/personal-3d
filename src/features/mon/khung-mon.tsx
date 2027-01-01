@@ -9,7 +9,7 @@ import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
-import { TenMau, useVuaMon } from "@/features/thu-chu";
+import { TenMau, TenTrenAnh, useVuaMon } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonMau } from "@/shared/ui/chon-mau";
@@ -71,9 +71,15 @@ export function KhungMon({ mon, dau, anh, than }: Props) {
       <div className="khung-mon-tin">
         <div className="khung-mon-dau">{dau}</div>
         <form className="khung-mon-chon" onSubmit={gui} noValidate>
-          <div ref={hinh}>
+          {/* Khung nằm sát ô gõ là khung được cuộn vào tầm mắt khi bàn phím mở: có ảnh món thật thì là ảnh. */}
+          <div ref={mon.anhTen ? undefined : hinh}>
             <TenMau chu={hien} mau={mau} phong={mauHien.phong} rongEm={mauHien.rongEm} />
           </div>
+          {mon.anhTen && (
+            <div ref={hinh}>
+              <TenTrenAnh chu={hien} phong={mauHien.phong} rongEm={mauHien.rongEm} anh={mon.anhTen} />
+            </div>
+          )}
           <label className="grid gap-2 text-[.95rem] font-semibold">
             {mon.khac.nhan}
             <input

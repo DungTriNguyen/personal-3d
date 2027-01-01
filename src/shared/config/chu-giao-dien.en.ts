@@ -30,12 +30,11 @@ export const chuEn: Chu = {
   },
   trangChu: {
     tieuDe: "3D printed gifts with your name on them",
-    ta: "Gift tags, name plates, keychains, candle holders. Send a name, approve our drawing, then we print.",
+    ta: "Gift tags, name plates, boxes, vases. Send a name, approve our drawing, then we print.",
     oTen: "Type a name to see the lettering",
     khacLenMon: (mon) => `See the ${mon.toLowerCase()}`,
     baKieu: "How the letters are made",
-    baKieuTa:
-      "Each item suits one style. The first two photos show real prints by the model designers, the lamp is a sample photo.",
+    baKieuTa: "Each item suits one style, and its page says which ones we can do.",
     dangNhan: "Open for orders",
     xemCa: (n) => `See all ${n} items`,
     choDip: "What is the occasion?",
@@ -63,7 +62,7 @@ export const chuEn: Chu = {
     nhuaCot: ["Type", "Good for", "Softens at", "Keep in mind"],
     nhuaBang: [
       ["PLA", "Desk items, name plates, figures", "about 60°C", "Keep indoors, avoid a closed car at midday"],
-      ["PETG", "Keychains, planters, porch items", "about 80°C", "Handles water, slightly glossy"],
+      ["PETG", "House numbers, door plates, porch items", "about 80°C", "Handles water, slightly glossy"],
       ["Wood-filled PLA", "Boxes, bookends, name plates", "about 60°C", "Rough to the touch, grain differs each print"],
     ],
     hoiDap: "Questions people ask before ordering",
@@ -72,8 +71,11 @@ export const chuEn: Chu = {
     anhTuong: "Hand holding a small white statue",
   },
   kieuKhac: {
-    chim: { ten: "Engraved", ta: "V-shaped grooves, 2 mm deep. Suits boxes, name plates and tealight holders." },
-    noi: { ten: "Raised", ta: "Letters stand out and you can feel them. Suits keychains, pen holders and coasters." },
+    chim: { ten: "Engraved", ta: "V-shaped grooves, 2 mm deep. Suits boxes and desk name plates." },
+    noi: {
+      ten: "Raised",
+      ta: "Letters stand out and you can feel them. Suits gift tags, house numbers and door plates.",
+    },
     "xuyen-sang": {
       ten: "Glow-through",
       ta: "Thick and thin areas in the wall. The letters show when light comes through.",
@@ -206,11 +208,18 @@ export const chuEn: Chu = {
     thuLai: "Reload",
   },
   chan: {
-    gioiThieu: "3D printed lamps and objects with room for your name. Made one at a time, delivered across Vietnam.",
+    gioiThieu: "3D printed objects with room for your name. Made one at a time, delivered across Vietnam.",
     mon: "Items",
     dip: "Occasions",
     datHang: "Ordering",
     goiY: "Guides",
     nhan: "Message us",
+  },
+  nguoiBan: {
+    de: "Seller",
+    ten: "Name",
+    diaChi: "Address",
+    maSoThue: "Tax code",
+    chuaCo: "To be added",
   },
 };

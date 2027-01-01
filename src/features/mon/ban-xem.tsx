@@ -7,7 +7,7 @@ import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
-import { TenMau, useVuaMon } from "@/features/thu-chu";
+import { TenMau, TenTrenAnh, useVuaMon } from "@/features/thu-chu";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { useLuaChon } from "./dung-chon";
@@ -35,7 +35,7 @@ export function BanXem({ mon, anh }: { mon: MonGon; anh: ReactNode }) {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
       <div className="grid gap-3">
         <TenMau chu={hien} mau={mau} phong={phong} rongEm={rongEm} className="tran-le aspect-[5/2]" />
-        {anh}
+        {mon.anhTen ? <TenTrenAnh chu={hien} phong={phong} rongEm={rongEm} anh={mon.anhTen} /> : anh}
       </div>
       <div className="grid gap-6">
         <h2 className="text-[2rem] leading-tight break-words">

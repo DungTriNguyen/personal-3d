@@ -4,11 +4,11 @@ import { thuongHieu } from "./brand";
 /** Bản tiếng Anh của chu-trang.ts. */
 export const chuTrangEn: ChuTrang = {
   trangChu: {
-    moTa: "Jewellery boxes, tealight holders, vases, name plates and keychains, 3D printed with a name. Type it, see the lettering, message us to order one.",
+    moTa: "Gift tags, name plates, house numbers, vases and boxes, 3D printed with a name. Type it, see the lettering, message us to order one.",
   },
   tatCaMon: {
     tieuDe: "Personalised 3D printed gifts",
-    moTa: "Every item we can put a name on: name plates, jewellery boxes, tealight holders, vases, keychains. Each has a price, size, lead time and a lettering preview.",
+    moTa: "Every item we can put a name on: name plates, house numbers, boxes, vases, tulips, gift tags, bookmarks. With prices, lead times and a preview.",
   },
   xem: {
     moTa: (ten) =>
@@ -87,7 +87,7 @@ export const chuTrangEn: ChuTrang = {
     },
   },
   lamRieng: {
-    tieuDe: "Custom 3D printing",
+    tieuDe: "Your own item, with your name on it",
     moDau:
       "If the item you need is not on the site, send us a photo or a hand sketch. We model it and quote a price, and print only after you agree. One piece is fine.",
     formDe: "Tell us about it",
@@ -131,7 +131,7 @@ export const chuTrangEn: ChuTrang = {
   },
   veChungToi: {
     tieuDe: `About ${thuongHieu.ten}`,
-    moDau: `${thuongHieu.ten} makes 3D printed things with a person's name on them: gift tags, name plates, keychains, boxes and candle holders. Each piece is for one person, so we only print after you have seen the drawing and said yes.`,
+    moDau: `${thuongHieu.ten} makes 3D printed things with a person's name on them: gift tags, name plates, house numbers, boxes and vases. Each piece is for one person, so we only print after you have seen the drawing and said yes.`,
     tenDe: `Why the name ${thuongHieu.ten}`,
     lamDe: "How the letters are made",
     lam: [
@@ -169,7 +169,7 @@ export const chuTrangEn: ChuTrang = {
     khongDe: "What we do not make yet",
     khong: [
       "Food containers and toys for small children.",
-      "Plug-in lamps. The lamp shown here is not open for orders.",
+      "Lamps and anything that plugs in.",
       "Parts that carry heavy loads or heat, such as car parts or pot stands.",
     ],
     nayDe: "Where the site is now",

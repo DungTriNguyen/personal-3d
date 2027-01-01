@@ -7,6 +7,7 @@ import { lienHe } from "@/shared/config/lien-he";
 import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NguoiBan } from "@/shared/ui/nguoi-ban";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-chu hover:underline lg:min-h-9";
@@ -14,7 +15,7 @@ const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover
 const DE = "mb-2 font-b text-base font-semibold tracking-normal text-chu";
 
 /** Chân trang chỉ dẫn tới vài món đầu, còn lại xem ở trang tất cả món. */
-const SO_MON = 7;
+const SO_MON = 8;
 
 type Muc = { ten: string; href: string };
 type Trang = { slug: string; ten: string };
@@ -47,6 +48,8 @@ export function ChanTrang({ nn, mon, dip, bai, chinhSach }: Props) {
         <div className="col-span-2 lg:col-span-1">
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
+          <h2 className={`${DE} mt-7`}>{chu.nguoiBan.de}</h2>
+          <NguoiBan nn={nn} className="max-w-[40ch]" />
         </div>
         <Cot de={chu.chan.mon} ds={[...toi("/mon", mon.slice(0, SO_MON)), { ten: chu.chung.tatCaMon, href: "/mon" }]} />
         <Cot de={chu.chan.dip} ds={toi("/chu-de", dip)} />

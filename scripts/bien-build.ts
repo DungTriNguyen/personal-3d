@@ -1,3 +1,5 @@
+import { thieuNguoiBan, type NguoiBan } from "../src/domain/nguoi-ban";
+
 /** Biến đọc lúc build. Luật ở ADR-002: bản của `main` thiếu biến thì dừng, không tự lấy tên miền mặc định. */
 type BienBuild = { SITE_URL: string; DEPLOY_ENV: "production" | "preview" };
 
@@ -29,4 +31,11 @@ export function docBienBuild(env: Record<string, string | undefined>): BienBuild
     throw new Error("Bản production phải có SITE_URL bắt đầu bằng https://");
   }
   return { SITE_URL, DEPLOY_ENV };
+}
+
+/** Web thật phải ghi rõ ai bán. Bản thử thì để trống được. */
+export function kiemNguoiBan(nguoiBan: NguoiBan, moiTruong: BienBuild["DEPLOY_ENV"]): void {
+  const thieu = thieuNguoiBan(nguoiBan);
+  if (moiTruong === "production" && thieu.length)
+    throw new Error(`Bản production cần đủ thông tin người bán ở src/shared/config/nguoi-ban.ts: ${thieu.join(", ")}`);
 }

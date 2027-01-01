@@ -5,7 +5,7 @@
     "cauTa": "A new home, with the names of the people in it.",
     "moDau": [
       "Housewarming gifts tend to repeat: glasses, bowls, pictures for the wall. A gift with a name on it cannot, because only one home has it. Type the family's name, see the lettering, then message us.",
-      "Not sure what they like? Pick something they will use every day: a coaster set, a self-watering planter, a box for small things. Wood brown and ivory suit most homes."
+      "Not sure what they like? Pick something every home needs: a house number or a door name plate. Ask about the colour of the door or wall first, so the letters stand out."
     ],
     "goiY": [
       {
@@ -19,10 +19,10 @@
     ],
     "seo": {
       "tieuDe": "Personalised housewarming gifts, 3D printed",
-      "moTa": "Housewarming gifts engraved with a name, house number or family name: Kumiko box, lotus tealight holder, coaster set. Preview the name, then message us."
+      "moTa": "Housewarming gifts with a name on them: raised house numbers, a door name plate, a vase with a message, a magnetic box. Preview the name, then message us."
     },
     "anhBia": {
-      "ta": "Square white box with a black Kumiko lattice lid on a dark wooden table"
+      "ta": "Silver house number 64 standing off a red brick wall under a porch light"
     }
   },
   "tet": {
@@ -30,33 +30,33 @@
     "tieuDe": "Tet gifts with the family's name",
     "cauTa": "Tet, the Lunar New Year, falls on 6 February 2027.",
     "moDau": [
-      "Red lanterns and the character for good fortune go up in homes all over Vietnam for Tet. Add a family name and yours belongs to one home only, ready to hang again next year.",
+      "Tet gift baskets tend to look alike. Tie on a tag with the person's name, or give a door plate with the family name, and it belongs to one home only.",
       "Couriers close early before Tet, so we only take orders until the date above. Order early and there is still time to adjust the approval image."
     ],
     "goiY": [
       {
         "de": "For parents and grandparents",
-        "ta": "A good fortune charm with the family name on the back, or a jewellery box with a name on the lid. Neither needs a power socket."
+        "ta": "A door plate with the family name, or a magnetic box with their name for small things and lucky money envelopes."
       },
       {
         "de": "For colleagues and clients",
-        "ta": "A desk name plate or a name keychain, one name each. For larger orders, just send us the list of names."
+        "ta": "A desk name plate, or a name tag tied to the gift basket. One name each. For larger orders, just send us the list of names."
       }
     ],
     "seo": {
-      "tieuDe": "Personalised Tet gifts and good fortune charms",
-      "moTa": "Good fortune charm, red lantern and jewellery box engraved with a family name for Tet, the Lunar New Year. Preview the name and order in time for delivery."
+      "tieuDe": "Tet gifts with a family name, plates and gift tags",
+      "moTa": "Name tags for Tet gift baskets, a door plate with the family name, a magnetic box, a desk name plate. Preview the name and order in time for delivery."
     },
     "anhBia": {
-      "ta": "Red round disc with a bronze good fortune character, hanging from a loop"
+      "ta": "Five black boxes with white names on the lids, on a wooden table"
     }
   },
   "valentine": {
     "ten": "Valentine's Day",
-    "tieuDe": "Heart boxes and keychains with both your names",
+    "tieuDe": "Heart vases and tulips with both your names",
     "cauTa": "Sunday 14 February.",
     "moDau": [
-      "These are single items that take two names for Valentine's Day: heart boxes, a heart tealight holder, keychains. We make each one to order and do not sell ready-packed gift sets. Type both names into any item to see how they fit.",
+      "These are single items with a name on them for Valentine's Day: a heart vase with a message, a tulip with a name on the leaf, a name tag for your own gift box. We make each one to order and do not sell ready-packed gift sets. Type both names into any item to see how they fit.",
       "This year 14 February comes the week after Tet, when the workshop and the couriers take a few days off. Message us before Tet to be safe."
     ],
     "goiY": [
@@ -66,11 +66,11 @@
       }
     ],
     "seo": {
-      "tieuDe": "Heart boxes with two names for Valentine's Day",
-      "moTa": "Heart box, heart tealight holder or keychain with two names, made one at a time for Valentine's Day. Preview the names, approve the image, then we print."
+      "tieuDe": "Heart vase with a message for Valentine's Day",
+      "moTa": "Heart vase with a message, tulip with a name or a name tag, made one at a time for Valentine's Day. Preview the names, approve the image, then we print."
     },
     "anhBia": {
-      "ta": "Lattice heart tealight holder glowing yellow in a dark room"
+      "ta": "Red heart frame with a white flower tube on a wooden table"
     }
   },
   "8-3": {
@@ -84,7 +84,7 @@
     "goiY": [
       {
         "de": "For your mum",
-        "ta": "A vase with a short message, or a jewellery box with her name for rings and earrings."
+        "ta": "A vase with a short message, or a tulip with her name. If you buy the flowers or the gift elsewhere, tie on a tag with her name."
       },
       {
         "de": "For a teacher or a colleague",
@@ -93,7 +93,7 @@
     ],
     "seo": {
       "tieuDe": "Tulips and vases with her name for 8 March",
-      "moTa": "A tulip, a vase with a message, a jewellery box or a desk name plate with her name for Women's Day. Order single items and preview the name first."
+      "moTa": "A tulip, a vase with a message, a gift tag or a desk name plate with her name for Women's Day. Order single items and preview the name first."
     },
     "anhBia": {
       "ta": "A red tulip with green leaves held against a grey wall"
@@ -104,21 +104,21 @@
     "tieuDe": "Small birthday items with a name on them",
     "cauTa": "With the name of the person you give it to.",
     "moDau": [
-      "These are single items with the person's name, from one piece up, not ready-packed gift sets. Keychains, bookmarks and cake toppers are the quickest to make if the birthday is close.",
+      "These are single items with the person's name, from one piece up, not ready-packed gift sets. Gift tags and bookmarks are the quickest to make if the birthday is close.",
       "To add the birth date, type it on the same line and see if it fits. The preview tells you straight away when the text is too long."
     ],
     "goiY": [
       {
         "de": "Less than a week to go",
-        "ta": "Pick a name keychain or a bookmark and tell us the date you need it. We will say yes or no before you pay anything."
+        "ta": "Pick a gift tag or a bookmark and tell us the date you need it. We will say yes or no before you pay anything."
       }
     ],
     "seo": {
-      "tieuDe": "Name keychains, clickers and birthday cake toppers",
-      "moTa": "Name keychain, keyboard-switch clicker, cake topper or bookmark with a birthday name on it. Order single items, preview the name, ask when it can arrive."
+      "tieuDe": "Bookmarks, vases and boxes with a birthday name",
+      "moTa": "Bookmark cut from a name, vase with a message, gift tag or magnetic box for a birthday. Order single items, preview the name, ask when it can arrive."
     },
     "anhBia": {
-      "ta": "Eight two-colour name keychains with metal rings on black leather"
+      "ta": "Red bookmark cut in the shape of letters on an open book"
     }
   },
   "cuoi": {
