@@ -11,7 +11,9 @@ export const dieuKhoanSchema = z.object({
   traLoiGio: z.number().int().positive(),
   /** Ngày làm việc. */
   hoanTienNgay: z.number().int().positive(),
-  giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
+  giaoHangNgay: z
+    .tuple([z.number().int().positive(), z.number().int().positive()])
+    .refine(([it, nhieu]) => it <= nhieu, { message: "Số ngày giao bị ngược", path: [1] }),
 });
 export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;
 

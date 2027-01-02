@@ -2,11 +2,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Tên Worker không mang tên thương hiệu, vì tên còn có thể đổi.
   "name": "personal-3d",
-  "main": ".open-next/worker.js",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
+  // Kho nội dung của trang quản trị (ADR-005). Tự được tạo lúc đưa Worker lên.
+  "durable_objects": { "bindings": [{ "name": "KHO", "class_name": "KhoNoiDung" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["KhoNoiDung"] }],
+  // Biến đặt tay trên Cloudflare không bị xóa mỗi lần đưa web lên.
+  "keep_vars": true,
   // Địa chỉ xem thử https://personal-3d.<tên tài khoản>.workers.dev, đã chặn Google.
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,

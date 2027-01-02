@@ -28,6 +28,10 @@ src/app → src/data → src/content/*.json
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `thu-chu` và `trang-chu` là phần riêng của thương hiệu, còn lại dùng chung được.
 - `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
+- `worker/`: cửa vào và kho nội dung của trang quản trị (ADR-005). Chạy ngoài Next.js, chỉ cất và trả dữ liệu, không tính toán nặng. Lệnh nào cũng phải qua `vaoCua`, lệnh ghi phải qua `cungNguon`.
+- **Trang quản trị** ở `src/features/quan-tri/`, chỉ có tiếng Việt, luôn `noindex`. Luật kiểm món và dịp dùng chung `domain/soat.ts` với lúc build, không viết luật riêng cho màn hình.
+- **Nội dung gốc:** build có biến `NGUON_NOI_DUNG` thì `scripts/noi-dung.ts` ghi đè món, dịp, màu, con số và `cua-hang.json` bằng bản đã đăng. Thêm trường mới vào dữ liệu thì phải có giá trị mặc định, nếu không bản đã đăng cũ sẽ làm build dừng.
+- Trang quản trị dùng `chu-theo.ts` trên trình duyệt. Trang khách thì không, vì sẽ tải chữ của cả hai thứ tiếng, `tests/don-vi/goi-web.test.ts` canh việc này.
 - **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
 - Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.

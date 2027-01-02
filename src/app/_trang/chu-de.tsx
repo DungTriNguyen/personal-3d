@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { dipLenGoogle } from "@/domain/len-google";
 import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
-import { getKho } from "@/data";
+import { getKho, type Kho } from "@/data";
 import { LichDip } from "@/features/chu-de";
 import { LuoiMon } from "@/features/mon";
 import { chuTheo } from "@/shared/config/chu-theo";
@@ -25,8 +25,7 @@ export async function seo(nn: NgonNgu, slug: string) {
   });
 }
 
-export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
-  const kho = getKho(nn);
+export async function Trang({ nn, slug, kho = getKho(nn) }: { nn: NgonNgu; slug: string; kho?: Kho }) {
   const chu = chuTheo(nn);
   const dip = await kho.dip(slug);
   if (!dip) notFound();

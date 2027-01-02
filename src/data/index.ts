@@ -9,8 +9,10 @@ import {
   type ChinhSachDayDu,
   type MucDayDu,
 } from "@/domain/bai-viet";
+import { ghepBanDich } from "@/domain/ban-dich";
 import { dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
 import {
+  chonBia,
   dipSchema,
   mauNhuaSchema,
   monSchema,
@@ -23,10 +25,12 @@ import {
   type Mon,
   type MonDayDu,
   type NguonAnh,
+  type ThongSoAnh,
 } from "@/domain/mon";
 import { xepDip } from "@/domain/lich";
 import { MON_TOI_THIEU, monDangHien, soMonCuaDip } from "@/domain/mo-ban";
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import type { NoiDung } from "@/domain/noi-dung";
 import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
@@ -44,9 +48,8 @@ import hoiDapEn from "@/content/en/hoi-dap.json";
 import mauNhuaEn from "@/content/en/mau-nhua.json";
 import monEn from "@/content/en/mon.json";
 import nguonAnhEn from "@/content/en/nguon-anh.json";
-import { ghepBanDich } from "./ban-dich";
 
-/** Nơi duy nhất đọc dữ liệu. Sau này đổi sang D1 thì viết lại phần ruột, trang không phải sửa. */
+/** Nơi duy nhất đọc dữ liệu. Các tệp JSON có thể vừa được scripts/noi-dung.ts ghi lại từ bản đã đăng. */
 export interface Kho {
   /** Món đang hiện trên web, theo thứ tự ở mo-ban.json. Món ẩn không hàm nào trả ra. */
   dsMon(): Promise<MonDayDu[]>;
@@ -134,64 +137,65 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!t) throw new Error(`Thiếu ảnh ${a.tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
     return { ...a, ...t };
   };
+  const hien = z.array(z.string()).parse(tho.moBan);
   const tatCaMon = dsMon.map((m): MonDayDu => {
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có dịp ${d}`);
+    const cacMau = m.mau.map((id) => {
+      const x = mau.get(id);
+      if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
+      return x;
+    });
+    const conHang = cacMau.filter((x) => x.conHang);
+    // Món đang ẩn hết màu thì thôi, món đang hiện mà không còn màu nào để chọn thì phải ẩn đi.
+    if (!conHang.length && hien.includes(m.ma))
+      throw new Error(`Món ${m.ten} hết cả màu nhựa, ẩn món này hoặc chọn thêm màu còn nhựa`);
     return {
       ...m,
-      mau: m.mau.map((id) => {
-        const x = mau.get(id);
-        if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
-        return x;
-      }),
+      mau: conHang.length ? conHang : cacMau,
       anh: m.anh.map(anh),
     };
   });
-  const monDayDu = monDangHien(tatCaMon, z.array(z.string()).parse(tho.moBan));
+  const monDayDu = monDangHien(tatCaMon, hien);
   if (tatCaMon.flatMap((m) => m.anh).filter((a) => a.dauTrang).length > 1)
     throw new Error("Cả web chỉ một ảnh ghi dauTrang");
-  /** Ảnh bìa của tác giả mẫu phải thuộc một món đang hiện, vì trang nguồn mẫu chỉ ghi tên tác giả của món đang hiện. */
-  const anhBia = (noi: string, a: AnhMon): AnhDayDu => {
-    if (a.loai === "tac-gia" && !monDayDu.some((m) => m.anh.some((x) => x.tep === a.tep)))
-      throw new Error(`${noi}: ảnh bìa ${a.tep} không thuộc món nào đang hiện`);
-    return anh(a);
-  };
-  const timMon = (noi: string, slug: string): MonDayDu => {
-    const m = monDayDu.find((x) => x.slug === slug);
-    if (m) return m;
-    throw new Error(
-      tatCaMon.some((x) => x.slug === slug)
-        ? `${noi}: nhắc món ${slug} đang ẩn, sửa bài hoặc thêm mã món vào mo-ban.json`
-        : `${noi}: không có món ${slug}`,
-    );
-  };
+  /** Bài viết nhắc tới món đang ẩn thì bỏ món đó ra khỏi bài, để shop ẩn món nào cũng đăng được. */
+  const monTrongBai = (noi: string, slug: readonly string[]): MonDayDu[] =>
+    slug.flatMap((s) => {
+      if (!tatCaMon.some((x) => x.slug === s)) throw new Error(`${noi}: không có món ${s}`);
+      return monDayDu.filter((x) => x.slug === s);
+    });
+  /** Mục theo khoảng giá: món đổi giá ra ngoài khoảng thì thôi không xếp vào mục đó. */
   const mucDayDu = (noi: string, muc: ChinhSach["muc"]): MucDayDu[] =>
     muc.map((x) => ({
       ...x,
-      mon: x.mon.map((s) => {
-        const m = timMon(noi, s);
-        if (x.gia && (m.gia < x.gia[0] || m.gia > x.gia[1]))
-          throw new Error(`${noi}: món ${s} giá ${m.gia} không thuộc mục “${x.de}”`);
-        return m;
-      }),
+      mon: monTrongBai(noi, x.mon).filter((m) => !x.gia || (m.gia >= x.gia[0] && m.gia <= x.gia[1])),
     }));
   const chinhSachDayDu = dsChinhSach.map((x) => ({ ...x, muc: mucDayDu(x.slug, x.muc) }));
   const baiDayDu = dsBai.map((x): BaiDayDu => {
     if (!dsDip.some((d) => d.slug === x.dip)) throw new Error(`${x.slug}: không có dịp ${x.dip}`);
+    const muc = mucDayDu(x.slug, x.muc);
+    const monKhac = x.khac && monTrongBai(x.slug, x.khac.mon);
     return {
       ...x,
-      muc: mucDayDu(x.slug, x.muc),
-      anhBia: anhBia(x.slug, x.anhBia),
-      khac: x.khac && { ...x.khac, mon: x.khac.mon.map((s) => timMon(x.slug, s)) },
+      muc,
+      anhBia: chonBia(anh(x.anhBia), [...(monKhac ?? []), ...muc.flatMap((m) => m.mon)], monDayDu),
+      khac: x.khac && { ...x.khac, mon: monKhac?.length ? monKhac : monDayDu.slice(0, 4) },
     };
   });
   for (const d of dsDip)
     for (const m of d.monDau)
       if (!dsMon.some((x) => x.slug === m && x.dip.includes(d.slug)))
         throw new Error(`Dịp ${d.slug}: món đứng đầu ${m} không có hoặc không thuộc dịp này`);
+  const monCuaDip = (d: Dip): MonDayDu[] => {
+    // Món nhận đặt đứng trước món sắp có, rồi tới thứ tự shop chọn, rồi tới thứ tự trong tệp.
+    const hang = (m: MonDayDu) =>
+      (m.trangThai === "nhan-dat" ? 0 : 100) + (d.monDau.includes(m.slug) ? d.monDau.indexOf(m.slug) : 50);
+    return monDayDu.filter((m) => m.dip.includes(d.slug)).sort((x, y) => hang(x) - hang(y));
+  };
   const dipDayDu = dsDip
     .map((d) => ({ ...d, soMon: soMonCuaDip(d.slug, monDayDu) }))
     .filter((d) => d.soMon >= MON_TOI_THIEU)
-    .map((d): DipDayDu => ({ ...d, anhBia: anhBia(d.slug, d.anhBia) }));
+    .map((d): DipDayDu => ({ ...d, anhBia: chonBia(anh(d.anhBia), monCuaDip(d), monDayDu) }));
 
   return {
     dsMon: async () => monDayDu,
@@ -199,11 +203,8 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     dsDip: async (luc = Date.now()) => xepDip(dipDayDu, luc),
     dip: async (slug) => dipDayDu.find((d) => d.slug === slug) ?? null,
     monCuaDip: async (slug) => {
-      const dau = dsDip.find((d) => d.slug === slug)?.monDau ?? [];
-      // Món nhận đặt đứng trước món sắp có, rồi tới thứ tự shop chọn, rồi tới thứ tự trong tệp.
-      const hang = (m: MonDayDu) =>
-        (m.trangThai === "nhan-dat" ? 0 : 100) + (dau.includes(m.slug) ? dau.indexOf(m.slug) : 50);
-      return monDayDu.filter((m) => m.dip.includes(slug)).sort((a, b) => hang(a) - hang(b));
+      const d = dsDip.find((x) => x.slug === slug);
+      return d ? monCuaDip(d) : [];
     },
     anh,
     hoiDap: async () => hoi,
@@ -213,6 +214,43 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     nguonAnh: async () => dsNguonAnh,
   };
 }
+
+/** Phần nội dung sửa được ở trang quản trị, đúng như lúc dựng web này (ADR-005). */
+export const noiDungGoc: Omit<NoiDung, "cuaHang"> = {
+  mon,
+  monEn,
+  moBan,
+  dip: chuDe,
+  dipEn: chuDeEn,
+  mau: mauNhua,
+  mauEn: mauNhuaEn,
+  dieuKhoan,
+};
+
+/** Kho dựng từ bản nháp, để soát và xem thử. Ảnh vừa tải lên thì lấy thông số ở anhThem. */
+export function khoTuNhap(nd: Omit<NoiDung, "cuaHang">, anhThem: Record<string, ThongSoAnh>, nn: NgonNgu): Kho {
+  const vi = {
+    ...doc[nn](),
+    mon: nd.mon,
+    moBan: nd.moBan,
+    dip: nd.dip,
+    mau: nd.mau,
+    dieuKhoan: nd.dieuKhoan,
+    anh: { ...anhThem, ...bangAnh },
+  };
+  if (nn === "vi") return taoKho(vi, nn);
+  return taoKho(
+    {
+      ...vi,
+      mon: ghepBanDich("món", nd.mon, nd.monEn, "slug"),
+      dip: ghepBanDich("dịp", nd.dip, nd.dipEn, "slug"),
+      mau: ghepBanDich("màu nhựa", nd.mau, nd.mauEn, "id"),
+    },
+    nn,
+  );
+}
+/** Ảnh đã nằm trong web đang chạy. */
+export const coSan = (tep: string): ThongSoAnh | undefined => (bangAnh as Record<string, ThongSoAnh>)[tep];
 
 const thoVi = { mon, moBan, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, goiY, nguonAnh };
 

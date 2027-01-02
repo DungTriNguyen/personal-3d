@@ -1,7 +1,7 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
 import { chonAnhDauTrang, type KieuKhac } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
-import { getKho } from "@/data";
+import { getKho, type Kho } from "@/data";
 import { gonMon, TheMon } from "@/features/mon";
 import { BaKieu, ChoDip, DauTrangChu } from "@/features/trang-chu";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
@@ -35,21 +35,15 @@ export async function seo(nn: NgonNgu) {
   });
 }
 
-export async function Trang({ nn }: { nn: NgonNgu }) {
-  const kho = getKho(nn);
+/** Trang quản trị đưa kho dựng từ bản nháp vào để xem thử. */
+export async function Trang({ nn, kho = getKho(nn) }: { nn: NgonNgu; kho?: Kho }) {
   const [ds, dip, hoi] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap()]);
-  const layMon = (slug: string) => {
-    const m = ds.find((x) => x.slug === slug);
-    if (!m) throw new Error(`Trang chủ cần món ${slug}`);
-    return m;
-  };
-  const layAnh = (slug: string, so: number) => {
-    const a = layMon(slug).anh[so];
-    if (!a) throw new Error(`Trang chủ cần ảnh thứ ${so + 1} của ${slug}`);
-    return a;
-  };
-  const dau = chonAnhDauTrang(ds, MON_DAU_TRANG);
-  if (!dau) throw new Error(`Trang chủ cần món ${MON_DAU_TRANG}`);
+  const dau = chonAnhDauTrang(ds, MON_DAU_TRANG)!;
+  // Món chọn sẵn đang ẩn thì lấy món khác cùng kiểu chữ, không còn món nào thì bỏ kiểu đó.
+  const baKieu = ANH_KIEU.flatMap(({ kieu, mon, so }) => {
+    const m = ds.find((x) => x.slug === mon) ?? ds.find((x) => x !== dau.mon && x.kieu.some((k) => k.id === kieu));
+    return m ? [{ kieu, mon: m, anh: m.anh[so] ?? m.anh[0]! }] : [];
+  });
   const tranh = ds.filter((m) => m !== dau.mon && m.trangThai === "nhan-dat").slice(0, SO_TRANH);
   const t = chuTheo(nn).trangChu;
   const tam = { loai: "tam" as const };
@@ -59,7 +53,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <JsonLd data={shopLd(nn)} />
       <JsonLd data={webLd(nn)} />
       <DauTrangChu anh={dau.anh} mon={gonMon(dau.mon)} />
-      <BaKieu nn={nn} ds={ANH_KIEU.map((k) => ({ kieu: k.kieu, mon: layMon(k.mon), anh: layAnh(k.mon, k.so) }))} />
+      {baKieu.length > 0 && <BaKieu nn={nn} ds={baKieu} />}
 
       <section className="bien pb-[clamp(64px,10vw,140px)]">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 lg:mb-14">

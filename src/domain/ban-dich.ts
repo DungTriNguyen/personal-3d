@@ -2,16 +2,21 @@
  * Ghép bản dịch lên bản gốc tiếng Việt (ADR-004). Bản dịch chỉ chứa phần chữ, giá và số liệu lấy ở bản gốc.
  * Thiếu, thừa hoặc lệch số mục thì ném lỗi, build dừng ngay.
  */
-import { laChuViet } from "@/domain/ngon-ngu";
+import { laChuViet } from "./ngon-ngu";
 
 type Nhanh = Record<string, unknown>;
 const laNhanh = (x: unknown): x is Nhanh => typeof x === "object" && x !== null && !Array.isArray(x);
 
 /** Chỗ này để tên người và câu chúc tiếng Việt cũng được. */
-const GIU_NGUYEN = new Set(["goiY", "cau", "nguoiChup", "tacGia", "thietKe"]);
+const GIU_NGUYEN = new Set(["goiY", "cau", "nguoiChup", "tacGia", "thietKe", "tenTrongAnh", "hopQuy"]);
 
-function gop(goc: unknown, dich: unknown, noi: string): unknown {
-  if (dich === undefined) return goc;
+/** Đường tới một câu, ví dụ ["moTa", 0]. */
+export type Duong = (string | number)[];
+export const ghiDuong = (d: Duong): string => d.map((k) => (typeof k === "number" ? `[${k + 1}]` : `.${k}`)).join("");
+
+/** Câu dịch để trống thì coi như chưa dịch. */
+export function gop(goc: unknown, dich: unknown, noi: string): unknown {
+  if (dich === undefined || dich === "") return goc;
   if (Array.isArray(goc) && Array.isArray(dich)) {
     if (goc.length !== dich.length)
       throw new Error(`Bản dịch lệch ở ${noi}: bản gốc có ${goc.length} mục, bản dịch có ${dich.length}`);
@@ -27,12 +32,12 @@ function gop(goc: unknown, dich: unknown, noi: string): unknown {
 }
 
 /** Các câu tiếng Việt còn nguyên sau khi ghép. */
-function conSot(goc: unknown, moi: unknown, noi: string): string[] {
+export function conSot(goc: unknown, moi: unknown, noi: Duong = []): Duong[] {
   if (typeof goc === "string") return goc === moi && laChuViet(goc) ? [noi] : [];
-  if (Array.isArray(goc)) return goc.flatMap((x: unknown, i) => conSot(x, (moi as unknown[])[i], `${noi}[${i + 1}]`));
+  if (Array.isArray(goc)) return goc.flatMap((x: unknown, i) => conSot(x, (moi as unknown[])[i], [...noi, i]));
   if (laNhanh(goc))
     return Object.entries(goc).flatMap(([k, x]) =>
-      GIU_NGUYEN.has(k) && !laDsNhanh(x) ? [] : conSot(x, (moi as Nhanh)[k], `${noi}.${k}`),
+      GIU_NGUYEN.has(k) && !laDsNhanh(x) ? [] : conSot(x, (moi as Nhanh)[k], [...noi, k]),
     );
   return [];
 }
@@ -44,7 +49,7 @@ export function ghepBanDich(ten: string, goc: readonly unknown[], dich: Nhanh, k
   const la = Object.keys(dich).filter((k) => !ds.some((d) => d.ma === k));
   if (la.length) throw new Error(`Bản dịch ${ten} có mục không còn trong bản gốc: ${la.join(", ")}`);
   const moi = ds.map(({ x, ma }) => gop(x, dich[ma], `${ten} ${ma}`));
-  const sot = ds.flatMap(({ x, ma }, i) => conSot(x, moi[i], `${ten} ${ma}`));
+  const sot = ds.flatMap(({ x, ma }, i) => conSot(x, moi[i]).map((d) => `${ten} ${ma}${ghiDuong(d)}`));
   if (sot.length) throw new Error(`Thiếu bản tiếng Anh, thêm vào src/content/en/: ${sot.join("; ")}`);
   return moi;
 }

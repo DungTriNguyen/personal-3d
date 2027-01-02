@@ -3,7 +3,7 @@ import { hienGia, hienSoNgay } from "@/domain/gia";
 import { monLenGoogle } from "@/domain/len-google";
 import { monCungDip } from "@/domain/mon";
 import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
-import { getKho } from "@/data";
+import { getKho, type Kho } from "@/data";
 import { gonMon, KhungMon, LuoiMon } from "@/features/mon";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
@@ -27,8 +27,7 @@ export async function seo(nn: NgonNgu, slug: string) {
   });
 }
 
-export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
-  const kho = getKho(nn);
+export async function Trang({ nn, slug, kho = getKho(nn) }: { nn: NgonNgu; slug: string; kho?: Kho }) {
   const mon = await kho.mon(slug);
   if (!mon) notFound();
   const [ds, khoan] = await Promise.all([kho.dsMon(), kho.dieuKhoan()]);

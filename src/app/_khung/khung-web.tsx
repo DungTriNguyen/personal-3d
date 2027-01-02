@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import type { ComponentType, ReactNode } from "react";
 import icon192 from "@brand/logo/bieu-tuong/icon-192.png";
 import tao180 from "@brand/logo/bieu-tuong/apple-touch-icon-180.png";
@@ -11,23 +10,8 @@ import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { diaChi } from "@/shared/lib/seo";
+import { LOP_PHONG } from "./phong";
 import "../globals.css";
-
-const phongDe = localFont({
-  src: "../../../brand/chu/web/viaodalibre-regular.woff2",
-  variable: "--f-d",
-  display: "swap",
-  weight: "400",
-  fallback: ["Georgia", "serif"],
-  adjustFontFallback: "Times New Roman",
-});
-const phongThan = localFont({
-  src: "../../../brand/chu/web/commissioner.woff2",
-  variable: "--f-b",
-  display: "swap",
-  weight: "100 900",
-  fallback: ["Segoe UI", "sans-serif"],
-});
 
 /** Từng trang tự khai tiêu đề và luật lên Google qua pageMetadata, ở đây chỉ có phần dùng chung. */
 export const metadataChung: Metadata = {
@@ -57,7 +41,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
   const [mon, dip, bai, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsBai(), kho.dsChinhSach()]);
   return (
-    <html lang={nn} className={`${phongDe.variable} ${phongThan.variable}`} suppressHydrationWarning>
+    <html lang={nn} className={LOP_PHONG} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN }} />
       </head>

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { AnhDayDu } from "@/domain/mon";
 
-type AnhGon = Pick<AnhDayDu, "tep" | "ma" | "co">;
+type AnhGon = Pick<AnhDayDu, "tep" | "ma" | "co" | "nguon">;
 
 export function boAnh(anh: AnhGon, duoi: "avif" | "webp"): string {
   return anh.co.map((c) => `/anh/${anh.tep}.${anh.ma}-${c}.${duoi} ${c}w`).join(", ");
@@ -9,6 +9,7 @@ export function boAnh(anh: AnhGon, duoi: "avif" | "webp"): string {
 
 /** Một địa chỉ ảnh, lấy cỡ gần rong nhất từ dưới lên. Dùng cho src dự phòng, sitemap và dữ liệu có cấu trúc. */
 export function duongDanAnh(anh: AnhGon, rong = 1200): string {
+  if (anh.nguon) return anh.nguon;
   const c = anh.co.filter((x) => x <= rong).at(-1) ?? anh.co[0]!;
   return `/anh/${anh.tep}.${anh.ma}-${c}.webp`;
 }
@@ -31,10 +32,10 @@ export function Anh({ anh, sizes, className, uuTien, trangTri, nguon }: Props) {
   return (
     <picture className="contents">
       {nguon}
-      <source type="image/avif" srcSet={boAnh(anh, "avif")} sizes={sizes} />
+      {!anh.nguon && <source type="image/avif" srcSet={boAnh(anh, "avif")} sizes={sizes} />}
       <img
         src={duongDanAnh(anh, 800)}
-        srcSet={boAnh(anh, "webp")}
+        srcSet={anh.nguon ? undefined : boAnh(anh, "webp")}
         sizes={sizes}
         width={anh.rong}
         height={anh.cao}
